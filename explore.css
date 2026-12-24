@@ -132,3 +132,12 @@ html header.solid{background:#fff}
 #story .wild .fiche dl div{border-top-color:#e4e7ee}
 #story .wild .fiche-nav button{background:#fff;color:#0d1020;border-color:#d9dde7}
 #story .wild .fiche-nav button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+
+/* douze totems */
+.totems{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.6vw,22px)}
+.totems img{display:block;width:100%;height:auto;transition:transform .25s}
+.totems li:hover img{transform:translateY(-10px) scale(1.06)}
+.idea.totem .btn{display:inline-block;margin-top:6px;font-size:17px;padding:13px 24px}
+@media(max-width:900px){.totems{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.totems{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.totems img{transition:none}.totems li:hover img{transform:none}}
