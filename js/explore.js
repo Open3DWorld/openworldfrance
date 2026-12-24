@@ -73,21 +73,4 @@
   works.forEach((t) => t.addEventListener("click", () => {
     works.forEach((o) => { o.setAttribute("aria-selected", String(o === t)); document.getElementById(o.getAttribute("aria-controls")).hidden = o !== t; });
   }));
-
-  const pan = document.querySelector(".pan");
-  const eras = [...document.querySelectorAll(".eras button")];
-  const told = document.querySelector(".era-told");
-  const mark = (b) => { eras.forEach((o) => o.classList.toggle("on", o === b)); told.textContent = b.dataset.t; };
-  eras.forEach((b) => b.addEventListener("click", () => {
-    pan.scrollTo({ left: (pan.scrollWidth - pan.clientWidth) * Number(b.dataset.x), behavior: "smooth" });
-    mark(b);
-  }));
-  pan.addEventListener("scroll", () => {
-    const max = pan.scrollWidth - pan.clientWidth;
-    if (max > 0) mark(eras[Math.round((pan.scrollLeft / max) * (eras.length - 1))]);
-  }, { passive: true });
-  let grab = null;
-  pan.addEventListener("pointerdown", (e) => { if (e.pointerType === "mouse") { grab = e.clientX; pan.setPointerCapture(e.pointerId); } });
-  pan.addEventListener("pointermove", (e) => { if (grab === null) return; pan.scrollLeft -= e.clientX - grab; grab = e.clientX; });
-  pan.addEventListener("pointerup", () => (grab = null));
 })();
