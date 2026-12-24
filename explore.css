@@ -59,3 +59,20 @@
 .wild .spot.on{font-size:12px;width:auto;padding:6px 10px 6px 26px;height:auto}
 .spot:not(.on)::before{left:9.5px}
 }
+
+/* titre Explorer compact */
+#story #explorer{padding-top:clamp(76px,7vw,96px)}
+#story #explorer .scene.head{display:grid;grid-template-columns:auto minmax(0,26em);justify-content:space-between;align-items:end;gap:14px 48px;text-align:left;padding-bottom:clamp(36px,4vw,56px)}
+#story #explorer .head h2{margin:0;max-width:none;font-size:clamp(30px,3.6vw,50px);line-height:1.04}
+#story #explorer .head p{margin:0;font-size:17px}
+@media(max-width:900px){#story #explorer .scene.head{grid-template-columns:1fr}}
+
+/* cadre desktop */
+@media(min-width:1000px){
+ :root{--frame:1280px;--out:#e9ebf1}
+ :root[data-theme=dark]{--out:#161b2b}
+ html{background:var(--out)}
+ body{background:var(--out)}
+ header,#stage,#story{width:min(var(--frame),calc(100% - 48px));margin-left:auto;margin-right:auto}
+ #stage,#story{position:relative;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 0 60px rgba(13,16,32,.08)}
+}

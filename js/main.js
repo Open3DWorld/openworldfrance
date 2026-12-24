@@ -260,6 +260,9 @@ $("#search").onsubmit = async (e) => {
   if (p) open(p); else $("#status").textContent = "Commune introuvable.";
 };
 
+const stageW = () => document.querySelector("#stage").clientWidth;
+const heroRight = () => { const h = document.querySelector("#hero"); return h.offsetLeft + h.offsetWidth; };
+
 /* carte à partager */
 $("#card").onclick = () => {
   const c = el("canvas", { width: 1080, height: 1350 }), g = c.getContext("2d");
@@ -269,7 +272,7 @@ $("#card").onclick = () => {
   cam.position.set(Math.sin(0.5) * 1210, 1520, Math.cos(0.5) * 1210); cam.lookAt(0, -20, 0);
   renderer.setSize(1080, 1080, false); renderer.render(scene, cam);
   g.drawImage(renderer.domElement, 0, 160);
-  renderer.setSize(innerWidth, innerHeight, false);
+  renderer.setSize(stageW(), innerHeight, false);
   g.fillStyle = dark ? "#f4f6ff" : "#0d1020"; g.textBaseline = "top";
   let size = 110; do { g.font = "800 " + size + "px Brico"; size -= 4; } while (g.measureText(current.name).width > 950);
   g.fillText(current.name, 60, 70);
@@ -297,7 +300,7 @@ canvas.onpointermove = (e) => {
 };
 canvas.onpointerup = canvas.onpointercancel = () => { down = null; };
 canvas.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoom = Math.max(0.5, Math.min(1.6, zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
-const resize = () => { $("#stage").style.height = innerHeight + "px"; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; };
+const resize = () => { $("#stage").style.height = innerHeight + "px"; renderer.setSize(stageW(), innerHeight, false); camera.aspect = stageW() / innerHeight; };
 addEventListener("resize", resize); resize();
 
 const look = new T.Vector3(), want = new T.Vector3(), at = new T.Vector3(), v3 = new T.Vector3();
@@ -305,7 +308,7 @@ let first = true, last = performance.now();
 renderer.setAnimationLoop((now) => {
   if (scrollY > innerHeight) { last = now; return; }
   const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
-  const phone = camera.aspect < 0.9, W = innerWidth, H = innerHeight;
+  const phone = camera.aspect < 0.9, W = stageW(), H = innerHeight;
   if (mode === "town") {
     if (!down && !still) spin += dt * 0.09;
     grow.value = still ? 9 : (now - born) / 1000 * 0.9;
@@ -314,9 +317,9 @@ renderer.setAnimationLoop((now) => {
     camera.setViewOffset(W, H, phone ? 0 : 190, phone ? H * 0.17 : 0, W, H);
   } else {
     rise(t);
-    const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(295, 200 / camera.aspect) : 194) * zoom;
+    const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(295, 200 / camera.aspect) : 194 * Math.max(1, 0.94 * H / Math.max(320, W - heroRight() - 50))) * zoom;
     want.set(Math.sin(a) * Math.cos(el_) * dist, Math.sin(el_) * dist, Math.cos(a) * Math.cos(el_) * dist); at.set(phone ? 4 : 2, 0, 3);
-    camera.setViewOffset(W, H, phone ? 0 : -W * 0.165, phone ? -H * 0.19 : 0, W, H);
+    camera.setViewOffset(W, H, phone ? 0 : -(heroRight() + 50) / 2, phone ? -H * 0.19 : 0, W, H);
   }
   if (first) { camera.position.copy(want); look.copy(at); first = false; }
   const k = still ? 1 : 1 - Math.exp(-dt * 4);
