@@ -1,0 +1,67 @@
+<div align="center">
+
+# Mets ta ville sur la map.
+
+**Recréer toute la France en 3D, commune par commune, avec celles et ceux qui y vivent.**
+
+## [openworldfrance.fr](https://openworldfrance.fr) · bientôt en ligne
+
+<a href="https://openworldfrance.fr"><img src="docs/img/accueil.jpg" alt="La France en relief avec les premières villes" width="100%"></a>
+
+</div>
+
+## L’idée
+
+Un peu partout, quelqu’un reconstruit sa ville en 3D : un quartier, un parc, un port, parfois un jeu entier. Chacun dans son coin.
+
+OpenWorld France les rassemble sur **une seule carte**. Plus il y a de créateurs, plus la France prend forme. Et la tienne manque peut-être encore.
+
+## Comment ça marche
+
+**1. Trouve ta commune.** Ses bâtiments, son eau et ses parcs surgissent en 3D à partir des données de l’IGN.
+
+**2. Prends-la.** Personne ne l’a encore construite ? La place de pionnier est libre.
+
+**3. Montre-la.** Chaque ville a sa carte à partager.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/img/ville-nuit.jpg" alt="Le centre de Montpellier de nuit, fenêtres allumées"></td>
+<td width="50%"><img src="docs/img/france-nuit.jpg" alt="La carte de France en thème noir"></td>
+</tr>
+</table>
+
+<div align="center"><img src="docs/img/carte-sete.jpg" alt="Carte à partager de Sète : pionnier recherché" width="360"></div>
+
+## Les règles du jeu
+
+- **Un lieu réel**, construit à partir de données réelles (IGN, OpenStreetMap…).
+- **Ton style** : réaliste ou low-poly.
+- **Plusieurs créateurs par commune** : personne ne bloque personne.
+- **Ton travail reste à toi** : la map le montre et te crédite.
+
+## Participer
+
+Tu construis ta ville, ou tu veux t’y mettre ? [**Ouvre une demande « Je prends ma ville »**](https://github.com/Recreabox/openworldfrance/issues/new?template=ma-ville.yml).
+
+Ton projet apparaît déjà et tu veux le corriger ou le retirer ? [Dis-le ici](https://github.com/Recreabox/openworldfrance/issues/new?template=correction.yml).
+
+## Où on en est
+
+Le site est en préparation. La première version montre la France en relief et génère n’importe quelle commune en 3D.
+
+Envisagé ensuite : un compte créateur avec GitHub, et ton modèle 3D affiché directement sur la map.
+
+## Crédits
+
+Données © IGN (BD TOPO, Licence Ouverte).
+
+## Licence
+
+**© 2026 Enzo Valvasori. Tous droits réservés.** Les textes et les visuels de cette présentation ne peuvent pas être réutilisés sans autorisation écrite. Voir [LICENSE](LICENSE).
+
+<div align="center">
+
+Un projet d’**Enzo Valvasori**
+
+</div>

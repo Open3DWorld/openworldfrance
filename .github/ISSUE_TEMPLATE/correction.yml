@@ -1,0 +1,16 @@
+name: Corriger ou retirer mon projet
+description: Pour les auteurs d’un projet affiché sur la map
+title: "[Correction] "
+body:
+  - type: input
+    id: projet
+    attributes:
+      label: Projet concerné
+    validations:
+      required: true
+  - type: textarea
+    id: demande
+    attributes:
+      label: Ce qu’il faut corriger ou retirer
+    validations:
+      required: true

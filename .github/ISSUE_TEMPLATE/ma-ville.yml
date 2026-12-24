@@ -1,0 +1,18 @@
+name: Je prends ma ville
+description: Annonce la commune que tu construis ou veux construire
+title: "[Ville] "
+body:
+  - type: input
+    id: commune
+    attributes:
+      label: Commune et département
+    validations:
+      required: true
+  - type: input
+    id: lien
+    attributes:
+      label: Lien vers ton projet, une démo ou une vidéo (s’il existe déjà)
+  - type: textarea
+    id: details
+    attributes:
+      label: Ce que tu construis
