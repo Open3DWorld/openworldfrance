@@ -67,12 +67,12 @@
 #story #explorer .head p{margin:0;font-size:17px}
 @media(max-width:900px){#story #explorer .scene.head{grid-template-columns:1fr}}
 
-/* cadre desktop */
+/* contenu centré, fonds en pleine largeur */
 @media(min-width:1000px){
- :root{--frame:1280px;--out:#e9ebf1}
- :root[data-theme=dark]{--out:#161b2b}
- html{background:var(--out)}
- body{background:var(--out)}
- header,#stage,#story{width:min(var(--frame),calc(100% - 48px));margin-left:auto;margin-right:auto}
- #stage,#story{position:relative;background:var(--bg);box-shadow:0 0 0 1px var(--line),0 0 60px rgba(13,16,32,.08)}
+ :root{--gut:max(clamp(18px,4vw,40px),calc((100% - 1160px)/2))}
+ header{padding-left:var(--gut);padding-right:var(--gut)}
+ #hero{left:var(--gut)}
+ #panel{right:var(--gut)}
+ #story section:not(.wild):not(.fin){padding-left:var(--gut);padding-right:var(--gut)}
+ #story .fin .two{padding-left:var(--gut)}
 }

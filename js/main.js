@@ -261,6 +261,7 @@ $("#search").onsubmit = async (e) => {
 };
 
 const stageW = () => document.querySelector("#stage").clientWidth;
+const heroLeft = () => document.querySelector("#hero").offsetLeft;
 const heroRight = () => { const h = document.querySelector("#hero"); return h.offsetLeft + h.offsetWidth; };
 
 /* carte à partager */
@@ -317,9 +318,9 @@ renderer.setAnimationLoop((now) => {
     camera.setViewOffset(W, H, phone ? 0 : 190, phone ? H * 0.17 : 0, W, H);
   } else {
     rise(t);
-    const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(295, 200 / camera.aspect) : 194 * Math.max(1, 0.94 * H / Math.max(320, W - heroRight() - 50))) * zoom;
+    const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(295, 200 / camera.aspect) : 194 * Math.max(1, 0.94 * H / Math.max(320, W - heroRight() - heroLeft() / 2 - 50))) * zoom;
     want.set(Math.sin(a) * Math.cos(el_) * dist, Math.sin(el_) * dist, Math.cos(a) * Math.cos(el_) * dist); at.set(phone ? 4 : 2, 0, 3);
-    camera.setViewOffset(W, H, phone ? 0 : -(heroRight() + 50) / 2, phone ? -H * 0.19 : 0, W, H);
+    camera.setViewOffset(W, H, phone ? 0 : -(heroRight() + 50 - heroLeft() / 2) / 2, phone ? -H * 0.19 : 0, W, H);
   }
   if (first) { camera.position.copy(want); look.copy(at); first = false; }
   const k = still ? 1 : 1 - Math.exp(-dt * 4);
