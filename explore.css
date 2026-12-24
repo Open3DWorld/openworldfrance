@@ -123,3 +123,12 @@
 
 /* menu opaque : pas de voile gris au-dessus du bleu nuit */
 html header.solid{background:#fff}
+
+/* cartes claires */
+#story .wild .fiche,#story .wild #sp-card{background:#fff;color:#0d1020;border-color:transparent;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+#story .wild .fiche h4,#story .wild #sp-card h4,#story .wild .fiche dd{color:#0d1020}
+#story .wild .fiche p,#story .wild #sp-card p,#story .wild .fiche a,#story .wild #sp-card a{color:#4a5166}
+#story .wild .fiche dt,#story .wild #sp-card small{color:#687086}
+#story .wild .fiche dl div{border-top-color:#e4e7ee}
+#story .wild .fiche-nav button{background:#fff;color:#0d1020;border-color:#d9dde7}
+#story .wild .fiche-nav button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
