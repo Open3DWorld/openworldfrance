@@ -1,0 +1,61 @@
+#story .wild{background:#02081a;color:#f3f5fc;padding-left:0;padding-right:0;overflow:hidden}
+.scene{max-width:1240px;margin:0 auto;padding:0 clamp(18px,4vw,40px) clamp(90px,11vw,170px)}
+#story .wild p{color:#c2cae2;max-width:36em;margin-bottom:28px}
+.wild h3{font-size:clamp(32px,4.4vw,64px)!important}
+.wild button{background:rgba(255,255,255,.08);color:#f3f5fc;border:1px solid rgba(255,255,255,.25)}
+.wild .note{display:block;color:#8e98b8;font-size:13px;margin-top:14px}
+.wild a{color:inherit}
+.head{text-align:center}
+#story .head h2{margin:0 auto}
+#story .head p{margin:28px auto 0}
+.alpine{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:24px;align-items:stretch}
+#massif{position:relative;height:min(78vh,720px);min-height:420px;border-radius:28px;overflow:hidden;background:radial-gradient(120% 90% at 50% 30%,#1d3566,#050c22 70%)}
+#massif canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#massif.flat{background:url(a/ecrins.webp) center/cover}
+.pins{position:absolute;inset:0;pointer-events:none}
+.pins button{position:absolute;left:0;top:0;pointer-events:auto;background:#fff;color:#0d1020;border:0;border-radius:99px;padding:7px 13px;font-weight:800;font-size:14px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.pins button.on{background:var(--hot);color:#fff}
+#massif .reset{position:absolute;right:14px;bottom:14px;background:rgba(2,8,26,.75)}
+#sp-card{background:#0d1733;border:1px solid rgba(255,255,255,.14);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+#sp-card img{width:100%;height:300px;object-fit:cover}
+#sp-card h4{font-size:30px;line-height:1.05;padding:18px 20px 0;margin:0}
+#story #sp-card p{margin:10px 20px 14px}
+#sp-card small{margin-top:auto;padding:0 20px 18px;font-size:12px;color:#8e98b8}
+.wild .ba{max-width:980px}
+.zoom{position:relative;width:min(100%,calc(80vh * var(--r)));aspect-ratio:var(--r);margin:0 auto;overflow:hidden;border-radius:20px}
+.stage{position:absolute;inset:0;transform-origin:0 0;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.stage img{width:100%;height:100%;display:block}
+.wild .spot{position:absolute;transform:translate(-50%,-50%) scale(calc(1 / var(--s,1)));background:#fff;color:#0d1020;border:0;border-radius:99px;padding:7px 13px 7px 30px;font-weight:800;font-size:14px;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.spot::before{content:"";position:absolute;left:11px;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%;background:var(--hot);animation:ping 2s infinite}
+.wild .spot.on{background:var(--hot);color:#fff}
+.spot.on::before{background:#fff}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,77,46,.6)}80%,100%{box-shadow:0 0 0 12px rgba(255,77,46,0)}}
+.wild .back{position:absolute;right:12px;bottom:12px;background:rgba(2,8,26,.82)}
+#story .wild .told-zoom{text-align:center;margin:18px auto 0;font-size:clamp(19px,2vw,27px);color:#fff;min-height:3em}
+.eras{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.wild .eras button.on{background:#fff;color:#0d1020}
+.pan{overflow-x:auto;cursor:grab;border-radius:20px;scrollbar-width:thin;user-select:none}
+.pan img{display:block;height:min(68vh,600px);max-width:none;pointer-events:none}
+#story .wild .era-told{font-size:clamp(19px,2vw,27px);color:#fff;margin:18px 0 0;min-height:1.6em}
+.works{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:36px}
+.wild .works button{border-radius:20px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:4px}
+.works img{width:100%;height:150px;object-fit:cover;border-radius:12px;margin-bottom:6px}
+.works span{font-size:13px;color:#8e98b8}
+.wild .works button[aria-selected=true]{border-color:#e6bd6a;box-shadow:0 0 0 2px #e6bd6a,0 0 50px rgba(230,189,106,.25)}
+#musee .zoom{border-radius:4px;box-shadow:0 30px 90px rgba(0,0,0,.6),0 0 160px rgba(230,189,106,.16)}
+.forall{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(24px,5vw,72px);align-items:center}
+.forall p{margin-top:24px}
+.photos{font-size:13px;margin:40px auto 0;max-width:46em;color:var(--soft)}
+#story .join .photos+p{margin-top:16px}
+@media(max-width:900px){
+.alpine,.forall{grid-template-columns:1fr}
+#massif{height:62vh;min-height:360px}
+#sp-card img{height:230px}
+.works{gap:8px}
+.wild .works button{padding:7px;font-size:13px}
+.works img{height:80px}
+.works span{display:none}
+.wild .spot{font-size:0;padding:0;width:30px;height:30px}
+.wild .spot.on{font-size:12px;width:auto;padding:6px 10px 6px 26px;height:auto}
+.spot:not(.on)::before{left:9.5px}
+}

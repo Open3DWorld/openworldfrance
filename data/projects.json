@@ -345,5 +345,55 @@
     "sourceUrl": "https://www.youtube.com/watch?v=zqi6a6MIDK0"
    }
   ]
+ },
+ {
+  "slug": "caen-memoire-de-pierre",
+  "titre": "Caen, mémoire de pierre",
+  "commune": "Caen",
+  "codeInsee": "14118",
+  "departement": "14",
+  "lat": 49.1811,
+  "lon": -0.3731,
+  "auteur": "Will Roger (@WillRogS)",
+  "auteurUrl": "https://x.com/WillRogS",
+  "sourceUrl": "https://x.com/WillRogS/status/2136070265922830454",
+  "demoUrl": "https://caen-memoire-de-pierre.vercel.app/",
+  "techno": "Navigateur (WebGL), données IGN",
+  "style": "realiste",
+  "description": "Caen à l’échelle réelle : 16 époques à revivre, de Guillaume le Conquérant à l’été 1944.",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/caen-memoire-de-pierre/video.mp4",
+    "poster": "media/caen-memoire-de-pierre/video-poster.webp",
+    "credit": "Will Roger (@WillRogS)",
+    "sourceUrl": "https://x.com/WillRogS/status/2136070265922830454"
+   }
+  ]
+ },
+ {
+  "slug": "mont-saint-michel-drone",
+  "titre": "Le Mont-Saint-Michel en drone, à vélo et à pied",
+  "commune": "Le Mont-Saint-Michel",
+  "codeInsee": "50353",
+  "departement": "50",
+  "lat": 48.636,
+  "lon": -1.511,
+  "auteur": "Baptiste Dubois (@duboisbaptiste_)",
+  "auteurUrl": "https://x.com/duboisbaptiste_",
+  "sourceUrl": "https://x.com/duboisbaptiste_/status/2136046808870621365",
+  "demoUrl": "https://mont-saint-michel-ar.baba025.workers.dev/drone/",
+  "techno": "Navigateur, Opus 5.6 et Astra 6.3",
+  "style": "realiste",
+  "description": "Le Mont à explorer en drone, à vélo ou à pied, directement dans le navigateur.",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/mont-saint-michel-drone/video.mp4",
+    "poster": "media/mont-saint-michel-drone/video-poster.webp",
+    "credit": "Baptiste Dubois (@duboisbaptiste_)",
+    "sourceUrl": "https://x.com/duboisbaptiste_/status/2136046808870621365"
+   }
+  ]
  }
 ]

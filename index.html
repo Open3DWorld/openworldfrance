@@ -2,20 +2,26 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta name="description" content="La France en 3D, construite commune par commune par celles et ceux qui la connaissent. Monuments, nature, musées : mets ta ville sur la carte.">
+<link rel="canonical" href="https://openworldfrance.fr/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://openworldfrance.fr/"><meta property="og:title" content="Mets ta ville sur la carte · OpenWorldFrance"><meta property="og:description" content="La France en 3D, construite commune par commune."><meta property="og:image" content="https://openworldfrance.fr/a/kit.webp">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
-<title>Mets ta ville sur la map · OpenWorld France</title>
+<title>Mets ta ville sur la carte · OpenWorldFrance</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="story.css">
+<link rel="stylesheet" href="explore.css">
 </head>
 <body>
+<header>
+  <a class="brand" href="./">OpenWorld<b>France</b></a>
+  <nav><a href="#idee">L’idée</a><a href="#explorer">Explorer</a><a href="#musee">Musée</a><a href="#montpellier">Montpellier</a><a href="#communes">Communes</a><a class="go" href="#participer">Participer</a></nav><button id="theme" type="button" role="switch" aria-checked="false" aria-label="Mode nuit" title="Jour / nuit"><svg viewBox="0 0 44 44" aria-hidden="true"><defs><radialGradient id="th-sun" cx=".4" cy=".37" r=".66"><stop offset="0" stop-color="#fffef4" stop-opacity="1"/><stop offset="0.34" stop-color="#ffeb6e" stop-opacity="1"/><stop offset="0.72" stop-color="#ffb414" stop-opacity="1"/><stop offset="1" stop-color="#ee7400" stop-opacity="1"/></radialGradient><radialGradient id="th-sunhalo"><stop offset="0.3" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.47" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="0.74" stop-color="#ffffff" stop-opacity="0"/></radialGradient><radialGradient id="th-moonhalo"><stop offset="0.5" stop-color="#9db4ff" stop-opacity="0"/><stop offset="0.72" stop-color="#9db4ff" stop-opacity="0.22"/><stop offset="1" stop-color="#7d97ff" stop-opacity="0"/></radialGradient><mask id="th-crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="44" height="44"><circle cx="22" cy="22" r="12" fill="#fff"/><circle cx="28.5" cy="17" r="10.5" fill="#000"/></mask></defs><g class="day"><circle class="halo" cx="22" cy="22" r="22" fill="url(#th-sunhalo)"/><path class="rays" d="M34.40 22.00L37.80 22.00M30.77 30.77L33.17 33.17M22.00 34.40L22.00 37.80M13.23 30.77L10.83 33.17M9.60 22.00L6.20 22.00M13.23 13.23L10.83 10.83M22.00 9.60L22.00 6.20M30.77 13.23L33.17 10.83" stroke="#ffb300" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="22" r="9.4" fill="url(#th-sun)"/></g><g class="night"><circle class="halo" cx="20" cy="24" r="20" fill="url(#th-moonhalo)"/><g class="glow"><image href="a/moon-warm.webp" x="10" y="10" width="24" height="24" mask="url(#th-crescent)"/></g><path d="M32 9q.5 2.6 3.1 3.1q-2.6.5-3.1 3.1q-.5-2.6-3.1-3.1q2.6-.5 3.1-3.1z" fill="#fff4c4"/></g></svg></button>
+</header>
+<div id="stage">
 <canvas id="gl" aria-label="Carte 3D de la France"></canvas>
 <div id="labels"></div>
-<header>
-  <a class="brand" href="./">openworld<b>france</b></a>
-  <button id="theme" type="button" aria-label="Changer de thème">◐</button>
-</header>
+
 <section id="hero">
-  <h1>Mets ta ville<br>sur la <em>map.</em></h1>
+  <h1>Mets ta ville<br>sur la <em>carte.</em></h1>
   <p>La France se reconstruit en 3D, ville par ville. Trouve la tienne.</p>
   <form id="search" autocomplete="off">
     <input id="q" type="search" placeholder="Ta ville, ton village…" aria-label="Nom de ta commune">
@@ -35,7 +41,160 @@
   <p id="how" hidden>Pars des données ouvertes de l’IGN (BD TOPO, LiDAR HD), façonne ta ville avec Three.js ou Blender, puis montre-la. Le Discord ouvre bientôt.</p>
 </aside>
 <p id="status" role="status"></p>
-<footer>© 2026 Enzo Valvasori · Données © IGN · Relief Terrain Tiles</footer>
+<p class="credit">Données © IGN · Relief Terrain Tiles</p><a class="more" href="#idee">L’idée ↓</a>
+</div>
+
+<main id="story">
+<section id="idee" class="manifesto">
+  <h2>La France est en kit.<br><em>Il manque ta pièce.</em></h2>
+  <div class="cols">
+    <p>La boulangerie du coin, le rond-point avec sa statue bizarre, le pont d’où on saute l’été&nbsp;: aucun GPS ne raconte ça.</p>
+    <p>Des gens ont commencé à reconstruire leur coin en 3D, de Châlons à Ajaccio. Chacun de son côté, justement. Ici, on rassemble les pièces.</p>
+  </div>
+  <figure class="art wide"><img src="a/kit.webp" alt="Une France en maquette dont on pose la dernière pièce"></figure>
+</section>
+
+
+<section id="explorer" class="wild">
+  <div class="scene head"><h2>Un territoire,<br>c’est bien plus que <em>des toits.</em></h2><p>La montagne et la mer, les siècles, les pierres, les tableaux. Voilà ce qu’on veut faire entrer dans la carte.</p></div>
+
+  <div class="scene">
+    <h3>Monte dans les Écrins</h3>
+    <p>Un parc national depuis 1973. Fais tourner la montagne et pars à la rencontre de ses habitants.</p>
+    <div class="alpine">
+      <div id="massif"><canvas aria-label="Relief en 3D du massif des Écrins"></canvas><div class="pins"></div><button type="button" class="reset">Vue d’ensemble</button></div>
+      <aside id="sp-card" aria-live="polite"><img alt=""><h4></h4><p></p><small></small></aside>
+    </div>
+    <small class="note">Relief réel (légèrement accentué) et photo aérienne IGN.</small>
+  </div>
+
+  <div class="scene">
+    <h3>Regarde un glacier reculer</h3>
+    <p>Le glacier Blanc, dans les années 1950-1965 puis aujourd’hui. Fais glisser&nbsp;: la langue de glace a disparu.</p>
+    <figure class="ba" style="--pos:55%"><img src="a/glacier-now.webp" alt="Le front du glacier Blanc aujourd’hui" loading="lazy"><img class="old" src="a/glacier-old.webp" alt="Le front du glacier Blanc entre 1950 et 1965" loading="lazy"><input type="range" min="0" max="100" value="55" aria-label="Comparer le glacier hier et aujourd’hui"><figcaption><span>1950-1965</span><span>Aujourd’hui</span></figcaption></figure>
+  </div>
+
+  <div class="scene"><h3>Plonge sous la surface</h3><div class="zoomer"><div class="zoom" style="--r:1.5" data-scale="2.4"><div class="stage"><img src="a/mer.webp" alt="Coupe d’une calanque avec sa vie sous-marine" loading="lazy"><button type="button" class="spot" style="left:40%;top:57%" data-t="Le mérou naît femelle et peut devenir mâle. Il vit une cinquantaine d’années."><span>Mérou</span></button><button type="button" class="spot" style="left:38%;top:76%" data-t="La posidonie n’est pas une algue : c’est une plante à fleurs sous la mer, et un abri pour quantité d’espèces."><span>Posidonie</span></button><button type="button" class="spot" style="left:19%;top:66%" data-t="Timide et malin. La femelle pond de 70 000 à 600 000 œufs."><span>Poulpe</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Touche un habitant pour plonger.</p></div></div>
+
+  <div class="scene">
+    <h3>Traverse le temps</h3>
+    <div class="eras"><button type="button" data-x="0" data-t="Des mains peignent sur la roche, un mammouth passe." class=on>Préhistoire</button><button type="button" data-x="0.34" data-t="Rome fait voyager l’eau sur des arches de pierre.">Antiquité</button><button type="button" data-x="0.66" data-t="Le village se serre sous le château, c’est jour de marché.">Moyen Âge</button><button type="button" data-x="1" data-t="Les fenêtres s’allument, le tramway passe. La suite, c’est toi.">Aujourd’hui</button></div>
+    <div class="pan" tabindex="0" aria-label="Une vallée à travers les âges, à faire défiler"><img src="a/temps.webp" alt="Une même vallée de la préhistoire à aujourd’hui" loading="lazy" draggable="false"></div>
+    <p class="era-told" aria-live="polite">Des mains peignent sur la roche, un mammouth passe.</p>
+  </div>
+
+  <div class="scene"><h3>Ouvre les monuments</h3><div class="zoomer"><div class="zoom" style="--r:1.5" data-scale="2.4"><div class="stage"><img src="a/monument.webp" alt="Coupe d’une cathédrale gothique en chantier" loading="lazy"><button type="button" class="spot" style="left:59%;top:47%" data-t="La pierre s’efface au profit du verre : la lumière entre en couleurs."><span>La rosace</span></button><button type="button" class="spot" style="left:76%;top:45%" data-t="Ils reprennent la poussée des voûtes depuis l’extérieur, ce qui permet d’ouvrir grand les murs."><span>Les arcs-boutants</span></button><button type="button" class="spot" style="left:12%;top:64%" data-t="Des hommes marchent dans la roue pour hisser les pierres."><span>La grue à roue</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Ouvre le monument&nbsp;: touche un détail.</p></div></div>
+
+  <div class="scene" id="musee">
+    <h3>Entre au musée, colle ton nez à la toile</h3>
+    <p>Trois œuvres du musée Fabre, à Montpellier.</p>
+    <div class="works" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="w-ange"><img src="a/mu-ange.webp" alt="" loading="lazy"><b>L’Ange déchu</b><span>Alexandre Cabanel, 1847</span></button><button type="button" role="tab" aria-selected="false" aria-controls="w-rencontre"><img src="a/mu-rencontre.webp" alt="" loading="lazy"><b>Bonjour Monsieur Courbet</b><span>Gustave Courbet, 1854</span></button><button type="button" role="tab" aria-selected="false" aria-controls="w-village"><img src="a/mu-village.webp" alt="" loading="lazy"><b>Vue de village</b><span>Frédéric Bazille, 1868</span></button></div>
+    <div class="work" id="w-ange" role="tabpanel"><div class="zoomer"><div class="zoom" style="--r:1.464" data-scale="2.4"><div class="stage"><img src="a/mu-ange.webp" alt="L’Ange déchu, Alexandre Cabanel, 1847" loading="lazy"><button type="button" class="spot" style="left:34%;top:32%" data-t="Une larme coule. La rage et le défi, dans un seul œil."><span>Le regard</span></button><button type="button" class="spot" style="left:10%;top:52%" data-t="Elles s’assombrissent aux extrémités, comme avant de tomber."><span>Les ailes</span></button><button type="button" class="spot" style="left:48%;top:13%" data-t="Là-haut, les autres anges continuent sans lui."><span>Le ciel</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Cabanel a 24 ans quand il peint cet ange. Approche-toi.</p></div></div><div class="work" id="w-rencontre" role="tabpanel" hidden><div class="zoomer"><div class="zoom" style="--r:1.155" data-scale="2.4"><div class="stage"><img src="a/mu-rencontre.webp" alt="Bonjour Monsieur Courbet, Gustave Courbet, 1854" loading="lazy"><button type="button" class="spot" style="left:71%;top:29%" data-t="Courbet se représente en marcheur, son matériel sur le dos."><span>Le peintre</span></button><button type="button" class="spot" style="left:37%;top:27%" data-t="Alfred Bruyas vient à sa rencontre, avec son valet, sur la route de Montpellier."><span>Le mécène</span></button><button type="button" class="spot" style="left:48%;top:62%" data-t="Il est aux premières loges. La toile, elle, fit scandale : on accusa Courbet d’orgueil."><span>Le chien</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Une rencontre au bord de la route. Approche-toi.</p></div></div><div class="work" id="w-village" role="tabpanel" hidden><div class="zoomer"><div class="zoom" style="--r:0.6825" data-scale="2.4"><div class="stage"><img src="a/mu-village.webp" alt="Vue de village, Frédéric Bazille, 1868" loading="lazy"><button type="button" class="spot" style="left:56%;top:52%" data-t="Elle te regarde, assise à l’ombre du pin."><span>La jeune fille</span></button><button type="button" class="spot" style="left:42%;top:29%" data-t="C’est Castelnau-le-Lez, vu depuis le domaine familial du peintre."><span>Le village</span></button><button type="button" class="spot" style="left:61%;top:91%" data-t="F. Bazille, 1868. Il mourra à la guerre deux ans plus tard."><span>La signature</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Tout près de Montpellier, en été. Approche-toi.</p></div></div>
+    <small class="note">Démonstration, sans partenariat avec le musée. Reproductions du domaine public (Wikimedia Commons).</small>
+  </div>
+</section>
+<section id="montpellier" class="demo">
+  <h2>Première pièce&nbsp;: <em>Montpellier</em></h2>
+  <video src="a/film.mp4" poster="a/comedie-3d.webp" muted loop playsinline controls preload="none"></video>
+  <p class="vcredit">Maquette d’Enzo Valvasori · Données © IGN, © les contributeurs OpenStreetMap · <a href="credits-montpellier.html">Tous les crédits</a></p>
+  <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="p-comedie">La Comédie</button><button type="button" role="tab" aria-selected="false" aria-controls="p-peyrou">Le Peyrou</button><button type="button" role="tab" aria-selected="false" aria-controls="p-antigone">Antigone</button></div>
+  
+<article class="place" id="p-comedie" role="tabpanel">
+  <figure class="ba" style="--pos:50%">
+    <img src="a/comedie-now.webp" alt="La Comédie vue du ciel aujourd’hui" loading="lazy">
+    <img class="old" src="a/comedie-old.webp" alt="La Comédie vue du ciel entre 1950 et 1965" loading="lazy">
+    <input type="range" min="0" max="100" value="50" aria-label="Comparer hier et aujourd’hui">
+    <figcaption><span>1950-1965</span><span>Aujourd’hui</span></figcaption>
+  </figure>
+  <div class="told">
+    <h3>La place qui doit son nom à son théâtre</h3>
+    <p>La première place date de 1755. Le théâtre brûle en 1785, puis en 1881, et renaît à chaque fois. Les Trois Grâces que tu croises aujourd’hui sont un moulage&nbsp;: l’originale est au musée Fabre.</p>
+    <img class="shot" src="a/comedie-3d.webp" alt="La Comédie en 3D" loading="lazy">
+    <fieldset class="quiz" data-ok="1"><legend>Combien de fois le théâtre a-t-il brûlé&nbsp;?</legend><button type="button">Une fois</button><button type="button">Deux fois</button><button type="button">Cinq fois</button><output></output></fieldset>
+    <a class="src" href="https://fr.wikipedia.org/wiki/Place_de_la_Com%C3%A9die_(Montpellier)" target="_blank" rel="noopener">Source ↗</a>
+  </div>
+</article>
+<article class="place" id="p-peyrou" role="tabpanel" hidden>
+  <figure class="ba" style="--pos:50%">
+    <img src="a/peyrou-now.webp" alt="Le Peyrou vue du ciel aujourd’hui" loading="lazy">
+    <img class="old" src="a/peyrou-old.webp" alt="Le Peyrou vue du ciel entre 1950 et 1965" loading="lazy">
+    <input type="range" min="0" max="100" value="50" aria-label="Comparer hier et aujourd’hui">
+    <figcaption><span>1950-1965</span><span>Aujourd’hui</span></figcaption>
+  </figure>
+  <div class="told">
+    <h3>Une promenade au point le plus haut</h3>
+    <p>La ville la décide en 1688 et l’inaugure en 1690. L’arc de triomphe suit en 1691, puis le château d’eau, au bout de l’aqueduc, dans les années 1760.</p>
+    <img class="shot" src="a/peyrou-3d.webp" alt="Le Peyrou en 3D" loading="lazy">
+    <fieldset class="quiz" data-ok="0"><legend>En quelle année la promenade est-elle inaugurée&nbsp;?</legend><button type="button">1690</button><button type="button">1789</button><button type="button">1889</button><output></output></fieldset>
+    <a class="src" href="https://fr.wikipedia.org/wiki/Promenade_du_Peyrou" target="_blank" rel="noopener">Source ↗</a>
+  </div>
+</article>
+<article class="place" id="p-antigone" role="tabpanel" hidden>
+  <figure class="ba" style="--pos:50%">
+    <img src="a/antigone-now.webp" alt="Antigone vue du ciel aujourd’hui" loading="lazy">
+    <img class="old" src="a/antigone-old.webp" alt="Antigone vue du ciel entre 1950 et 1965" loading="lazy">
+    <input type="range" min="0" max="100" value="50" aria-label="Comparer hier et aujourd’hui">
+    <figcaption><span>1950-1965</span><span>Aujourd’hui</span></figcaption>
+  </figure>
+  <div class="told">
+    <h3>Du champ de tir à la Grèce antique</h3>
+    <p>Ici se trouvaient un ancien champ de tir militaire, un centre d’apprentissage et une friche d’usine. À partir de 1983, l’architecte catalan Ricardo Bofill y élève un quartier inspiré de l’Antiquité grecque. Fais glisser, tout change.</p>
+    
+    <fieldset class="quiz" data-ok="1"><legend>Qui a dessiné Antigone&nbsp;?</legend><button type="button">Antoni Gaudí</button><button type="button">Ricardo Bofill</button><button type="button">Jean Nouvel</button><output></output></fieldset>
+    <a class="src" href="https://fr.wikipedia.org/wiki/Antigone_(Montpellier)" target="_blank" rel="noopener">Source ↗</a>
+  </div>
+</article>
+</section>
+
+<section class="ideas">
+  <h2>Ce qu’on veut construire ensemble</h2>
+  <div class="idea totem">
+    <figure class="art"><img src="a/totems.webp" alt="Des totems de communes en miniature" loading="lazy"></figure>
+    <div><h3>Le totem</h3><p>Chaque commune choisit l’objet qui la représente, planté sur la carte&nbsp;: une tielle à Sète, une cigale, un menhir, ou la fameuse statue du rond-point.</p></div>
+  </div>
+  <div class="idea flip">
+    <figure class="art"><img src="a/jonction.webp" alt="Deux villages qui se raccordent" loading="lazy"></figure>
+    <div><h3>La jonction</h3><p>Deux communes voisines sont construites&nbsp;? La frontière s’efface et la route s’allume. Ton intérêt&nbsp;: convaincre le village d’à côté.</p></div>
+  </div>
+  <div class="idea">
+    <figure class="art"><img src="a/clochers.webp" alt="Deux villages rivalisent avec leurs clochers" loading="lazy"></figure>
+    <div><h3>La guerre des clochers</h3><p>Une rivalité bon enfant entre départements. «&nbsp;L’Hérault vient de passer devant le Gard.&nbsp;» Chocolatine contre pain au chocolat, avec des maquettes.</p></div>
+  </div>
+</section>
+
+
+<section class="forall">
+  <figure class="art"><img src="a/tous.webp" alt="Une grand-mère, un enfant et un homme en fauteuil explorent ensemble un territoire lumineux" loading="lazy"></figure>
+  <div><h2>La culture,<br><em>pour tout le monde.</em></h2>
+  <p>Depuis un canapé, une salle de classe, une chambre d’hôpital ou un village sans musée&nbsp;: on veut que chacun puisse visiter ce qui est à deux pas ou à mille kilomètres.</p></div>
+</section>
+<section id="communes" class="towns">
+  <h2>Mairies, musées, parcs, offices de tourisme&nbsp;:<br>faites vivre vos trésors comme un jeu.</h2>
+  <p class="lead">Dans le navigateur, sans appli à installer. Sur place ou depuis son canapé. Voici ce qu’on veut vous proposer.</p>
+  <dl>
+    <div><dt>Vos monuments</dt><dd>On s’en approche, leur histoire s’ouvre, courte et illustrée.</dd></div>
+    <div><dt>Le temps qui passe</dt><dd>Votre commune hier et aujourd’hui, depuis le ciel.</dd></div>
+    <div><dt>La chasse au trésor</dt><dd>Pour les familles, les écoles et les visiteurs, avec les associations du patrimoine.</dd></div>
+    <div><dt>Vos expositions</dt><dd>Une salle qui reste ouverte la nuit, des œuvres qu’on approche de près.</dd></div>
+    <div><dt>Votre nature</dt><dd>Faune, flore et paysages à découvrir, avec ce qu’il faut pour les protéger.</dd></div>
+    <div><dt>Vos temps forts</dt><dd>La fête votive et le marché apparaissent sur la carte.</dd></div>
+  </dl>
+  <a class="btn" href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml" target="_blank" rel="noopener">Parlons de votre commune</a>
+  <small>Montpellier sert ici d’exemple&nbsp;: ce n’est pas un partenariat avec la Ville.</small>
+</section>
+
+<section id="participer" class="join">
+  <h2>Mets ta ville<br>sur la <em>carte.</em></h2>
+  <ol><li><b>Trouve</b> ta commune sur la carte.</li><li><b>Construis-la</b>, à ta façon&nbsp;: réaliste ou low-poly.</li><li><b>Montre-la</b>, et recrute la commune d’à côté.</li></ol>
+  <a class="btn" href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml" target="_blank" rel="noopener">Je prends ma ville</a>
+  <details class="photos"><summary>Crédits des photos</summary>Chamois, bouquetin, marmotte, aigle&nbsp;: Giles Laurent (CC BY-SA 4.0) · Lagopède&nbsp;: Jan Frode Haugseth (CC BY-SA 3.0) · Chardon bleu&nbsp;: Hectonichus (CC BY-SA 3.0) · Génépi&nbsp;: Ghislain118 (CC BY-SA 3.0) · Lune&nbsp;: Gregory H. Revera (CC BY-SA 3.0, retouchée) · Wikimedia Commons, images redimensionnées.</details>
+  <details class="photos"><summary>Mentions légales</summary>Éditeur&nbsp;: Enzo Valvasori. Contact&nbsp;: <a href="mailto:contact@openworldfrance.fr">contact@openworldfrance.fr</a>. Hébergement&nbsp;: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Le site ne dépose pas de cookie&nbsp;; seul ton choix jour ou nuit est gardé dans ton navigateur. Les vidéos et images des projets présentés appartiennent à leurs auteurs&nbsp;: retrait sur simple demande.</details>
+  <p>© 2026 Enzo Valvasori · Données et photos aériennes © IGN · Histoire&nbsp;: Wikipédia (CC BY-SA)</p>
+</section>
+</main>
 <script type="module" src="js/main.js"></script>
+<script src="js/story.js" defer></script>
+<script src="js/explore.js" defer></script>
+<script type="module" src="js/mountain.js"></script>
 </body>
 </html>

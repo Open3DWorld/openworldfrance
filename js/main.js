@@ -39,7 +39,7 @@ for (const p of projects) {
   if (!places.has(k)) places.set(k, { key: k, name: p.commune, lat: p.lat, lon: p.lon, list: [] });
   places.get(k).list.push(p);
 }
-const baked = new Set(["montpellier", "marseille", "paris", "ajaccio", "chalons-en-champagne", "provins", "rouen", "arcachon", "artix"]);
+const baked = new Set(["montpellier", "marseille", "paris", "ajaccio", "chalons-en-champagne", "provins", "rouen", "arcachon", "artix", "caen", "le-mont-saint-michel"]);
 
 /* ---------- la France en hexagones ---------- */
 const K = 10, CX = 2.4, CY = 46.6, CO = Math.cos(CY * Math.PI / 180);
@@ -274,15 +274,15 @@ $("#card").onclick = () => {
   let size = 110; do { g.font = "800 " + size + "px Brico"; size -= 4; } while (g.measureText(current.name).width > 950);
   g.fillText(current.name, 60, 70);
   g.fillStyle = "#ff4d2e"; g.font = "700 40px Brico";
-  g.fillText(current.list.length ? "Déjà sur la map" : "Pionnier recherché", 62, 200);
-  g.fillStyle = dark ? "#f4f6ff" : "#0d1020"; g.font = "800 56px Brico"; g.fillText("Mets ta ville sur la map.", 60, 1190);
+  g.fillText(current.list.length ? "Déjà sur la carte" : "Pionnier recherché", 62, 200);
+  g.fillStyle = dark ? "#f4f6ff" : "#0d1020"; g.font = "800 56px Brico"; g.fillText("Mets ta ville sur la carte.", 60, 1190);
   g.font = "500 34px Brico"; g.fillText("openworldfrance.fr  ·  Données © IGN", 62, 1270);
   el("a", { href: c.toDataURL("image/png"), download: "openworldfrance-" + slug(current.name) + ".png" }).click();
 };
 
 /* thème, gestes, rendu */
 const setTheme = (d) => {
-  dark = d; root.dataset.theme = d ? "dark" : "light"; night.value = d ? 1 : 0;
+  dark = d; root.dataset.theme = d ? "dark" : "light"; $("#theme").setAttribute("aria-checked", String(d)); night.value = d ? 1 : 0;
   hemi.intensity = d ? 1.5 : 1.9; hemi.color.set(d ? "#8ea2ff" : "#ffffff"); hemi.groundColor.set(d ? "#10131f" : "#e6d5c3");
   sun.intensity = d ? 1.3 : 2.1; sun.color.set(d ? "#9db4ff" : "#fff0d8");
   paint(); if (mode === "town" && current) { buildTown(current.data, current.lat); }
@@ -296,13 +296,14 @@ canvas.onpointermove = (e) => {
   down = [e.clientX, e.clientY];
 };
 canvas.onpointerup = canvas.onpointercancel = () => { down = null; };
-canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoom = Math.max(0.5, Math.min(1.6, zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
-const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; };
+canvas.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoom = Math.max(0.5, Math.min(1.6, zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
+const resize = () => { $("#stage").style.height = innerHeight + "px"; renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; };
 addEventListener("resize", resize); resize();
 
 const look = new T.Vector3(), want = new T.Vector3(), at = new T.Vector3(), v3 = new T.Vector3();
 let first = true, last = performance.now();
 renderer.setAnimationLoop((now) => {
+  if (scrollY > innerHeight) { last = now; return; }
   const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
   const phone = camera.aspect < 0.9, W = innerWidth, H = innerHeight;
   if (mode === "town") {
@@ -313,7 +314,7 @@ renderer.setAnimationLoop((now) => {
     camera.setViewOffset(W, H, phone ? 0 : 190, phone ? H * 0.17 : 0, W, H);
   } else {
     rise(t);
-    const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(255, 168 / camera.aspect) : 194) * zoom;
+    const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(295, 200 / camera.aspect) : 194) * zoom;
     want.set(Math.sin(a) * Math.cos(el_) * dist, Math.sin(el_) * dist, Math.cos(a) * Math.cos(el_) * dist); at.set(phone ? 4 : 2, 0, 3);
     camera.setViewOffset(W, H, phone ? 0 : -W * 0.165, phone ? -H * 0.19 : 0, W, H);
   }
@@ -330,8 +331,8 @@ renderer.setAnimationLoop((now) => {
       p.el.classList.remove("dot");
       let w = p.el.offsetWidth, h = 30, bx = x - w / 2, by = y - h;
       const free = (l, t_, ww, hh) => !taken.some(([a, b, c, d]) => l < c && l + ww > a && t_ < d && t_ + hh > b);
-      const spot = [[-w / 2, -h], [-w / 2, 6], [8, -h / 2], [-w - 8, -h / 2]].find(([dx, dy]) => x + dx > 4 && x + dx + w < W - 4 && free(x + dx, y + dy, w, h));
-      if (spot) { bx = x + spot[0]; by = y + spot[1]; } else { p.el.classList.add("dot"); w = h = 18; bx = x - 9; by = y - 9; }
+      const spot = [[-w / 2, -h], [-w / 2, 6], [8, -h / 2], [-w - 8, -h / 2], [-22, -h - 4], [-22, 10]].find(([dx, dy]) => x + dx > 4 && x + dx + w < W - 4 && free(x + dx, y + dy, w, h));
+      if (spot) { bx = x + spot[0]; by = y + spot[1]; } else { p.el.classList.add("dot"); w = h = 18; bx = Math.min(W - 22, Math.max(4, x - 9)); by = y - 9; }
       taken.push([bx, by, bx + w, by + h]);
       p.el.style.transform = "translate(" + Math.round(bx) + "px," + Math.round(by) + "px)";
       p.el.style.visibility = t > 1.4 || still ? "visible" : "hidden";
