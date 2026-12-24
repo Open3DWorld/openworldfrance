@@ -19,8 +19,8 @@ scene.add(hemi, sun, sun.target);
 const france = new T.Group(), town = new T.Group();
 scene.add(france, town);
 
-let dark = false, mode = "france", t0 = performance.now(), born = 0, spin = 0, drag = 0, lift = 0, zoom = 1, current = null;
-const night = { value: 0 }, grow = { value: 0 };
+let mode = "france", t0 = performance.now(), born = 0, spin = 0, drag = 0, lift = 0, zoom = 1, current = null;
+const grow = { value: 0 };
 const hash = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const ease = (x) => { x = Math.min(1, Math.max(0, x)); const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
 
@@ -77,7 +77,7 @@ france.add(hexes);
 const M = new T.Matrix4(), col = new T.Color();
 const tint = (c) => {
   const lit = c.near < 3.6 + hash(c.i) * 1.8;
-  if (!lit) return col.set(dark ? (c.e > 0.5 ? "#8b97c4" : "#4b5788") : (c.e > 0.5 ? "#f4f6fb" : "#d9deea")).offsetHSL(0, 0, (hash(c.i) - 0.5) * 0.025);
+  if (!lit) return col.set(c.e > 0.5 ? "#f4f6fb" : "#d9deea").offsetHSL(0, 0, (hash(c.i) - 0.5) * 0.025);
   if (c.near < 1.1) return col.set("#ff4d2e");
   const pal = c.e > 0.56 ? "#f7f9ff" : c.e > 0.36 ? "#b9a477" : hash(c.i * 3) > 0.82 ? "#f2c94c" : hash(c.i * 7) > 0.5 ? "#4fbf67" : "#86d25a";
   return col.set(pal);
@@ -98,11 +98,11 @@ const rise = (t) => {
 /* ---------- la ville en diorama ---------- */
 const growShader = (mat, walls) => {
   mat.onBeforeCompile = (s) => {
-    s.uniforms.uGrow = grow; s.uniforms.uNight = night;
+    s.uniforms.uGrow = grow;
     s.vertexShader = "attribute float aDelay; attribute vec3 aWall; uniform float uGrow; varying vec3 vWall;\n" + s.vertexShader.replace("#include <begin_vertex>",
       "vec3 transformed=vec3(position); float k=clamp((uGrow-aDelay)/0.7,0.0,1.0); float e=1.0+2.9*pow(k-1.0,3.0)+1.9*pow(k-1.0,2.0); transformed.y*=max(e,0.002); vWall=aWall;");
-    if (walls) s.fragmentShader = "uniform float uNight; varying vec3 vWall;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>",
-      "#include <emissivemap_fragment>\n if(vWall.z>0.5){ vec2 g=vec2(vWall.x/3.2,vWall.y/3.0); vec2 f=fract(g); float w=step(.28,f.x)*step(f.x,.74)*step(.3,f.y)*step(f.y,.8); float r=fract(sin(dot(floor(g),vec2(12.99,78.23)))*43758.5); diffuseColor.rgb*=1.0-w*mix(.24,.4,uNight); totalEmissiveRadiance+=diffuseColor.rgb*.14*(1.0-uNight)+vec3(1.0,.66,.25)*w*step(.68,r)*uNight*1.5; }");
+    if (walls) s.fragmentShader = "varying vec3 vWall;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>",
+      "#include <emissivemap_fragment>\n if(vWall.z>0.5){ vec2 g=vec2(vWall.x/3.2,vWall.y/3.0); vec2 f=fract(g); float w=step(.28,f.x)*step(f.x,.74)*step(.3,f.y)*step(f.y,.8); float r=fract(sin(dot(floor(g),vec2(12.99,78.23)))*43758.5); diffuseColor.rgb*=1.0-w*.24; totalEmissiveRadiance+=diffuseColor.rgb*.14; }");
   };
   return mat;
 };
@@ -135,7 +135,6 @@ function buildTown(data, lat) {
     } }
     c.set(roofs[Math.floor(hash(n * 13) * roofs.length)]);
     if (h > 28) c.set("#c9cfdd");
-    if (dark) c.multiply(new T.Color("#aab6ea"));
     for (const f of s.tri) for (const i of f) v(s.all[i].x, h, -s.all[i].y, d, 0, 0);
   });
   const g = new T.BufferGeometry();
@@ -149,9 +148,9 @@ function buildTown(data, lat) {
   bm.castShadow = bm.receiveShadow = true; bm.frustumCulled = false;
   town.add(bm);
   const slab = (w, h, y, color) => { const m = new T.Mesh(new T.BoxGeometry(w, h, w), new T.MeshLambertMaterial({ color })); m.position.y = y; m.receiveShadow = true; town.add(m); };
-  slab(R * 2, 14, -7, dark ? "#3b466e" : "#e9e6df");
-  slab(R * 1.97, 30, -29, dark ? "#1a2034" : "#c9a67e");
-  town.add(flatMesh(data.v, 0.4, dark ? "#2f6b4a" : "#9bd66f"), flatMesh(data.w, 0.9, dark ? "#2456a8" : "#43b7f0"));
+  slab(R * 2, 14, -7, "#e9e6df");
+  slab(R * 1.97, 30, -29, "#c9a67e");
+  town.add(flatMesh(data.v, 0.4, "#9bd66f"), flatMesh(data.w, 0.9, "#43b7f0"));
   const spots = [];
   data.v.forEach((rings, n) => {
     const s = shape(rings);
@@ -267,31 +266,26 @@ const heroRight = () => { const h = document.querySelector("#hero"); return h.of
 /* carte à partager */
 $("#card").onclick = () => {
   const c = el("canvas", { width: 1080, height: 1350 }), g = c.getContext("2d");
-  g.fillStyle = dark ? "#070a12" : "#ffffff"; g.fillRect(0, 0, 1080, 1350);
+  g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1080, 1350);
   const w = renderer.domElement.width, h = renderer.domElement.height;
   const cam = new T.PerspectiveCamera(30, 1, 1, 8000);
   cam.position.set(Math.sin(0.5) * 1210, 1520, Math.cos(0.5) * 1210); cam.lookAt(0, -20, 0);
   renderer.setSize(1080, 1080, false); renderer.render(scene, cam);
   g.drawImage(renderer.domElement, 0, 160);
   renderer.setSize(stageW(), innerHeight, false);
-  g.fillStyle = dark ? "#f4f6ff" : "#0d1020"; g.textBaseline = "top";
+  g.fillStyle = "#0d1020"; g.textBaseline = "top";
   let size = 110; do { g.font = "800 " + size + "px Brico"; size -= 4; } while (g.measureText(current.name).width > 950);
   g.fillText(current.name, 60, 70);
   g.fillStyle = "#ff4d2e"; g.font = "700 40px Brico";
   g.fillText(current.list.length ? "Déjà sur la carte" : "Pionnier recherché", 62, 200);
-  g.fillStyle = dark ? "#f4f6ff" : "#0d1020"; g.font = "800 56px Brico"; g.fillText("Mets ta ville sur la carte.", 60, 1190);
+  g.fillStyle = "#0d1020"; g.font = "800 56px Brico"; g.fillText("Mets ta ville sur la carte.", 60, 1190);
   g.font = "500 34px Brico"; g.fillText("openworldfrance.fr  ·  Données © IGN", 62, 1270);
   el("a", { href: c.toDataURL("image/png"), download: "openworldfrance-" + slug(current.name) + ".png" }).click();
 };
 
-/* thème, gestes, rendu */
-const setTheme = (d) => {
-  dark = d; root.dataset.theme = d ? "dark" : "light"; $("#theme").setAttribute("aria-checked", String(d)); night.value = d ? 1 : 0;
-  hemi.intensity = d ? 1.5 : 1.9; hemi.color.set(d ? "#8ea2ff" : "#ffffff"); hemi.groundColor.set(d ? "#10131f" : "#e6d5c3");
-  sun.intensity = d ? 1.3 : 2.1; sun.color.set(d ? "#9db4ff" : "#fff0d8");
-  paint(); if (mode === "town" && current) { buildTown(current.data, current.lat); }
-};
-$("#theme").onclick = () => { setTheme(!dark); try { localStorage.setItem("owf-theme", dark ? "dark" : "light"); } catch {} };
+/* lumière, gestes, rendu */
+hemi.intensity = 1.9; hemi.color.set("#ffffff"); hemi.groundColor.set("#e6d5c3");
+sun.intensity = 2.1; sun.color.set("#fff0d8");
 let down = null;
 canvas.onpointerdown = (e) => { down = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
 canvas.onpointermove = (e) => {
@@ -343,6 +337,5 @@ renderer.setAnimationLoop((now) => {
     }
   }
 });
-let pref = null; try { pref = localStorage.getItem("owf-theme"); } catch {}
-stage(); setTheme(pref === "dark"); t0 = performance.now();
+stage(); paint(); t0 = performance.now();
 const hashCity = places.get(location.hash.slice(1)); if (hashCity) open(hashCity);

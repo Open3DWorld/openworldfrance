@@ -5,6 +5,8 @@
 <meta name="description" content="La France en 3D, construite commune par commune par celles et ceux qui la connaissent. Monuments, nature, musées : mets ta ville sur la carte.">
 <link rel="canonical" href="https://openworldfrance.fr/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://openworldfrance.fr/"><meta property="og:title" content="Mets ta ville sur la carte · OpenWorldFrance"><meta property="og:description" content="La France en 3D, construite commune par commune."><meta property="og:image" content="https://openworldfrance.fr/a/kit.webp">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Mets ta ville sur la carte · OpenWorldFrance</title>
 <link rel="stylesheet" href="style.css">
@@ -17,7 +19,7 @@
 <body>
 <header>
   <a class="brand" href="./">OpenWorld<b>France</b></a>
-  <nav><a href="#idee">L’idée</a><a href="#explorer">Explorer</a><a href="#musee">Musée</a><a href="#montpellier">Montpellier</a><a href="#communes">Communes</a><a class="go" href="#participer">Participer</a></nav><button id="theme" type="button" role="switch" aria-checked="false" aria-label="Mode nuit" title="Jour / nuit"><svg viewBox="0 0 44 44" aria-hidden="true"><defs><radialGradient id="th-sun" cx=".4" cy=".37" r=".66"><stop offset="0" stop-color="#fffef4" stop-opacity="1"/><stop offset="0.34" stop-color="#ffeb6e" stop-opacity="1"/><stop offset="0.72" stop-color="#ffb414" stop-opacity="1"/><stop offset="1" stop-color="#ee7400" stop-opacity="1"/></radialGradient><radialGradient id="th-sunhalo"><stop offset="0.3" stop-color="#ffffff" stop-opacity="1"/><stop offset="0.47" stop-color="#ffffff" stop-opacity="0.6"/><stop offset="0.74" stop-color="#ffffff" stop-opacity="0"/></radialGradient><radialGradient id="th-moonhalo"><stop offset="0.5" stop-color="#9db4ff" stop-opacity="0"/><stop offset="0.72" stop-color="#9db4ff" stop-opacity="0.22"/><stop offset="1" stop-color="#7d97ff" stop-opacity="0"/></radialGradient><mask id="th-crescent" maskUnits="userSpaceOnUse" x="0" y="0" width="44" height="44"><circle cx="22" cy="22" r="12" fill="#fff"/><circle cx="28.5" cy="17" r="10.5" fill="#000"/></mask></defs><g class="day"><circle class="halo" cx="22" cy="22" r="22" fill="url(#th-sunhalo)"/><path class="rays" d="M34.40 22.00L37.80 22.00M30.77 30.77L33.17 33.17M22.00 34.40L22.00 37.80M13.23 30.77L10.83 33.17M9.60 22.00L6.20 22.00M13.23 13.23L10.83 10.83M22.00 9.60L22.00 6.20M30.77 13.23L33.17 10.83" stroke="#ffb300" stroke-width="2.5" stroke-linecap="round"/><circle cx="22" cy="22" r="9.4" fill="url(#th-sun)"/></g><g class="night"><circle class="halo" cx="20" cy="24" r="20" fill="url(#th-moonhalo)"/><g class="glow"><image href="a/moon-warm.webp" x="10" y="10" width="24" height="24" mask="url(#th-crescent)"/></g><path d="M32 9q.5 2.6 3.1 3.1q-2.6.5-3.1 3.1q-.5-2.6-3.1-3.1q2.6-.5 3.1-3.1z" fill="#fff4c4"/></g></svg></button>
+  <nav><a href="#idee">L’idée</a><a href="#explorer">Explorer</a><a href="#musee">Musée</a><a href="#montpellier">Montpellier</a><a href="#communes">Communes</a><a class="go" href="#participer">Participer</a></nav>
 </header>
 <div id="stage">
 <canvas id="gl" aria-label="Carte 3D de la France"></canvas>
@@ -61,27 +63,28 @@
 <section id="explorer" class="wild">
   <div class="scene head"><h2>Un territoire,<br>c’est bien plus que <em>des toits.</em></h2><p>La montagne et la mer, les siècles, les pierres, les tableaux. Voilà ce qu’on veut faire entrer dans la carte.</p></div>
 
-  <div class="scene">
+  <div class="scene ecrins">
     <h3>Monte dans les Écrins</h3>
     <p>Un parc national depuis 1973. Fais tourner la montagne et pars à la rencontre de ses habitants.</p>
     <div class="alpine">
       <div id="massif"><canvas aria-label="Relief en 3D du massif des Écrins"></canvas><div class="pins"></div><button type="button" class="reset">Vue d’ensemble</button></div>
-      <aside id="sp-card" aria-live="polite"><img alt=""><h4></h4><p></p><small></small></aside>
+      <div class="side">
+        <aside id="sp-card" aria-live="polite"><img alt=""><h4></h4><p></p><small></small></aside>
+        <div class="ice">
+          <h4>Regarde un glacier reculer</h4>
+          <p>Le glacier Blanc, en 1950-1965 puis aujourd’hui. Fais glisser&nbsp;: la langue de glace a disparu.</p>
+          <figure class="ba" style="--pos:55%"><img src="a/glacier-now.webp" alt="Le front du glacier Blanc aujourd’hui" loading="lazy"><img class="old" src="a/glacier-old.webp" alt="Le front du glacier Blanc entre 1950 et 1965" loading="lazy"><input type="range" min="0" max="100" value="55" aria-label="Comparer le glacier hier et aujourd’hui"><figcaption><span>1950-1965</span><span>Aujourd’hui</span></figcaption></figure>
+        </div>
+      </div>
     </div>
     <small class="note">Relief réel (légèrement accentué) et photo aérienne IGN.</small>
-  </div>
-
-  <div class="scene">
-    <h3>Regarde un glacier reculer</h3>
-    <p>Le glacier Blanc, dans les années 1950-1965 puis aujourd’hui. Fais glisser&nbsp;: la langue de glace a disparu.</p>
-    <figure class="ba" style="--pos:55%"><img src="a/glacier-now.webp" alt="Le front du glacier Blanc aujourd’hui" loading="lazy"><img class="old" src="a/glacier-old.webp" alt="Le front du glacier Blanc entre 1950 et 1965" loading="lazy"><input type="range" min="0" max="100" value="55" aria-label="Comparer le glacier hier et aujourd’hui"><figcaption><span>1950-1965</span><span>Aujourd’hui</span></figcaption></figure>
   </div>
 
   <div class="scene"><h3>Plonge sous la surface</h3><div class="zoomer"><div class="zoom" style="--r:1.5" data-scale="2.4"><div class="stage"><img src="a/mer.webp" alt="Coupe d’une calanque avec sa vie sous-marine" loading="lazy"><button type="button" class="spot" style="left:40%;top:57%" data-t="Le mérou naît femelle et peut devenir mâle. Il vit une cinquantaine d’années."><span>Mérou</span></button><button type="button" class="spot" style="left:38%;top:76%" data-t="La posidonie n’est pas une algue : c’est une plante à fleurs sous la mer, et un abri pour quantité d’espèces."><span>Posidonie</span></button><button type="button" class="spot" style="left:19%;top:66%" data-t="Timide et malin. La femelle pond de 70 000 à 600 000 œufs."><span>Poulpe</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Touche un habitant pour plonger.</p></div></div>
 
   <div class="scene">
     <h3>Traverse le temps</h3>
-    <div class="eras"><button type="button" data-x="0" data-t="Des mains peignent sur la roche, un mammouth passe." class=on>Préhistoire</button><button type="button" data-x="0.34" data-t="Rome fait voyager l’eau sur des arches de pierre.">Antiquité</button><button type="button" data-x="0.66" data-t="Le village se serre sous le château, c’est jour de marché.">Moyen Âge</button><button type="button" data-x="1" data-t="Les fenêtres s’allument, le tramway passe. La suite, c’est toi.">Aujourd’hui</button></div>
+    <div class="eras"><button type="button" data-x="0" data-t="Des mains peignent sur la roche, un mammouth passe." class=on>Préhistoire</button><button type="button" data-x="0.34" data-t="Rome fait voyager l’eau sur des arches de pierre.">Antiquité</button><button type="button" data-x="0.66" data-t="Le village se serre sous le château, c’est jour de marché.">Moyen Âge</button><button type="button" data-x="1" data-t="Le tramway passe, les terrasses sont pleines. La suite, c’est toi.">Aujourd’hui</button></div>
     <div class="pan" tabindex="0" aria-label="Une vallée à travers les âges, à faire défiler"><img src="a/temps.webp" alt="Une même vallée de la préhistoire à aujourd’hui" loading="lazy" draggable="false"></div>
     <p class="era-told" aria-live="polite">Des mains peignent sur la roche, un mammouth passe.</p>
   </div>
@@ -190,7 +193,7 @@
     </div>
     <img src="a/kit-fin.webp" width="1500" height="1000" alt="Une main pose la dernière pièce d’une France en miniature" loading="lazy">
   </div>
-  <div class="base"><nav><a href="#explorer">Explorer</a><a href="#musee">Musée</a><a href="#montpellier">Montpellier</a><a href="https://github.com/Open3DWorld/openworldfrance" target="_blank" rel="noopener">GitHub</a></nav><details class="photos"><summary>Crédits des photos</summary>Chamois, bouquetin, marmotte, aigle&nbsp;: Giles Laurent (CC BY-SA 4.0) · Lagopède&nbsp;: Jan Frode Haugseth (CC BY-SA 3.0) · Chardon bleu&nbsp;: Hectonichus (CC BY-SA 3.0) · Génépi&nbsp;: Ghislain118 (CC BY-SA 3.0) · Lune&nbsp;: Gregory H. Revera (CC BY-SA 3.0, retouchée) · Wikimedia Commons, images redimensionnées. Blasons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_N%C3%AEmes_(Gard).svg" target="_blank" rel="noopener">Nîmes</a> (Henrysalome, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_Annecy_(Haute-Savoie).svg" target="_blank" rel="noopener">Annecy</a> (Thom.lanaud, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_Bayonne.svg" target="_blank" rel="noopener">Bayonne</a> (Vagabond des collines~commonswiki, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_S%C3%A8te_(H%C3%A9rault).svg" target="_blank" rel="noopener">Sète</a> (Spedona, CC BY-SA 3.0).</details><details class="photos"><summary>Mentions légales</summary>Éditeur&nbsp;: Enzo Valvasori. Contact&nbsp;: <a href="mailto:contact@openworldfrance.fr">contact@openworldfrance.fr</a>. Hébergement&nbsp;: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</details><p class="c">© 2026 OpenWorldFrance · Données BD TOPO, LiDAR HD et photos aériennes © IGN · Histoire : Wikipédia (CC BY-SA)</p></div>
+  <div class="base"><nav><a href="#explorer">Explorer</a><a href="#musee">Musée</a><a href="#montpellier">Montpellier</a><a href="https://github.com/Open3DWorld/openworldfrance" target="_blank" rel="noopener">GitHub</a></nav><details class="photos"><summary>Crédits des photos</summary>Chamois, bouquetin, marmotte, aigle&nbsp;: Giles Laurent (CC BY-SA 4.0) · Lagopède&nbsp;: Jan Frode Haugseth (CC BY-SA 3.0) · Chardon bleu&nbsp;: Hectonichus (CC BY-SA 3.0) · Génépi&nbsp;: Ghislain118 (CC BY-SA 3.0) · Wikimedia Commons, images redimensionnées. Blasons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_N%C3%AEmes_(Gard).svg" target="_blank" rel="noopener">Nîmes</a> (Henrysalome, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_Annecy_(Haute-Savoie).svg" target="_blank" rel="noopener">Annecy</a> (Thom.lanaud, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_Bayonne.svg" target="_blank" rel="noopener">Bayonne</a> (Vagabond des collines~commonswiki, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_S%C3%A8te_(H%C3%A9rault).svg" target="_blank" rel="noopener">Sète</a> (Spedona, CC BY-SA 3.0).</details><details class="photos"><summary>Mentions légales</summary>Éditeur&nbsp;: Enzo Valvasori. Contact&nbsp;: <a href="mailto:contact@openworldfrance.fr">contact@openworldfrance.fr</a>. Hébergement&nbsp;: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis.</details><p class="c">© 2026 OpenWorldFrance · Données BD TOPO, LiDAR HD et photos aériennes © IGN · Histoire : Wikipédia (CC BY-SA)</p></div>
 </section>
 <script>(()=>{const i=document.querySelector('#commune'),a=document.querySelector('#pose'),base=a.href;const fit=()=>{i.style.fontSize='';let f=parseFloat(getComputedStyle(i).fontSize);while(i.scrollWidth>i.clientWidth&&f>16)i.style.fontSize=(--f)+'px'};i.oninput=()=>{const n=i.value.trim();a.href=n?base+'&title='+encodeURIComponent('Ma ville : '+n):base;fit()};i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim()){e.preventDefault();a.click()}};addEventListener('resize',fit)})()</script>
 </main>

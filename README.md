@@ -26,8 +26,8 @@ OpenWorldFrance les rassemble sur **une seule carte**. Plus il y a de créateurs
 
 <table>
 <tr>
-<td width="50%"><img src="docs/img/ville-nuit.jpg" alt="Le centre de Montpellier de nuit, fenêtres allumées"></td>
-<td width="50%"><img src="docs/img/france-nuit.jpg" alt="La carte de France en thème noir"></td>
+<td width="50%"><img src="docs/img/ecrins.jpg" alt="Le massif des Écrins en 3D, avec la fiche d’un animal et le recul du glacier Blanc"></td>
+<td width="50%"><img src="docs/img/fiche.jpg" alt="Zoom sous la surface d’une calanque avec la fiche du mérou brun"></td>
 </tr>
 </table>
 

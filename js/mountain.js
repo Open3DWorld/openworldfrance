@@ -52,18 +52,34 @@ async function start() {
   for (let i = 0; i < pos.count; i++) pos.setY(i, Y(h[i]));
   geo.computeVertexNormals();
   scene.add(new T.Mesh(geo, new T.MeshLambertMaterial({ map: tex })));
-  const side = [];
-  const edge = (idx) => {
+  const side = [], uv = [], shade = [];
+  let top = 0; for (let i = 0; i < pos.count; i++) top = Math.max(top, pos.getY(i));
+  const edge = (idx, k) => {
     for (let a = 0; a < G - 1; a++) {
       const i = idx(a), j = idx(a + 1);
       const p = [pos.getX(i), pos.getY(i), pos.getZ(i)], q = [pos.getX(j), pos.getY(j), pos.getZ(j)];
       side.push(...p, p[0], -0.7, p[2], ...q, ...q, p[0], -0.7, p[2], q[0], -0.7, q[2]);
+      const u = a / (G - 1) * 2, v = u + 2 / (G - 1), vp = (p[1] + 0.7) / (top + 0.7), vq = (q[1] + 0.7) / (top + 0.7);
+      uv.push(u, vp, u, 0, v, vq, v, vq, u, 0, v, 0);
+      for (let n = 0; n < 6; n++) shade.push(k, k, k);
     }
   };
-  edge((a) => a); edge((a) => (G - 1) * G + a); edge((a) => a * G); edge((a) => a * G + G - 1);
+  edge((a) => a, 1); edge((a) => (G - 1) * G + a, 0.9); edge((a) => a * G, 0.72); edge((a) => a * G + G - 1, 0.8);
   const sideGeo = new T.BufferGeometry();
   sideGeo.setAttribute("position", new T.Float32BufferAttribute(side, 3));
-  scene.add(new T.Mesh(sideGeo, new T.MeshBasicMaterial({ color: 0x18233f, side: T.DoubleSide })));
+  sideGeo.setAttribute("uv", new T.Float32BufferAttribute(uv, 2));
+  sideGeo.setAttribute("color", new T.Float32BufferAttribute(shade, 3));
+  const strata = document.createElement("canvas"); strata.width = strata.height = 512;
+  const c2 = strata.getContext("2d"), grad = c2.createLinearGradient(0, 0, 0, 512);
+  grad.addColorStop(0, "#a9a39a"); grad.addColorStop(1, "#7d756c"); c2.fillStyle = grad; c2.fillRect(0, 0, 512, 512);
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (let n = 0; n < 2600; n++) {
+    const x = rnd() * 512, y = rnd() * 512, r = 3 + rnd() * 14;
+    c2.fillStyle = rnd() > 0.5 ? "rgba(255,248,236,.10)" : "rgba(50,40,32,.11)";
+    c2.beginPath(); c2.moveTo(x, y - r * 0.6); c2.lineTo(x + r, y); c2.lineTo(x + r * 0.2, y + r); c2.lineTo(x - r * 0.8, y + r * 0.3); c2.fill();
+  }
+  const rock = new T.CanvasTexture(strata); rock.wrapS = T.RepeatWrapping; rock.colorSpace = T.SRGBColorSpace;
+  scene.add(new T.Mesh(sideGeo, new T.MeshBasicMaterial({ map: rock, vertexColors: true, side: T.DoubleSide })));
   scene.add(new T.HemisphereLight(0xdfe9ff, 0x2a3350, 2));
   const sun = new T.DirectionalLight(0xffe3bd, 1.5);
   sun.position.set(-8, 7, 4);
@@ -124,7 +140,7 @@ async function start() {
     }
     dist += (goalDist - dist) * 0.05;
     look.lerp(goalLook, 0.05);
-    const r = dist * Math.max(1, 0.95 / camera.aspect);
+    const r = dist * Math.max(1, (camera.aspect >= 1 ? 1.45 : 1.05) / camera.aspect);
     camera.position.set(look.x + Math.sin(yaw) * r * 0.8, look.y + r * 0.56, look.z + Math.cos(yaw) * r * 0.8);
     camera.lookAt(look);
     renderer.render(scene, camera);
