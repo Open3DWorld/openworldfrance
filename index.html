@@ -10,6 +10,8 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="story.css">
 <link rel="stylesheet" href="explore.css">
+<link rel="stylesheet" href="village.css">
+<link rel="stylesheet" href="fin.css">
 </head>
 <body>
 <header>
@@ -168,29 +170,28 @@
   <div><h2>La culture,<br><em>pour tout le monde.</em></h2>
   <p>Depuis un canapé, une salle de classe, une chambre d’hôpital ou un village sans musée&nbsp;: on veut que chacun puisse visiter ce qui est à deux pas ou à mille kilomètres.</p></div>
 </section>
-<section id="communes" class="towns">
-  <h2>Mairies, musées, parcs, offices de tourisme&nbsp;:<br>faites vivre vos trésors comme un jeu.</h2>
-  <p class="lead">Dans le navigateur, sans appli à installer. Sur place ou depuis son canapé. Voici ce qu’on veut vous proposer.</p>
-  <dl>
-    <div><dt>Vos monuments</dt><dd>On s’en approche, leur histoire s’ouvre, courte et illustrée.</dd></div>
-    <div><dt>Le temps qui passe</dt><dd>Votre commune hier et aujourd’hui, depuis le ciel.</dd></div>
-    <div><dt>La chasse au trésor</dt><dd>Pour les familles, les écoles et les visiteurs, avec les associations du patrimoine.</dd></div>
-    <div><dt>Vos expositions</dt><dd>Une salle qui reste ouverte la nuit, des œuvres qu’on approche de près.</dd></div>
-    <div><dt>Votre nature</dt><dd>Faune, flore et paysages à découvrir, avec ce qu’il faut pour les protéger.</dd></div>
-    <div><dt>Vos temps forts</dt><dd>La fête votive et le marché apparaissent sur la carte.</dd></div>
-  </dl>
-  <a class="btn" href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml" target="_blank" rel="noopener">Parlons de votre commune</a>
-  <small>Montpellier sert ici d’exemple&nbsp;: ce n’est pas un partenariat avec la Ville.</small>
+<section id="communes" class="village">
+  <h2>Et chez toi, <br>qu’est-ce qu’on <em>raconte&nbsp;?</em></h2>
+  <div class="vmap"><img src="a/village.webp" width="1528" height="1003" alt="Un village : église, vieilles pierres, petit musée, fête sur la place, chasse au trésor et rivière" loading="lazy"><button type="button" style="left:23.9%;top:24.9%" data-q="Depuis quand sonne-t-il&nbsp;?" aria-label="Le clocher" aria-pressed="true"></button><button type="button" style="left:65.8%;top:19.8%" data-q="Qu’est-ce qu’il y avait là avant&nbsp;?" aria-label="Les vieilles pierres" aria-pressed="false"></button><button type="button" style="left:42.7%;top:47.8%" data-q="Quel tableau faut-il voir de tout près&nbsp;?" aria-label="Le petit musée" aria-pressed="false"></button><button type="button" style="left:80.0%;top:47.8%" data-q="Quel jour tout le monde sort-il&nbsp;?" aria-label="La fête" aria-pressed="false"></button><button type="button" style="left:21.8%;top:67.6%" data-q="Où cacherais-tu le premier indice&nbsp;?" aria-label="La chasse au trésor" aria-pressed="false"></button><button type="button" style="left:66.8%;top:74.0%" data-q="Qui vit ici, et comment le protéger&nbsp;?" aria-label="La rivière" aria-pressed="false"></button></div>
+  <div class="foot">
+  <p class="tale" aria-live="polite"><b>Le clocher</b><span>Depuis quand sonne-t-il&nbsp;?</span></p>
+  <a class="btn" href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml" target="_blank" rel="noopener">Raconte-nous ton village</a>
+  </div>
 </section>
+<script>document.querySelectorAll('.vmap button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.vmap button').forEach(o=>o.setAttribute('aria-pressed',String(o===b)));const t=document.querySelector('.tale'),n=document.createElement('b'),q=document.createElement('span');n.textContent=b.getAttribute('aria-label');q.textContent=b.dataset.q;t.replaceChildren(n,q)})</script>
 
-<section id="participer" class="join">
-  <h2>Mets ta ville<br>sur la <em>carte.</em></h2>
-  <ol><li><b>Trouve</b> ta commune sur la carte.</li><li><b>Construis-la</b>, à ta façon&nbsp;: réaliste ou low-poly.</li><li><b>Montre-la</b>, et recrute la commune d’à côté.</li></ol>
-  <a class="btn" href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml" target="_blank" rel="noopener">Je prends ma ville</a>
-  <details class="photos"><summary>Crédits des photos</summary>Chamois, bouquetin, marmotte, aigle&nbsp;: Giles Laurent (CC BY-SA 4.0) · Lagopède&nbsp;: Jan Frode Haugseth (CC BY-SA 3.0) · Chardon bleu&nbsp;: Hectonichus (CC BY-SA 3.0) · Génépi&nbsp;: Ghislain118 (CC BY-SA 3.0) · Lune&nbsp;: Gregory H. Revera (CC BY-SA 3.0, retouchée) · Wikimedia Commons, images redimensionnées.</details>
-  <details class="photos"><summary>Mentions légales</summary>Éditeur&nbsp;: Enzo Valvasori. Contact&nbsp;: <a href="mailto:contact@openworldfrance.fr">contact@openworldfrance.fr</a>. Hébergement&nbsp;: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Le site ne dépose pas de cookie&nbsp;; seul ton choix jour ou nuit est gardé dans ton navigateur. Les vidéos et images des projets présentés appartiennent à leurs auteurs&nbsp;: retrait sur simple demande.</details>
-  <p>© 2026 Enzo Valvasori · Données et photos aériennes © IGN · Histoire&nbsp;: Wikipédia (CC BY-SA)</p>
+<section id="participer" class="fin">
+  <div class="two">
+    <div>
+      <h2>Il manque</h2>
+      <div class="sign"><label class="plate"><input id="commune" maxlength="45" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="TA VILLE" aria-label="Écris le nom de ta ville"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16 5l3 3L8 19z"/></svg></label><i></i><i></i></div>
+      <a class="btn" id="pose" href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml" target="_blank" rel="noopener">Je pose ma ville</a>
+    </div>
+    <img src="a/kit-fin.webp" width="1500" height="1000" alt="Une main pose la dernière pièce d’une France en miniature" loading="lazy">
+  </div>
+  <div class="base"><nav><a href="#explorer">Explorer</a><a href="#musee">Musée</a><a href="#montpellier">Montpellier</a><a href="https://github.com/Open3DWorld/openworldfrance" target="_blank" rel="noopener">GitHub</a></nav><details class="photos"><summary>Crédits des photos</summary>Chamois, bouquetin, marmotte, aigle&nbsp;: Giles Laurent (CC BY-SA 4.0) · Lagopède&nbsp;: Jan Frode Haugseth (CC BY-SA 3.0) · Chardon bleu&nbsp;: Hectonichus (CC BY-SA 3.0) · Génépi&nbsp;: Ghislain118 (CC BY-SA 3.0) · Lune&nbsp;: Gregory H. Revera (CC BY-SA 3.0, retouchée) · Wikimedia Commons, images redimensionnées.</details><details class="photos"><summary>Mentions légales</summary>Éditeur&nbsp;: Enzo Valvasori. Contact&nbsp;: <a href="mailto:contact@openworldfrance.fr">contact@openworldfrance.fr</a>. Hébergement&nbsp;: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, États-Unis. Montpellier sert d’exemple, sans partenariat avec la Ville. Le site ne dépose pas de cookie&nbsp;; seul ton choix jour ou nuit est gardé dans ton navigateur. Les vidéos et images des projets présentés appartiennent à leurs auteurs&nbsp;: retrait sur simple demande.</details><p class="c">© 2026 Enzo Valvasori · Données et photos aériennes © IGN · Histoire : Wikipédia (CC BY-SA)</p></div>
 </section>
+<script>(()=>{const i=document.querySelector('#commune'),a=document.querySelector('#pose'),base=a.href;const fit=()=>{i.style.fontSize='';let f=parseFloat(getComputedStyle(i).fontSize);while(i.scrollWidth>i.clientWidth&&f>16)i.style.fontSize=(--f)+'px'};i.oninput=()=>{const n=i.value.trim();a.href=n?base+'&title='+encodeURIComponent('Ma ville : '+n):base;fit()};i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim()){e.preventDefault();a.click()}};addEventListener('resize',fit)})()</script>
 </main>
 <script type="module" src="js/main.js"></script>
 <script src="js/story.js" defer></script>

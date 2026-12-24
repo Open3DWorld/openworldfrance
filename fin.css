@@ -1,0 +1,18 @@
+#story section.fin{padding:0;overflow:hidden;border-top:1px solid var(--line)}
+.fin .two{display:grid;grid-template-columns:1fr 1.25fr;align-items:center;gap:24px;padding:clamp(40px,5vw,64px) 0 8px clamp(18px,8vw,150px)}
+#story .fin h2{font-size:clamp(48px,7vw,104px);line-height:.98;margin:0 0 18px}
+.fin img{display:block;width:100%;max-width:860px;height:auto;justify-self:end}
+.fin .sign{position:relative;width:min(100%,520px);padding-bottom:58px;margin-bottom:26px}
+.fin .plate{position:relative;z-index:1;display:block;background:#fff;border:9px solid #d2202f;border-radius:14px;box-shadow:0 0 0 3px #fff,0 14px 30px rgba(13,16,32,.22);cursor:text}
+.fin .plate:focus-within{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--ink)}
+.fin input{display:block;width:100%;border:0;outline:0;background:none;text-align:center;text-transform:uppercase;font:800 clamp(30px,4.4vw,58px)/1.1 Brico,system-ui,sans-serif;height:1.75em;padding:0 40px;color:#0d1020;border-radius:6px}
+.fin input::placeholder{color:#0d1020;opacity:1}.fin input:focus::placeholder{opacity:.28}
+.fin .plate svg{position:absolute;right:12px;top:50%;width:22px;height:22px;margin-top:-11px;fill:none;stroke:#8b93a1;stroke-width:2;stroke-linejoin:round;pointer-events:none}
+.fin .plate:focus-within svg,.fin input:not(:placeholder-shown)+svg{display:none}
+.fin .sign i{position:absolute;bottom:0;width:12px;height:66px;background:linear-gradient(90deg,#8b93a1,#dfe3ea 45%,#7f8794)}.fin .sign i:nth-of-type(1){left:20%}.fin .sign i:nth-of-type(2){right:20%}
+.fin .btn{display:inline-block}
+.fin .base{display:flex;flex-wrap:wrap;gap:10px 26px;align-items:baseline;justify-content:center;font-size:14px;line-height:1.5;padding:26px clamp(18px,4vw,56px);color:var(--soft)}
+.fin .base nav{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:center}.fin .base a{color:inherit}.fin .base nav a{font-weight:700;text-decoration:none}
+#story .fin .base .photos{margin:0;font-size:14px}.fin .base summary{cursor:pointer}.fin .base details[open]{flex-basis:100%;max-width:60em;order:3}
+#story .fin .base p.c{flex-basis:100%;margin:0;text-align:center;order:4;font-size:13px}
+@media(max-width:700px){.fin .two{grid-template-columns:1fr;text-align:center;padding-left:0}.fin .two>div{padding:0 18px}.fin .sign{margin-left:auto;margin-right:auto}}
