@@ -141,3 +141,6 @@ html header.solid{background:#fff}
 @media(max-width:900px){.totems{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:560px){.totems{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.totems img{transition:none}.totems li:hover img{transform:none}}
+
+/* alternance : fiche à gauche */
+@media(min-width:901px){.zoomer.fiche-gauche{grid-template-columns:clamp(300px,32%,380px) minmax(0,1fr)}.zoomer.fiche-gauche .fiche{order:-1}}
