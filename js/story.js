@@ -16,6 +16,6 @@
     }));
   });
   const video = document.querySelector(".demo video");
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+  if (video && !matchMedia("(prefers-reduced-motion: reduce)").matches)
     new IntersectionObserver(([e]) => { if (e.isIntersecting) video.play().catch(() => {}); else video.pause(); }, { threshold: 0.4 }).observe(video);
 })();
