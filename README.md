@@ -58,7 +58,7 @@ Données © IGN (BD TOPO, Licence Ouverte) · Relief : Terrain Tiles · [Three.j
 
 ## Licence
 
-**© 2026 Enzo Valvasori. Tous droits réservés.** Le code, les textes et les visuels ne peuvent pas être réutilisés sans autorisation écrite. Voir [LICENSE](LICENSE), qui liste aussi les éléments de tiers.
+© 2026 Enzo Valvasori. Tu peux lire le code, le forker sur GitHub et le lancer chez toi pour contribuer. Pour le réutiliser ailleurs, demande-moi. Détails : [LICENSE](LICENSE).
 
 <div align="center">
 
