@@ -42,9 +42,9 @@ OpenWorld France les rassemble sur **une seule carte**. Plus il y a de créateur
 
 ## Participer
 
-Tu construis ta ville, ou tu veux t’y mettre ? [**Ouvre une demande « Je prends ma ville »**](https://github.com/Recreabox/openworldfrance/issues/new?template=ma-ville.yml).
+Tu construis ta ville, ou tu veux t’y mettre ? [**Ouvre une demande « Je prends ma ville »**](https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml).
 
-Ton projet apparaît déjà et tu veux le corriger ou le retirer ? [Dis-le ici](https://github.com/Recreabox/openworldfrance/issues/new?template=correction.yml).
+Ton projet apparaît déjà et tu veux le corriger ou le retirer ? [Dis-le ici](https://github.com/Open3DWorld/openworldfrance/issues/new?template=correction.yml).
 
 ## Où on en est
 
