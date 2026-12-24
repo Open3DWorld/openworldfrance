@@ -36,3 +36,13 @@
 @keyframes scribble{25%{transform:translate(-2px,1px) rotate(-12deg)}75%{transform:translate(3px,-1px) rotate(10deg)}}
 @media(max-width:700px){.fin .edit{right:-8px;top:-28px;font-size:14px;padding:8px 14px 8px 11px}}
 @media(prefers-reduced-motion:reduce){.fin .sign:hover,.fin .edit,.fin .ghost u,.fin .sign:hover .plate .edit svg{animation:none}}
+/* fond plan d'architecte */
+#story section.fin{border-top:0;background-color:#11458f;background-image:linear-gradient(rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.15) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.065) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.065) 1px,transparent 1px),radial-gradient(110% 100% at 68% 35%,#1a5ab6,#0c3270 85%);background-size:120px 120px,120px 120px,24px 24px,24px 24px,100% 100%;background-position:center top}
+.fin .two{position:relative;isolation:isolate}
+.fin .two::before{content:"";position:absolute;z-index:-1;right:0;top:0;bottom:0;width:58%;background:url(a/blueprint.svg) center/contain no-repeat;pointer-events:none}
+.fin .two>img{filter:drop-shadow(0 26px 30px rgba(3,16,42,.55))}
+#story section.fin h2{color:#fff}
+#story section.fin .btn{background:#fff;color:#0d1020}
+#story section.fin .base,#story section.fin .base :is(p,a,summary,details,nav){color:#dbe8fd}
+.fin .plate:focus-within{box-shadow:0 0 0 3px #fff,0 0 0 8px #8fc2ff}
+@media(max-width:700px){.fin .two::before{width:100%;top:auto;height:52%}}
