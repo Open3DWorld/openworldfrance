@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Mets ta ville sur la map · OpenWorld France</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Carte 3D de la France"></canvas>
+<div id="labels"></div>
+<header>
+  <a class="brand" href="./">openworld<b>france</b></a>
+  <button id="theme" type="button" aria-label="Changer de thème">◐</button>
+</header>
+<section id="hero">
+  <h1>Mets ta ville<br>sur la <em>map.</em></h1>
+  <p>La France se reconstruit en 3D, ville par ville. Trouve la tienne.</p>
+  <form id="search" autocomplete="off">
+    <input id="q" type="search" placeholder="Ta ville, ton village…" aria-label="Nom de ta commune">
+    <button type="submit">Go</button>
+    <ul id="sug" hidden></ul>
+  </form>
+</section>
+<aside id="panel" hidden>
+  <button id="back" type="button">← La France</button>
+  <h2 id="name"></h2>
+  <p id="where"></p>
+  <div id="creators"></div>
+  <div class="actions">
+    <button id="claim" type="button" class="primary">Je la construis</button>
+    <button id="card" type="button">Ma carte à partager</button>
+  </div>
+  <p id="how" hidden>Pars des données ouvertes de l’IGN (BD TOPO, LiDAR HD), façonne ta ville avec Three.js ou Blender, puis montre-la. Le Discord ouvre bientôt.</p>
+</aside>
+<p id="status" role="status"></p>
+<footer>© 2026 Enzo Valvasori · Données © IGN · Relief Terrain Tiles</footer>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

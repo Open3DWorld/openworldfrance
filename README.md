@@ -48,17 +48,17 @@ Ton projet apparaît déjà et tu veux le corriger ou le retirer ? [Dis-le ici](
 
 ## Où on en est
 
-Le site est en préparation. La première version montre la France en relief et génère n’importe quelle commune en 3D.
+Le site est en préparation, et son code est dans ce dépôt. La première version montre la France en relief et génère n’importe quelle commune en 3D.
 
 Envisagé ensuite : un compte créateur avec GitHub, et ton modèle 3D affiché directement sur la map.
 
 ## Crédits
 
-Données © IGN (BD TOPO, Licence Ouverte).
+Données © IGN (BD TOPO, Licence Ouverte) · Relief : Terrain Tiles · [Three.js](https://github.com/mrdoob/three.js) (MIT) · Police [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (OFL).
 
 ## Licence
 
-**© 2026 Enzo Valvasori. Tous droits réservés.** Les textes et les visuels de cette présentation ne peuvent pas être réutilisés sans autorisation écrite. Voir [LICENSE](LICENSE).
+**© 2026 Enzo Valvasori. Tous droits réservés.** Le code, les textes et les visuels ne peuvent pas être réutilisés sans autorisation écrite. Voir [LICENSE](LICENSE), qui liste aussi les éléments de tiers.
 
 <div align="center">
 

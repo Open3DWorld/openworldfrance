@@ -1,0 +1,5 @@
+# Médias des créateurs : non versionnés
+media/
+node_modules/
+.env
+.DS_Store

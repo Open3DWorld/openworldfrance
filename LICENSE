@@ -17,9 +17,12 @@ Proposer une contribution (issue, pull request) autorise Enzo Valvasori à
 l'utiliser, la modifier et la publier dans le cadre du projet. Les villes et
 projets des créateurs restent leur propriété.
 
-ÉLÉMENTS DE TIERS, non couverts par cette licence :
-- Données IGN visibles sur les images : Licence Ouverte
-- Noms, titres et projets des créateurs : leurs auteurs respectifs
+ÉLÉMENTS DE TIERS, non couverts par cette licence et soumis à la leur :
+- Three.js (vendor/) : licence MIT
+- Police Bricolage Grotesque (fonts/) : SIL Open Font License 1.1
+- Données IGN : Licence Ouverte
+- Relief : Terrain Tiles, selon les conditions de ses sources
+- Noms, titres et contenus des projets cités : leurs auteurs respectifs
 
 Le projet est fourni « en l'état », sans aucune garantie.
 

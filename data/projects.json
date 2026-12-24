@@ -1,0 +1,349 @@
+[
+ {
+  "slug": "chalons-en-champagne-parcs",
+  "titre": "Les trois parcs de Châlons-en-Champagne",
+  "commune": "Châlons-en-Champagne",
+  "codeInsee": "51108",
+  "departement": "51",
+  "lat": 48.9656,
+  "lon": 4.3801,
+  "auteur": "Nicolas (u/Link182_)",
+  "auteurUrl": "https://www.reddit.com/user/Link182_/",
+  "sourceUrl": "https://www.reddit.com/r/threejs/comments/1ysf3d1/",
+  "demoUrl": null,
+  "techno": "Three.js (WebGL), Blender, données cartographiques et LiDAR ouvertes",
+  "style": "realiste",
+  "description": "Reconstruction en cours des trois parcs de la ville par un habitant. Première vidéo publiée sur Reddit.",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/chalons-en-champagne-parcs/01.mp4",
+    "poster": "media/chalons-en-champagne-parcs/01-poster.webp",
+    "credit": "Nicolas (u/Link182_)",
+    "sourceUrl": "https://www.reddit.com/r/threejs/comments/1ysf3d1/"
+   }
+  ]
+ },
+ {
+  "slug": "ajaccio-ajacc-io",
+  "titre": "ajacc.io, Ajaccio en 3D",
+  "commune": "Ajaccio",
+  "codeInsee": "2A004",
+  "departement": "2A",
+  "lat": 41.9228,
+  "lon": 8.7058,
+  "auteur": "Jean-Dominique Michael Casanova",
+  "auteurUrl": null,
+  "sourceUrl": "https://discourse.threejs.org/t/ajacc-io-a-whole-mediterranean-city-rebuilt-in-three-js-from-open-lidar-and-cadastral-data/98779",
+  "demoUrl": "https://ajacc.io/",
+  "techno": "Three.js, IGN BD TOPO et LiDAR HD",
+  "style": "autre",
+  "description": "La ville, la côte jusqu'aux Sanguinaires et les routes de l'arrière-pays, générées à partir des données IGN avec un rendu ligne claire. À pied ou au volant.",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/ajaccio-ajacc-io/01.mp4",
+    "poster": "media/ajaccio-ajacc-io/01-poster.webp",
+    "credit": "Jean-Dominique Michael Casanova",
+    "sourceUrl": "https://discourse.threejs.org/t/ajacc-io-a-whole-mediterranean-city-rebuilt-in-three-js-from-open-lidar-and-cadastral-data/98779"
+   },
+   {
+    "type": "image",
+    "src": "media/ajaccio-ajacc-io/02.webp",
+    "poster": null,
+    "credit": "Jean-Dominique Michael Casanova",
+    "sourceUrl": "https://discourse.threejs.org/t/ajacc-io-a-whole-mediterranean-city-rebuilt-in-three-js-from-open-lidar-and-cadastral-data/98779"
+   },
+   {
+    "type": "image",
+    "src": "media/ajaccio-ajacc-io/03.webp",
+    "poster": null,
+    "credit": "Jean-Dominique Michael Casanova",
+    "sourceUrl": "https://discourse.threejs.org/t/ajacc-io-a-whole-mediterranean-city-rebuilt-in-three-js-from-open-lidar-and-cadastral-data/98779"
+   },
+   {
+    "type": "image",
+    "src": "media/ajaccio-ajacc-io/04.webp",
+    "poster": null,
+    "credit": "Jean-Dominique Michael Casanova",
+    "sourceUrl": "https://discourse.threejs.org/t/ajacc-io-a-whole-mediterranean-city-rebuilt-in-three-js-from-open-lidar-and-cadastral-data/98779"
+   },
+   {
+    "type": "image",
+    "src": "media/ajaccio-ajacc-io/05.webp",
+    "poster": null,
+    "credit": "Jean-Dominique Michael Casanova",
+    "sourceUrl": "https://discourse.threejs.org/t/ajacc-io-a-whole-mediterranean-city-rebuilt-in-three-js-from-open-lidar-and-cadastral-data/98779"
+   }
+  ]
+ },
+ {
+  "slug": "gta-marseille",
+  "titre": "GTA Marseille",
+  "commune": "Marseille",
+  "codeInsee": "13055",
+  "departement": "13",
+  "lat": 43.2803,
+  "lon": 5.3806,
+  "auteur": "Defend Intelligence",
+  "auteurUrl": "https://x.com/DFintelligence",
+  "sourceUrl": "https://www.youtube.com/watch?v=4XzhMRmbUcw",
+  "demoUrl": null,
+  "techno": "IA générative, moteur maison comparé à Unreal Engine",
+  "style": "realiste",
+  "description": "Projet de jeu façon GTA parti des vraies rues du Vieux-Port, fabriqué avec l'IA.",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/gta-marseille/video.mp4",
+    "poster": "media/gta-marseille/video-poster.webp",
+    "credit": "Defend Intelligence",
+    "sourceUrl": "https://www.youtube.com/watch?v=4XzhMRmbUcw"
+   },
+   {
+    "type": "image",
+    "src": "media/gta-marseille/02.webp",
+    "poster": null,
+    "credit": "Defend Intelligence",
+    "sourceUrl": "https://x.com/DFintelligence/status/2132206104545468903"
+   }
+  ]
+ },
+ {
+  "slug": "tarpin-haut-marseille",
+  "titre": "Tarpin Haut, Marseille en drone FPV",
+  "commune": "Marseille",
+  "codeInsee": "13055",
+  "departement": "13",
+  "lat": 43.2803,
+  "lon": 5.3806,
+  "auteur": "Tarpin Haut FPV (atoll92)",
+  "auteurUrl": "https://atoll92.itch.io/",
+  "sourceUrl": "https://www.youtube.com/watch?v=hXah5kz8Zkk",
+  "demoUrl": "https://tarpinhaut.com/",
+  "techno": "Jeu navigateur ; IGN LiDAR HD et orthophotos, OpenStreetMap, Panoramax, Mapillary",
+  "style": "realiste",
+  "description": "Simulateur de drone FPV au-dessus de Marseille à l'échelle réelle, du Vieux-Port aux calanques. Démo gratuite dans le navigateur.",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/tarpin-haut-marseille/video.mp4",
+    "poster": "media/tarpin-haut-marseille/video-poster.webp",
+    "credit": "Tarpin Haut FPV (atoll92)",
+    "sourceUrl": "https://www.youtube.com/watch?v=hXah5kz8Zkk"
+   },
+   {
+    "type": "image",
+    "src": "media/tarpin-haut-marseille/itch0.webp",
+    "poster": null,
+    "credit": "Tarpin Haut FPV (atoll92)",
+    "sourceUrl": "https://atoll92.itch.io/tarpin-haut"
+   },
+   {
+    "type": "image",
+    "src": "media/tarpin-haut-marseille/itch1.webp",
+    "poster": null,
+    "credit": "Tarpin Haut FPV (atoll92)",
+    "sourceUrl": "https://atoll92.itch.io/tarpin-haut"
+   },
+   {
+    "type": "image",
+    "src": "media/tarpin-haut-marseille/itch2.webp",
+    "poster": null,
+    "credit": "Tarpin Haut FPV (atoll92)",
+    "sourceUrl": "https://atoll92.itch.io/tarpin-haut"
+   }
+  ]
+ },
+ {
+  "slug": "paris-mist9",
+  "titre": "Le cœur de Paris sur Blender",
+  "commune": "Paris",
+  "codeInsee": "75056",
+  "departement": "75",
+  "lat": 48.8589,
+  "lon": 2.347,
+  "auteur": "Mist9",
+  "auteurUrl": "https://www.youtube.com/channel/UCdmvQ-ZuFLkiTuKjbPfVhqw",
+  "sourceUrl": "https://www.youtube.com/watch?v=W0mwvwbs_10",
+  "demoUrl": "https://mist-ia.com/video/paris-3d",
+  "techno": "Blender, scripts Python écrits avec des IA",
+  "style": "realiste",
+  "description": "Un carré d'un peu plus d'un kilomètre autour du centre, à l'échelle 1:1, dans lequel on se balade et on vole.",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/paris-mist9/video.mp4",
+    "poster": "media/paris-mist9/video-poster.webp",
+    "credit": "Mist9",
+    "sourceUrl": "https://www.youtube.com/watch?v=W0mwvwbs_10"
+   }
+  ]
+ },
+ {
+  "slug": "taxi-eclair-3d",
+  "titre": "Taxi Éclair 3D",
+  "commune": null,
+  "codeInsee": null,
+  "departement": null,
+  "lat": null,
+  "lon": null,
+  "auteur": "L'IA au boulot (romainstr)",
+  "auteurUrl": "https://romainstr.itch.io/",
+  "sourceUrl": "https://www.youtube.com/watch?v=YCG9xZ1-tD0",
+  "demoUrl": "https://romainstr.itch.io/taxi-eclair-3d",
+  "techno": "Jeu web codé par des agents IA",
+  "style": "autre",
+  "description": "Jeu de taxi dans sept villes : Paris, Lyon, Villeurbanne, Roanne, Marseillan, Marseillan-Plage et Chalon-sur-Saône.",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/taxi-eclair-3d/video.mp4",
+    "poster": "media/taxi-eclair-3d/video-poster.webp",
+    "credit": "L'IA au boulot (romainstr)",
+    "sourceUrl": "https://www.youtube.com/watch?v=YCG9xZ1-tD0"
+   }
+  ]
+ },
+ {
+  "slug": "artix-racer",
+  "titre": "Artix Racer",
+  "commune": "Artix",
+  "codeInsee": "64061",
+  "departement": "64",
+  "lat": 43.3984,
+  "lon": -0.5728,
+  "auteur": "krismos64",
+  "auteurUrl": "https://github.com/krismos64",
+  "sourceUrl": "https://github.com/krismos64/artix-racer",
+  "demoUrl": null,
+  "techno": "Three.js (WebGPU) ; OpenStreetMap, IGN BD TOPO, LiDAR HD, Panoramax",
+  "style": "autre",
+  "description": "Jeu en monde ouvert dans la ville d'Artix : conduite, marche, livraisons contre la montre.",
+  "medias": [
+   {
+    "type": "image",
+    "src": "media/artix-racer/01.webp",
+    "poster": null,
+    "credit": "krismos64",
+    "sourceUrl": "https://github.com/krismos64/artix-racer"
+   }
+  ]
+ },
+ {
+  "slug": "atlas-3d-arcachon",
+  "titre": "Atlas : Bassin d’Arcachon et Bordeaux",
+  "commune": "Arcachon",
+  "codeInsee": "33009",
+  "departement": "33",
+  "lat": 44.6515,
+  "lon": -1.1718,
+  "auteur": "phenox330",
+  "auteurUrl": "https://github.com/phenox330",
+  "sourceUrl": "https://github.com/phenox330/atlas-3d",
+  "demoUrl": null,
+  "techno": "IGN LiDAR HD, BD TOPO, OSM, Panoramax, Blender, Unreal Engine 5.8",
+  "style": "realiste",
+  "description": "Projet de cartes 3D de villes françaises réelles, en commençant par le Bassin d'Arcachon puis Bordeaux.",
+  "medias": []
+ },
+ {
+  "slug": "survol-des-ecrins",
+  "titre": "Survol des Écrins",
+  "commune": null,
+  "codeInsee": null,
+  "departement": "05",
+  "lat": null,
+  "lon": null,
+  "auteur": "burrpburrp",
+  "auteurUrl": "https://github.com/burrpburrp",
+  "sourceUrl": "https://github.com/burrpburrp/survol-ecrins",
+  "demoUrl": "https://manutor.alwaysdata.net/ecrins/",
+  "techno": "Three.js ; LiDAR HD et orthophotos IGN",
+  "style": "realiste",
+  "description": "Vol en planeur dans le navigateur au-dessus des Écrins et des massifs voisins.",
+  "medias": [
+   {
+    "type": "image",
+    "src": "media/survol-des-ecrins/01.webp",
+    "poster": null,
+    "credit": "burrpburrp",
+    "sourceUrl": "https://github.com/burrpburrp/survol-ecrins"
+   },
+   {
+    "type": "image",
+    "src": "media/survol-des-ecrins/02.webp",
+    "poster": null,
+    "credit": "burrpburrp",
+    "sourceUrl": "https://github.com/burrpburrp/survol-ecrins"
+   }
+  ]
+ },
+ {
+  "slug": "belek-rouen",
+  "titre": "BELEK, un FPS à Rouen",
+  "commune": "Rouen",
+  "codeInsee": "76540",
+  "departement": "76",
+  "lat": 49.4412,
+  "lon": 1.0912,
+  "auteur": "Metin Saygin",
+  "auteurUrl": "https://vernam.fr",
+  "sourceUrl": "https://discourse.threejs.org/t/x/96202",
+  "demoUrl": null,
+  "techno": "Godot",
+  "style": "autre",
+  "description": "FPS tactique en développement, situé à Rouen, la ville de son auteur.",
+  "medias": []
+ },
+ {
+  "slug": "porte-marne-chalons",
+  "titre": "La Porte Marne aux Temps modernes",
+  "commune": "Châlons-en-Champagne",
+  "codeInsee": "51108",
+  "departement": "51",
+  "lat": 48.9656,
+  "lon": 4.3801,
+  "auteur": "Châlons en Champagne 3D",
+  "auteurUrl": "https://www.youtube.com/channel/UCaSpnTuO-xOvEyxYyv4NJYA",
+  "sourceUrl": "https://www.youtube.com/watch?v=yTwzuWpzwiE",
+  "demoUrl": null,
+  "techno": null,
+  "style": "autre",
+  "description": "Restitution 3D de la Porte Marne telle qu'aux Temps modernes (vidéo de visite).",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/porte-marne-chalons/video.mp4",
+    "poster": "media/porte-marne-chalons/video-poster.webp",
+    "credit": "Châlons en Champagne 3D",
+    "sourceUrl": "https://www.youtube.com/watch?v=yTwzuWpzwiE"
+   }
+  ]
+ },
+ {
+  "slug": "provins-3d",
+  "titre": "Provins 3D",
+  "commune": "Provins",
+  "codeInsee": "77379",
+  "departement": "77",
+  "lat": 48.5629,
+  "lon": 3.2845,
+  "auteur": "bernard van den heuvel",
+  "auteurUrl": "https://www.youtube.com/channel/UC-jEoHSjSp7S8oN48s1ezLQ",
+  "sourceUrl": "https://www.youtube.com/watch?v=zqi6a6MIDK0",
+  "demoUrl": null,
+  "techno": "Modélisation à partir du cadastre et de Google Street View",
+  "style": "autre",
+  "description": "Modélisation amateur de Provins publiée en 2013.",
+  "medias": [
+   {
+    "type": "video",
+    "src": "media/provins-3d/video.mp4",
+    "poster": "media/provins-3d/video-poster.webp",
+    "credit": "bernard van den heuvel",
+    "sourceUrl": "https://www.youtube.com/watch?v=zqi6a6MIDK0"
+   }
+  ]
+ }
+]

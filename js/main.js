@@ -1,0 +1,343 @@
+import * as T from "../vendor/three.module.min.js";
+import { loadCity, R } from "./geo.js";
+
+const $ = (s) => document.querySelector(s);
+const root = document.documentElement, canvas = $("#gl");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = T.PCFShadowMap;
+const scene = new T.Scene();
+const camera = new T.PerspectiveCamera(32, 1, 1, 8000);
+const hemi = new T.HemisphereLight(0xffffff, 0xe6d5c3, 1.9);
+const sun = new T.DirectionalLight(0xfff0d8, 2.1);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0006;
+scene.add(hemi, sun, sun.target);
+const france = new T.Group(), town = new T.Group();
+scene.add(france, town);
+
+let dark = false, mode = "france", t0 = performance.now(), born = 0, spin = 0, drag = 0, lift = 0, zoom = 1, current = null;
+const night = { value: 0 }, grow = { value: 0 };
+const hash = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+const ease = (x) => { x = Math.min(1, Math.max(0, x)); const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
+
+/* ---------- données ---------- */
+const [projects, deps, relief] = await Promise.all([
+  fetch("data/projects.json").then((r) => r.json()),
+  fetch("data/departements.min.json").then((r) => r.json()),
+  new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = "data/relief.png"; }),
+]);
+projects.push({ titre: "Montpellier en Pocket 3D", commune: "Montpellier", auteur: "Enzo Valvasori", lat: 43.6087, lon: 3.8797, medias: [] });
+const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const places = new Map();
+for (const p of projects) {
+  if (p.lat == null || !p.commune) continue;
+  const k = slug(p.commune);
+  if (!places.has(k)) places.set(k, { key: k, name: p.commune, lat: p.lat, lon: p.lon, list: [] });
+  places.get(k).list.push(p);
+}
+const baked = new Set(["montpellier", "marseille", "paris", "ajaccio", "chalons-en-champagne", "provins", "rouen", "arcachon", "artix"]);
+
+/* ---------- la France en hexagones ---------- */
+const K = 10, CX = 2.4, CY = 46.6, CO = Math.cos(CY * Math.PI / 180);
+const P = (lon, lat) => [(lon - CX) * CO * K, -(lat - CY) * K];
+const polys = deps.filter((q) => !String(q.c).startsWith("97")).flatMap((q) => q.r);
+const boxes = polys.map((r) => r.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [999, 999, -999, -999]));
+const inside = (x, y) => polys.some((r, k) => {
+  const b = boxes[k];
+  if (x < b[0] || y < b[1] || x > b[2] || y > b[3]) return false;
+  let c = false;
+  for (let i = 0, j = r.length - 1; i < r.length; j = i++)
+    if (r[i][1] > y !== r[j][1] > y && x < (r[j][0] - r[i][0]) * (y - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c;
+  return c;
+});
+const cv = document.createElement("canvas"); cv.width = relief.width; cv.height = relief.height;
+const cx = cv.getContext("2d", { willReadFrequently: true }); cx.drawImage(relief, 0, 0);
+const px = cx.getImageData(0, 0, cv.width, cv.height).data;
+const elev = (lon, lat) => {
+  const i = Math.round((lon + 5.4) / 15.2 * (cv.width - 1)), j = Math.round((51.3 - lat) / 10.1 * (cv.height - 1));
+  return (px[(j * cv.width + i) * 4] || 0) / 255;
+};
+const S = 0.56, cells = [];
+for (let row = 0, z = -48; z < 56; row++, z += S * 1.5) for (let x = -55 + (row % 2) * S * 0.866; x < 55; x += S * 1.732) {
+  const lon = x / (CO * K) + CX, lat = CY - z / K;
+  if (!inside(lon, lat)) continue;
+  const e = elev(lon, lat);
+  let near = 99;
+  for (const p of places.values()) { const [a, b] = P(p.lon, p.lat); near = Math.min(near, Math.hypot(a - x, b - z)); }
+  cells.push({ x, z, h: 0.7 + e * e * 11 + e * 1.5, e, near, i: cells.length });
+}
+const hexGeo = new T.CylinderGeometry(S * 0.93, S * 0.93, 1, 6); hexGeo.translate(0, 0.5, 0);
+const hexes = new T.InstancedMesh(hexGeo, new T.MeshLambertMaterial(), cells.length);
+hexes.castShadow = hexes.receiveShadow = true;
+france.add(hexes);
+const M = new T.Matrix4(), col = new T.Color();
+const tint = (c) => {
+  const lit = c.near < 3.6 + hash(c.i) * 1.8;
+  if (!lit) return col.set(dark ? (c.e > 0.5 ? "#8b97c4" : "#4b5788") : (c.e > 0.5 ? "#f4f6fb" : "#d9deea")).offsetHSL(0, 0, (hash(c.i) - 0.5) * 0.025);
+  if (c.near < 1.1) return col.set("#ff4d2e");
+  const pal = c.e > 0.56 ? "#f7f9ff" : c.e > 0.36 ? "#b9a477" : hash(c.i * 3) > 0.82 ? "#f2c94c" : hash(c.i * 7) > 0.5 ? "#4fbf67" : "#86d25a";
+  return col.set(pal);
+};
+const paint = () => { cells.forEach((c, i) => hexes.setColorAt(i, tint(c))); hexes.instanceColor.needsUpdate = true; };
+let settled = false;
+const rise = (t) => {
+  if (settled) return;
+  cells.forEach((c, i) => {
+    const k = still ? 1 : ease((t - 0.1 - (c.x + c.z + 100) * 0.006) / 0.8);
+    M.makeScale(1, Math.max(0.001, c.h * k + (c.near < 3.6 ? 0.9 * k : 0)), 1).setPosition(c.x, 0, c.z);
+    hexes.setMatrixAt(i, M);
+  });
+  hexes.instanceMatrix.needsUpdate = true;
+  settled = still || t > 3;
+};
+
+/* ---------- la ville en diorama ---------- */
+const growShader = (mat, walls) => {
+  mat.onBeforeCompile = (s) => {
+    s.uniforms.uGrow = grow; s.uniforms.uNight = night;
+    s.vertexShader = "attribute float aDelay; attribute vec3 aWall; uniform float uGrow; varying vec3 vWall;\n" + s.vertexShader.replace("#include <begin_vertex>",
+      "vec3 transformed=vec3(position); float k=clamp((uGrow-aDelay)/0.7,0.0,1.0); float e=1.0+2.9*pow(k-1.0,3.0)+1.9*pow(k-1.0,2.0); transformed.y*=max(e,0.002); vWall=aWall;");
+    if (walls) s.fragmentShader = "uniform float uNight; varying vec3 vWall;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>",
+      "#include <emissivemap_fragment>\n if(vWall.z>0.5){ vec2 g=vec2(vWall.x/3.2,vWall.y/3.0); vec2 f=fract(g); float w=step(.28,f.x)*step(f.x,.74)*step(.3,f.y)*step(f.y,.8); float r=fract(sin(dot(floor(g),vec2(12.99,78.23)))*43758.5); diffuseColor.rgb*=1.0-w*mix(.24,.4,uNight); totalEmissiveRadiance+=diffuseColor.rgb*.14*(1.0-uNight)+vec3(1.0,.66,.25)*w*step(.68,r)*uNight*1.5; }");
+  };
+  return mat;
+};
+const shape = (rings) => {
+  const v = rings.map((r) => r.map(([x, y]) => new T.Vector2(x, y)));
+  if (T.ShapeUtils.isClockWise(v[0])) v[0].reverse();
+  for (let i = 1; i < v.length; i++) if (!T.ShapeUtils.isClockWise(v[i])) v[i].reverse();
+  return { v, tri: T.ShapeUtils.triangulateShape(v[0], v.slice(1)), all: v.flat() };
+};
+const flatMesh = (list, y, color) => {
+  const pos = [];
+  for (const rings of list) { const s = shape(rings); for (const f of s.tri) for (const i of f) pos.push(s.all[i].x, y, -s.all[i].y); }
+  const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
+  const m = new T.Mesh(g, new T.MeshLambertMaterial({ color, side: T.DoubleSide })); m.receiveShadow = true; return m;
+};
+function buildTown(data, lat) {
+  town.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); o.customDepthMaterial?.dispose(); } });
+  town.clear();
+  const pos = [], colr = [], del = [], wall = [], c = new T.Color();
+  const roofs = lat < 45.8 ? ["#e8673c", "#f08a4b", "#d9532f", "#f3a15f"] : ["#5872a8", "#6f86b8", "#e06a45", "#8a93ad"];
+  const fronts = ["#fff6e6", "#ffe9c9", "#fdf1f0", "#eef4ff", "#ffffff"];
+  const v = (x, y, z, d, u, isW) => { pos.push(x, y, z); colr.push(c.r, c.g, c.b); del.push(d); wall.push(u, y, isW); };
+  data.b.forEach(([h, ...rings], n) => {
+    const s = shape(rings), d = Math.min(1.5, Math.hypot(rings[0][0][0], rings[0][0][1]) / R) + hash(n) * 0.2;
+    c.set(fronts[n % fronts.length]);
+    for (const ring of s.v) { let u = 0; for (let i = 0; i < ring.length; i++) {
+      const a = ring[i], b = ring[(i + 1) % ring.length], w = a.distanceTo(b);
+      for (const [p, y, uu] of [[a, 0, u], [b, 0, u + w], [b, h, u + w], [a, 0, u], [b, h, u + w], [a, h, u]]) v(p.x, y, -p.y, d, uu, 1);
+      u += w;
+    } }
+    c.set(roofs[Math.floor(hash(n * 13) * roofs.length)]);
+    if (h > 28) c.set("#c9cfdd");
+    if (dark) c.multiply(new T.Color("#aab6ea"));
+    for (const f of s.tri) for (const i of f) v(s.all[i].x, h, -s.all[i].y, d, 0, 0);
+  });
+  const g = new T.BufferGeometry();
+  g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
+  g.setAttribute("color", new T.Float32BufferAttribute(colr, 3));
+  g.setAttribute("aDelay", new T.Float32BufferAttribute(del, 1));
+  g.setAttribute("aWall", new T.Float32BufferAttribute(wall, 3));
+  g.computeVertexNormals();
+  const bm = new T.Mesh(g, growShader(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), true));
+  bm.customDepthMaterial = growShader(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), false);
+  bm.castShadow = bm.receiveShadow = true; bm.frustumCulled = false;
+  town.add(bm);
+  const slab = (w, h, y, color) => { const m = new T.Mesh(new T.BoxGeometry(w, h, w), new T.MeshLambertMaterial({ color })); m.position.y = y; m.receiveShadow = true; town.add(m); };
+  slab(R * 2, 14, -7, dark ? "#3b466e" : "#e9e6df");
+  slab(R * 1.97, 30, -29, dark ? "#1a2034" : "#c9a67e");
+  town.add(flatMesh(data.v, 0.4, dark ? "#2f6b4a" : "#9bd66f"), flatMesh(data.w, 0.9, dark ? "#2456a8" : "#43b7f0"));
+  const spots = [];
+  data.v.forEach((rings, n) => {
+    const s = shape(rings);
+    for (const f of s.tri) {
+      const [a, b, cc] = f.map((i) => s.all[i]);
+      const area = Math.abs((b.x - a.x) * (cc.y - a.y) - (cc.x - a.x) * (b.y - a.y)) / 2;
+      for (let k = 0, m = Math.min(60, Math.floor(area / 90 + hash(n + f[0]))); k < m && spots.length < 2600; k++) {
+        let p = hash(spots.length + 1), q = hash(spots.length + 7777);
+        if (p + q > 1) { p = 1 - p; q = 1 - q; }
+        spots.push([a.x + (b.x - a.x) * p + (cc.x - a.x) * q, a.y + (b.y - a.y) * p + (cc.y - a.y) * q]);
+      }
+    }
+  });
+  const tree = new T.InstancedMesh(new T.IcosahedronGeometry(3.6, 0), new T.MeshLambertMaterial({ flatShading: true }), spots.length);
+  spots.forEach(([x, y], i) => {
+    const s = 0.7 + hash(i) * 0.8;
+    M.makeScale(s, s * 1.25, s).setPosition(x, 3.6 * s, -y); tree.setMatrixAt(i, M);
+    tree.setColorAt(i, col.set(["#3fae5a", "#58c06a", "#2f9457", "#8ccf4d"][i % 4]));
+  });
+  tree.castShadow = true; tree.frustumCulled = false; town.add(tree);
+}
+
+/* ---------- navigation ---------- */
+const pins = [...places.values()].sort((a, b) => (b.key === "montpellier") - (a.key === "montpellier") || b.list.length - a.list.length).map((p) => {
+  const b = document.createElement("button");
+  b.className = "pin"; b.type = "button";
+  b.append(document.createElement("i"), p.name + (p.list.length > 1 ? " ×" + p.list.length : ""));
+  b.setAttribute("aria-label", p.name);
+  b.onclick = () => open(p);
+  $("#labels").append(b);
+  const [x, z] = P(p.lon, p.lat);
+  const cell = cells.reduce((m, c) => Math.hypot(c.x - x, c.z - z) < Math.hypot(m.x - x, m.z - z) ? c : m);
+  return { el: b, pos: new T.Vector3(x, cell.h + 1.6, z) };
+});
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+function fill(p) {
+  $("#name").textContent = p.name;
+  $("#where").textContent = p.dep || "";
+  $("#how").hidden = true;
+  const box = $("#creators"); box.textContent = "";
+  if (!p.list.length) box.append(el("p", { className: "empty", textContent: "Personne n’a encore pris " + p.name + ". La place de pionnier est libre." }));
+  for (const q of p.list) {
+    const card = el("article", { className: "creator" });
+    const vid = q.medias.find((m) => m.type === "video"), img = q.medias.find((m) => m.type === "image");
+    if (vid) card.append(el("video", { src: vid.src, poster: vid.poster || "", muted: true, loop: true, playsInline: true, autoplay: !still, controls: still, preload: "metadata" }));
+    else if (img) card.append(el("img", { src: img.src, alt: q.titre }));
+    const info = el("div", {}, el("b", { textContent: q.titre }), el("span", { textContent: "par " + q.auteur + " " }));
+    const url = q.sourceUrl || q.demoUrl;
+    if (url && /^https?:/.test(url)) info.append(el("a", { href: url, target: "_blank", rel: "noopener", textContent: "voir ↗" }));
+    card.append(info); box.append(card);
+  }
+}
+let ticket = 0;
+async function open(p) {
+  const mine = ++ticket;
+  $("#sug").hidden = true; $("#status").textContent = "On construit " + p.name + "…";
+  try {
+    const data = baked.has(p.key) ? await fetch("data/cities/" + p.key + ".json").then((r) => r.json()) : await loadCity(p.lat, p.lon);
+    if (mine !== ticket) return;
+    current = { ...p, data };
+    mode = "town"; buildTown(data, p.lat); fill(p); stage();
+    born = performance.now(); spin = 0.6; drag = 0; lift = 0; zoom = 1;
+    $("#status").textContent = data.b.length ? "" : "Aucun bâtiment trouvé à cet endroit.";
+  } catch (e) {
+    console.error(e);
+    if (mine === ticket) $("#status").textContent = "Les données IGN ne répondent pas, réessaie.";
+  }
+}
+function stage() {
+  const inTown = mode === "town";
+  town.visible = inTown; france.visible = !inTown;
+  $("#hero").classList.toggle("off", inTown); $("#hero").inert = inTown;
+  $("#panel").hidden = !inTown; $("#labels").hidden = inTown;
+  const s = sun.shadow.camera, e = inTown ? R * 1.5 : 75;
+  s.left = s.bottom = -e; s.right = s.top = e; s.near = 1; s.far = e * 8; s.updateProjectionMatrix();
+  sun.position.set(-e * 1.4, e * 2, e * 0.9); sun.shadow.normalBias = inTown ? 1.2 : 0.08;
+}
+$("#back").onclick = () => { ticket++; mode = "france"; drag = 0; lift = 0; zoom = 1; $("#status").textContent = ""; stage(); };
+$("#claim").onclick = () => { $("#how").hidden = false; $("#how").scrollIntoView({ block: "nearest" }); };
+
+/* recherche de commune */
+let timer, found = [];
+const toPlace = (c) => {
+  const [lon, lat] = (c.mairie || c.centre).coordinates, key = slug(c.nom);
+  const known = places.get(key);
+  const same = known && Math.hypot(known.lat - lat, known.lon - lon) < 0.2;
+  return { key: same ? key : c.code, name: c.nom, lat, lon, list: same ? known.list : [], dep: c.departement ? c.departement.nom : "" };
+};
+const lookup = async (q) => (await (await fetch("https://geo.api.gouv.fr/communes?nom=" + encodeURIComponent(q) + "&fields=nom,code,mairie,centre,departement&boost=population&limit=5")).json()).map(toPlace);
+$("#q").oninput = () => {
+  clearTimeout(timer);
+  timer = setTimeout(async () => {
+    const q = $("#q").value.trim(), ul = $("#sug");
+    if (q.length < 2) { ul.hidden = true; return; }
+    found = await lookup(q).catch(() => []);
+    ul.textContent = "";
+    for (const p of found) ul.append(el("li", {}, el("button", { type: "button", onclick: () => open(p) }, p.name, el("span", { textContent: p.dep }))));
+    ul.hidden = !found.length;
+  }, 180);
+};
+$("#search").onsubmit = async (e) => {
+  e.preventDefault();
+  const q = $("#q").value.trim();
+  if (q.length < 2) return;
+  const [p] = await lookup(q).catch(() => []);
+  if (p) open(p); else $("#status").textContent = "Commune introuvable.";
+};
+
+/* carte à partager */
+$("#card").onclick = () => {
+  const c = el("canvas", { width: 1080, height: 1350 }), g = c.getContext("2d");
+  g.fillStyle = dark ? "#070a12" : "#ffffff"; g.fillRect(0, 0, 1080, 1350);
+  const w = renderer.domElement.width, h = renderer.domElement.height;
+  const cam = new T.PerspectiveCamera(30, 1, 1, 8000);
+  cam.position.set(Math.sin(0.5) * 1210, 1520, Math.cos(0.5) * 1210); cam.lookAt(0, -20, 0);
+  renderer.setSize(1080, 1080, false); renderer.render(scene, cam);
+  g.drawImage(renderer.domElement, 0, 160);
+  renderer.setSize(innerWidth, innerHeight, false);
+  g.fillStyle = dark ? "#f4f6ff" : "#0d1020"; g.textBaseline = "top";
+  let size = 110; do { g.font = "800 " + size + "px Brico"; size -= 4; } while (g.measureText(current.name).width > 950);
+  g.fillText(current.name, 60, 70);
+  g.fillStyle = "#ff4d2e"; g.font = "700 40px Brico";
+  g.fillText(current.list.length ? "Déjà sur la map" : "Pionnier recherché", 62, 200);
+  g.fillStyle = dark ? "#f4f6ff" : "#0d1020"; g.font = "800 56px Brico"; g.fillText("Mets ta ville sur la map.", 60, 1190);
+  g.font = "500 34px Brico"; g.fillText("openworldfrance.fr  ·  Données © IGN", 62, 1270);
+  el("a", { href: c.toDataURL("image/png"), download: "openworldfrance-" + slug(current.name) + ".png" }).click();
+};
+
+/* thème, gestes, rendu */
+const setTheme = (d) => {
+  dark = d; root.dataset.theme = d ? "dark" : "light"; night.value = d ? 1 : 0;
+  hemi.intensity = d ? 1.5 : 1.9; hemi.color.set(d ? "#8ea2ff" : "#ffffff"); hemi.groundColor.set(d ? "#10131f" : "#e6d5c3");
+  sun.intensity = d ? 1.3 : 2.1; sun.color.set(d ? "#9db4ff" : "#fff0d8");
+  paint(); if (mode === "town" && current) { buildTown(current.data, current.lat); }
+};
+$("#theme").onclick = () => { setTheme(!dark); try { localStorage.setItem("owf-theme", dark ? "dark" : "light"); } catch {} };
+let down = null;
+canvas.onpointerdown = (e) => { down = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
+canvas.onpointermove = (e) => {
+  if (!down) return;
+  drag += (e.clientX - down[0]) * 0.006; lift = Math.max(-0.35, Math.min(0.45, lift + (e.clientY - down[1]) * 0.003));
+  down = [e.clientX, e.clientY];
+};
+canvas.onpointerup = canvas.onpointercancel = () => { down = null; };
+canvas.addEventListener("wheel", (e) => { e.preventDefault(); zoom = Math.max(0.5, Math.min(1.6, zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
+const resize = () => { renderer.setSize(innerWidth, innerHeight, false); camera.aspect = innerWidth / innerHeight; };
+addEventListener("resize", resize); resize();
+
+const look = new T.Vector3(), want = new T.Vector3(), at = new T.Vector3(), v3 = new T.Vector3();
+let first = true, last = performance.now();
+renderer.setAnimationLoop((now) => {
+  const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const phone = camera.aspect < 0.9, W = innerWidth, H = innerHeight;
+  if (mode === "town") {
+    if (!down && !still) spin += dt * 0.09;
+    grow.value = still ? 9 : (now - born) / 1000 * 0.9;
+    const a = spin + drag, el_ = 0.66 + lift, dist = (phone ? 2500 : 1750) * zoom;
+    want.set(Math.sin(a) * Math.cos(el_) * dist, Math.sin(el_) * dist, Math.cos(a) * Math.cos(el_) * dist); at.set(0, -20, 0);
+    camera.setViewOffset(W, H, phone ? 0 : 190, phone ? H * 0.17 : 0, W, H);
+  } else {
+    rise(t);
+    const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(255, 168 / camera.aspect) : 194) * zoom;
+    want.set(Math.sin(a) * Math.cos(el_) * dist, Math.sin(el_) * dist, Math.cos(a) * Math.cos(el_) * dist); at.set(phone ? 4 : 2, 0, 3);
+    camera.setViewOffset(W, H, phone ? 0 : -W * 0.165, phone ? -H * 0.19 : 0, W, H);
+  }
+  if (first) { camera.position.copy(want); look.copy(at); first = false; }
+  const k = still ? 1 : 1 - Math.exp(-dt * 4);
+  camera.position.lerp(want, k); look.lerp(at, k); camera.lookAt(look);
+  renderer.render(scene, camera);
+  if (mode === "france") {
+    const taken = [];
+    camera.updateMatrixWorld();
+    for (const p of pins) {
+      v3.copy(p.pos).project(camera);
+      const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H;
+      p.el.classList.remove("dot");
+      let w = p.el.offsetWidth, h = 30, bx = x - w / 2, by = y - h;
+      const free = (l, t_, ww, hh) => !taken.some(([a, b, c, d]) => l < c && l + ww > a && t_ < d && t_ + hh > b);
+      const spot = [[-w / 2, -h], [-w / 2, 6], [8, -h / 2], [-w - 8, -h / 2]].find(([dx, dy]) => x + dx > 4 && x + dx + w < W - 4 && free(x + dx, y + dy, w, h));
+      if (spot) { bx = x + spot[0]; by = y + spot[1]; } else { p.el.classList.add("dot"); w = h = 18; bx = x - 9; by = y - 9; }
+      taken.push([bx, by, bx + w, by + h]);
+      p.el.style.transform = "translate(" + Math.round(bx) + "px," + Math.round(by) + "px)";
+      p.el.style.visibility = t > 1.4 || still ? "visible" : "hidden";
+    }
+  }
+});
+let pref = null; try { pref = localStorage.getItem("owf-theme"); } catch {}
+stage(); setTheme(pref === "dark"); t0 = performance.now();
+const hashCity = places.get(location.hash.slice(1)); if (hashCity) open(hashCity);
