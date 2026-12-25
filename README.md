@@ -2,7 +2,7 @@
 
 <a href="https://openworldfrance.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="logo/logo-fond-marine.svg"><img src="logo/logo.svg" alt="OpenWorldFrance" width="360"></picture></a>
 
-# Mets ta ville sur la carte.
+# La carte de France en 3D, commune par commune.
 
 **Recréer toute la France en 3D, commune par commune, avec celles et ceux qui y vivent.**
 
@@ -29,13 +29,6 @@ OpenWorldFrance les rassemble sur **une seule carte**. Plus il y a de créateurs
 **2. Prends-la.** Personne ne l’a encore construite ? La place de pionnier est libre.
 
 **3. Montre-la.** Chaque ville a sa carte à partager.
-
-<table>
-<tr>
-<td width="50%"><img src="docs/img/ecrins.jpg" alt="Le massif des Écrins en 3D, avec la fiche d’un animal et le recul du glacier Blanc"></td>
-<td width="50%"><img src="docs/img/fiche.jpg" alt="Zoom sous la surface d’une calanque avec la fiche du mérou brun"></td>
-</tr>
-</table>
 
 <div align="center"><img src="docs/img/carte-sete.jpg" alt="Carte à partager de Sète : pionnier recherché" width="360"></div>
 
@@ -73,7 +66,7 @@ Ton projet apparaît déjà et tu veux le corriger ou le retirer ? [Dis-le ici](
 
 ## Où on en est
 
-Le site est en ligne sur [OpenWorldFrance.fr](https://openworldfrance.fr), et son code est dans ce dépôt. Il montre la France en relief et génère n’importe quelle commune en 3D.
+Le site est en ligne sur [OpenWorldFrance.fr](https://openworldfrance.fr), et son code est dans ce dépôt. Il montre la France en relief et génère n’importe quelle commune en 3D. Les avancées sont sur le [blog](https://openworldfrance.fr/blog/).
 
 Les vidéos et images des créateurs cités ne sont pas dans le dépôt : elles leur appartiennent.
 

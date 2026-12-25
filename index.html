@@ -2,24 +2,25 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+
 <meta name="description" content="Une initiative visant à valoriser les territoires et à rendre la culture accessible à tous : la France en 3D, commune par commune.">
 <link rel="canonical" href="https://openworldfrance.fr/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://openworldfrance.fr/"><meta property="og:title" content="Mets ta ville sur la carte · OpenWorldFrance"><meta property="og:description" content="Une initiative visant à valoriser les territoires et à rendre la culture accessible à tous."><meta property="og:image" content="https://openworldfrance.fr/logo/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="OpenWorldFrance : mets ta ville sur la carte"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://openworldfrance.fr/"><meta property="og:title" content="La carte de France en 3D, commune par commune · OpenWorldFrance"><meta property="og:description" content="Une initiative visant à valoriser les territoires et à rendre la culture accessible à tous."><meta property="og:image" content="https://openworldfrance.fr/logo/partage.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="OpenWorldFrance : la carte de France en 3D, commune par commune"><meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Mets ta ville sur la carte · OpenWorldFrance</title>
+<title>La carte de France en 3D, commune par commune · OpenWorldFrance</title>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="story.css">
 <link rel="stylesheet" href="explore.css">
-<link rel="stylesheet" href="village.css">
+
 <link rel="stylesheet" href="fin.css">
-<link rel="stylesheet" href="jonction.css">
+
 <link rel="stylesheet" href="totems.css">
 <link rel="stylesheet" href="accueil.css">
 <link rel="stylesheet" href="fond.css">
-<link rel="stylesheet" href="musee.css">
-<link rel="stylesheet" href="decors.css">
+
+
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" href="logo/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="logo/apple-touch-icon.png">
@@ -29,11 +30,12 @@
 <link rel="stylesheet" href="ville.css">
 <link rel="stylesheet" href="connect.css">
 <link rel="stylesheet" href="ordre.css">
+<link rel="stylesheet" href="v3.css">
 </head>
 <body>
 <header>
-  <a class="brand" href="./"><img src="logo/logo.svg" width="162" height="55" alt="OpenWorldFrance"></a>
-  <nav><a href="#idee">L’idée</a><a href="#explorer">Explorer</a><a href="#communes">Communes</a><a href="#musee">Musée</a><a class="go" href="#participer">Participer</a></nav>
+  <a class="brand" href="./"><img src="logo/logo.svg" width="166" height="55" alt="OpenWorldFrance"></a>
+  <nav><a href="#villes">Les villes</a><a href="#totems">Totems</a><a href="#blog">Blog</a><a href="#questions">Questions</a><a class="go" href="#participer">Participer</a></nav>
 </header>
 <div id="stage">
 <canvas id="gl" aria-label="Carte 3D de la France"></canvas>
@@ -42,8 +44,8 @@
 <div id="vue" hidden><button id="plus" type="button" aria-label="Zoomer">+</button><button id="moins" type="button" aria-label="Dézoomer">−</button><button id="large" type="button" aria-label="Voir toute la ville"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 
 <section id="hero">
-  <h1>Mets ta ville<br>sur la <em>carte.</em></h1>
-  <p>La France se reconstruit en 3D, ville par ville. Trouve la tienne.</p>
+  <h1><span>La carte de France en&nbsp;3D,</span> <em>commune par commune</em></h1>
+  <p>OpenWorldFrance rassemble sur une seule carte les villes reconstruites en 3D. Une initiative pour valoriser les territoires et rendre la culture accessible à tous.</p>
   <form id="search" autocomplete="off">
     <input id="q" type="search" placeholder="Ta ville, ton village…" aria-label="Nom de ta commune">
     <button type="submit">Go</button>
@@ -68,87 +70,13 @@
 </div>
 
 <main id="story">
-<section id="idee" class="manifesto">
-  <h2>La France est en kit.<br><em>Il manque ta pièce.</em></h2>
-  <div class="cols">
-    <p>La boulangerie du coin, le rond-point avec sa statue bizarre, le pont d’où on saute l’été&nbsp;: aucun GPS ne raconte ça.</p>
-    <p>Des gens ont commencé à reconstruire leur coin en 3D, de Châlons à Ajaccio. Chacun de son côté, justement. Ici, on rassemble les pièces.</p>
-  </div>
-  <figure class="art wide"><img src="a/kit.webp" alt="Une France en maquette dont on pose la dernière pièce"></figure>
-</section>
-
-
-<section id="explorer" class="wild">
-  <div class="scene head"><h2>Un territoire,<br>c’est bien plus que <em>des toits.</em></h2><p>La montagne et la mer, les siècles, les pierres, les tableaux. Voilà ce qu’on veut faire entrer dans la carte.</p></div>
-
-  <div class="scene ecrins">
-    <h3>Monte dans les Écrins</h3>
-    <p>Un parc national depuis 1973. Fais tourner la montagne et pars à la rencontre de ses habitants.</p>
-    <div class="alpine">
-      <div id="massif"><canvas aria-label="Relief en 3D du massif des Écrins"></canvas><div class="pins"></div><button type="button" class="reset">Vue d’ensemble</button></div>
-      <div class="side">
-        <aside id="sp-card" aria-live="polite"><img alt=""><h4></h4><p></p><small></small></aside>
-        <div class="ice">
-          <h4>Regarde un glacier reculer</h4>
-          <p>Le glacier Blanc, en 1950-1965 puis aujourd’hui. Fais glisser&nbsp;: la langue de glace a disparu.</p>
-          <figure class="ba" style="--pos:55%"><img src="a/glacier-now.webp" alt="Le front du glacier Blanc aujourd’hui" loading="lazy"><img class="old" src="a/glacier-old.webp" alt="Le front du glacier Blanc entre 1950 et 1965" loading="lazy"><input type="range" min="0" max="100" value="55" aria-label="Comparer le glacier hier et aujourd’hui"><figcaption><span>1950-1965</span><span>Aujourd’hui</span></figcaption></figure>
-        </div>
-      </div>
-    </div>
-    <small class="note">Relief réel (légèrement accentué) et photo aérienne IGN.</small>
-  </div>
-
-  <div class="scene d-mer"><h3>Plonge sous la surface</h3><div class="zoomer fiche-gauche"><div class="zoom" style="--r:1.5" data-scale="2.4"><div class="stage"><img src="a/mer.webp" alt="Coupe d’une calanque avec sa vie sous-marine" loading="lazy"><button type="button" class="spot" style="left:40%;top:57%" data-t="Le mérou naît femelle et peut devenir mâle. Il vit une cinquantaine d’années."><span>Mérou</span></button><button type="button" class="spot" style="left:38%;top:76%" data-t="La posidonie n’est pas une algue : c’est une plante à fleurs sous la mer, et un abri pour quantité d’espèces."><span>Posidonie</span></button><button type="button" class="spot" style="left:19%;top:66%" data-t="Timide et malin. La femelle pond de 70 000 à 600 000 œufs."><span>Poulpe</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Touche un habitant pour plonger.</p></div></div>
-
-  <div class="scene d-cath"><h3>Ouvre les monuments</h3><div class="zoomer"><div class="zoom" style="--r:1.5" data-scale="2.4"><div class="stage"><img src="a/monument.webp" alt="Coupe d’une cathédrale gothique en chantier" loading="lazy"><button type="button" class="spot" style="left:59%;top:47%" data-t="La pierre s’efface au profit du verre : la lumière entre en couleurs."><span>La rosace</span></button><button type="button" class="spot" style="left:76%;top:45%" data-t="Ils reprennent la poussée des voûtes depuis l’extérieur, ce qui permet d’ouvrir grand les murs."><span>Les arcs-boutants</span></button><button type="button" class="spot" style="left:12%;top:64%" data-t="Des hommes marchent dans la roue pour hisser les pierres."><span>La grue à roue</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Ouvre le monument&nbsp;: touche un détail.</p></div></div>
-
-</section>
-<section id="communes" class="village">
-  <h2>Et chez toi, <br>qu’est-ce qu’on <em>raconte&nbsp;?</em></h2>
-  <div class="vgrid">
-  <div class="vmap"><img src="a/village.webp" width="1517" height="988" alt="Un village : église, vieilles pierres, petit musée, fête sur la place, chasse au trésor et rivière" loading="lazy"><button type="button" style="left:23.4%;top:25.1%" data-n="Le clocher" data-q="Depuis quand sonne-t-il&nbsp;?" data-t="Son histoire et ses cloches : on s’en approche, elle s’ouvre, courte et illustrée." aria-label="Le clocher" aria-pressed="true"></button><button type="button" style="left:65.6%;top:20.0%" data-n="Les vieilles pierres" data-q="Qu’est-ce qu’il y avait là avant&nbsp;?" data-t="Le village hier et aujourd’hui, depuis le ciel, pour voir ce qui a changé." aria-label="Les vieilles pierres" aria-pressed="false"></button><button type="button" style="left:42.4%;top:48.5%" data-n="Le petit musée" data-q="Quel tableau faut-il voir de tout près&nbsp;?" data-t="Une salle qui reste ouverte la nuit, des œuvres qu’on approche de près." aria-label="Le petit musée" aria-pressed="false"></button><button type="button" style="left:79.9%;top:48.5%" data-n="La fête" data-q="Quel jour tout le monde sort-il&nbsp;?" data-t="La fête votive et le marché apparaissent sur la carte." aria-label="La fête" aria-pressed="false"></button><button type="button" style="left:21.3%;top:68.5%" data-n="La chasse au trésor" data-q="Où cacherais-tu le premier indice&nbsp;?" data-t="Pour les familles, les écoles et les visiteurs, avec les associations du patrimoine." aria-label="La chasse au trésor" aria-pressed="false"></button><button type="button" style="left:66.7%;top:75.0%" data-n="La rivière" data-q="Qui vit ici, et comment le protéger&nbsp;?" data-t="La faune, la flore et les paysages à découvrir, avec ce qu’il faut pour les protéger." aria-label="La rivière" aria-pressed="false"></button></div>
-  <aside class="vcard">
-  <div class="tale" aria-live="polite"><h3>Le clocher</h3><p class="q">Depuis quand sonne-t-il&nbsp;?</p><p>Son histoire et ses cloches : on s’en approche, elle s’ouvre, courte et illustrée.</p></div>
-  <div class="vnav"><button type="button" aria-pressed="true">Le clocher</button><button type="button" aria-pressed="false">Les vieilles pierres</button><button type="button" aria-pressed="false">Le petit musée</button><button type="button" aria-pressed="false">La fête</button><button type="button" aria-pressed="false">La chasse au trésor</button><button type="button" aria-pressed="false">La rivière</button></div>
-  <a class="btn" href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml" target="_blank" rel="noopener">Raconte-nous ton village</a>
-  </aside>
-  </div>
-</section>
-<section class="totemx">
+<section class="v3" id="idee"><h2 class="c">Des villes en 3D, il y en a déjà.<br><em>Elles ne se rejoignent pas.</em></h2><div class="vs"><article class="vsc sans"><h3>Chacun de son côté</h3><ul><li>Chaque projet vit sur son propre lien.</li><li>On ne passe pas d’une ville à l’autre.</li><li>Personne ne voit quelles communes manquent.</li><li>Chacun a son propre format.</li></ul></article><article class="vsc avec"><h3><img src="logo/favicon.svg" alt="">Avec OpenWorldFrance</h3><ul><li>Toutes les communes sur une seule carte.</li><li>Une structure commune pour les relier.</li><li>Chaque créateur cité, avec un lien vers son travail.</li><li>Les communes libres sont visibles de tous.</li></ul><a class="go" href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml" target="_blank" rel="noopener">Connecter ma carte</a></article></div></section><section class="v3" id="villes"><h2>Les communes qui ont commencé.</h2><div class="v3grid"><article class="vc"><button type="button" data-open="Montpellier" aria-label="Voir Montpellier en 3D"><img src="cartes/montpellier.webp" alt="Montpellier en 3D" loading="lazy"></button><h3>Montpellier</h3><p class="dep">Hérault<em>Connectée</em></p><ul><li><b>Montpellier en Pocket 3D</b><span>Enzo Valvasori</span></li></ul></article><article class="vc"><button type="button" data-open="Châlons-en-Champagne" aria-label="Voir Châlons-en-Champagne en 3D"><img src="cartes/chalons-en-champagne.webp" alt="Châlons-en-Champagne en 3D" loading="lazy"></button><h3>Châlons-en-Champagne</h3><p class="dep">Marne</p><ul><li><a href="https://www.reddit.com/r/threejs/comments/1ysf3d1/" target="_blank" rel="noopener">Les trois parcs de Châlons-en-Champagne</a><span>Nicolas (u/Link182_)</span></li><li><a href="https://www.youtube.com/watch?v=yTwzuWpzwiE" target="_blank" rel="noopener">La Porte Marne aux Temps modernes</a><span>Châlons en Champagne 3D</span></li></ul></article><article class="vc"><button type="button" data-open="Le Mont-Saint-Michel" aria-label="Voir Le Mont-Saint-Michel en 3D"><img src="cartes/le-mont-saint-michel.webp" alt="Le Mont-Saint-Michel en 3D" loading="lazy"></button><h3>Le Mont-Saint-Michel</h3><p class="dep">Manche</p><ul><li><a href="https://x.com/duboisbaptiste_/status/2136046808870621365" target="_blank" rel="noopener">Le Mont-Saint-Michel en drone, à vélo et à pied</a><span>Baptiste Dubois (@duboisbaptiste_)</span></li><li><a href="https://x.com/romainhuet/status/2134115830837526898" target="_blank" rel="noopener">Le Mont-Saint-Michel, film interactif</a><span>Romain Huet (@romainhuet)</span></li></ul></article><article class="vc"><button type="button" data-open="Marseille" aria-label="Voir Marseille en 3D"><img src="cartes/marseille.webp" alt="Marseille en 3D" loading="lazy"></button><h3>Marseille</h3><p class="dep">Bouches-du-Rhône</p><ul><li><a href="https://www.youtube.com/watch?v=4XzhMRmbUcw" target="_blank" rel="noopener">GTA Marseille</a><span>Defend Intelligence</span></li><li><a href="https://www.youtube.com/watch?v=hXah5kz8Zkk" target="_blank" rel="noopener">Tarpin Haut, Marseille en drone FPV</a><span>Tarpin Haut FPV (atoll92)</span></li></ul></article><article class="vc"><button type="button" data-open="Ajaccio" aria-label="Voir Ajaccio en 3D"><img src="cartes/ajaccio.webp" alt="Ajaccio en 3D" loading="lazy"></button><h3>Ajaccio</h3><p class="dep">Corse-du-Sud</p><ul><li><a href="https://discourse.threejs.org/t/ajacc-io-a-whole-mediterranean-city-rebuilt-in-three-js-from-open-lidar-and-cadastral-data/98779" target="_blank" rel="noopener">ajacc.io, Ajaccio en 3D</a><span>Jean-Dominique Michael Casanova</span></li></ul></article><article class="vc"><button type="button" data-open="Arcachon" aria-label="Voir Arcachon en 3D"><img src="cartes/arcachon.webp" alt="Arcachon en 3D" loading="lazy"></button><h3>Arcachon</h3><p class="dep">Gironde</p><ul><li><a href="https://github.com/phenox330/atlas-3d" target="_blank" rel="noopener">Atlas : Bassin d’Arcachon et Bordeaux</a><span>phenox330</span></li></ul></article><article class="vc"><button type="button" data-open="Artix" aria-label="Voir Artix en 3D"><img src="cartes/artix.webp" alt="Artix en 3D" loading="lazy"></button><h3>Artix</h3><p class="dep">Pyrénées-Atlantiques</p><ul><li><a href="https://github.com/krismos64/artix-racer" target="_blank" rel="noopener">Artix Racer</a><span>krismos64</span></li></ul></article><article class="vc"><button type="button" data-open="Caen" aria-label="Voir Caen en 3D"><img src="cartes/caen.webp" alt="Caen en 3D" loading="lazy"></button><h3>Caen</h3><p class="dep">Calvados</p><ul><li><a href="https://x.com/WillRogS/status/2136070265922830454" target="_blank" rel="noopener">Caen, mémoire de pierre</a><span>Will Roger (@WillRogS)</span></li></ul></article><article class="vc"><button type="button" data-open="Paris" aria-label="Voir Paris en 3D"><img src="cartes/paris.webp" alt="Paris en 3D" loading="lazy"></button><h3>Paris</h3><p class="dep">Paris</p><ul><li><a href="https://www.youtube.com/watch?v=W0mwvwbs_10" target="_blank" rel="noopener">Le cœur de Paris sur Blender</a><span>Mist9</span></li></ul></article><article class="vc"><button type="button" data-open="Provins" aria-label="Voir Provins en 3D"><img src="cartes/provins.webp" alt="Provins en 3D" loading="lazy"></button><h3>Provins</h3><p class="dep">Seine-et-Marne</p><ul><li><a href="https://www.youtube.com/watch?v=zqi6a6MIDK0" target="_blank" rel="noopener">Provins 3D</a><span>bernard van den heuvel</span></li></ul></article><article class="vc"><button type="button" data-open="Rouen" aria-label="Voir Rouen en 3D"><img src="cartes/rouen.webp" alt="Rouen en 3D" loading="lazy"></button><h3>Rouen</h3><p class="dep">Seine-Maritime</p><ul><li><a href="https://discourse.threejs.org/t/x/96202" target="_blank" rel="noopener">BELEK, un FPS à Rouen</a><span>Metin Saygin</span></li></ul></article><article class="vc libre"><span class="hexplus" aria-hidden="true">+</span><h3>La tienne</h3><p>La place de pionnier est libre.</p><button type="button" class="go" data-search>Chercher ma commune</button></article></div></section><section class="totemx" id="totems">
   <h2>Les Totems de l’Hexagone</h2>
   <p>Chaque commune choisit ce qui la représente&nbsp;: une tielle à Sète, une cigale, un menhir, ou la fameuse statue du rond-point.</p>
   <ul><li><img src="a/pin-totem-tielle.webp" width="413" height="376" alt="La tielle" loading="lazy"></li><li><img src="a/pin-totem-cigale.webp" width="412" height="382" alt="La cigale" loading="lazy"></li><li><img src="a/pin-totem-menhir.webp" width="361" height="416" alt="Le menhir" loading="lazy"></li><li><img src="a/pin-totem-rond-point.webp" width="393" height="417" alt="La statue du rond-point" loading="lazy"></li><li><img src="a/pin-totem-melon.webp" width="416" height="412" alt="Le melon" loading="lazy"></li><li><img src="a/pin-totem-huitre.webp" width="415" height="419" alt="L’huître" loading="lazy"></li><li><img src="a/pin-totem-cheval.webp" width="415" height="412" alt="Le cheval blanc" loading="lazy"></li><li><img src="a/pin-totem-fromage.webp" width="410" height="419" alt="La meule et sa vache" loading="lazy"></li><li><img src="a/pin-totem-tarasque.webp" width="415" height="420" alt="La Tarasque" loading="lazy"></li><li><img src="a/pin-totem-moulin.webp" width="394" height="419" alt="Le moulin" loading="lazy"></li><li><img src="a/pin-totem-raisin.webp" width="401" height="420" alt="La grappe" loading="lazy"></li><li><img src="a/pin-totem-accordeon.webp" width="412" height="418" alt="L’accordéon" loading="lazy"></li></ul>
   <a class="btn" href="https://github.com/Open3DWorld/FranceTotem/issues/new?template=mon-totem.yml" target="_blank" rel="noopener">Propose ton totem</a>
 </section>
-<section class="jonction">
-  <h2>La jonction</h2>
-  <p>Deux communes voisines sont construites&nbsp;? La frontière s’efface et la route s’allume. Le but&nbsp;: de village en village, relier toute la France.</p>
-  <div class="jx-stage"><div class="jx-map"><div class="jx-isles">
-    <div class="jx-half jx-g"><img src="a/jonction-g.webp" width="768" height="884" alt="Un village au bord de l’eau" loading="lazy"><span class="jx-sign">Ta commune</span></div>
-    <div class="jx-half jx-d"><img src="a/jonction-d.webp" width="768" height="884" alt="Un village sur la colline" loading="lazy"><span class="jx-sign">La voisine</span></div>
-  </div><i class="jx-border"></i>
-  <svg class="jx-road" viewBox="0 0 1536 884" aria-hidden="true"><path class="jx-halo" pathLength="1" d="M400 590C510 612 640 628 768 628S990 640 1100 636S1300 628 1420 600"/><path class="jx-core" pathLength="1" d="M400 590C510 612 640 628 768 628S990 640 1100 636S1300 628 1420 600"/></svg>
-  </div></div>
-  <button type="button">Réunir les deux villages</button>
-</section>
-
-
-<section class="forall">
-  <figure class="art"><img src="a/tous.webp" alt="Une grand-mère, un enfant et un homme en fauteuil explorent ensemble un territoire lumineux" loading="lazy"></figure>
-  <div><h2>La culture,<br><em>pour tout le monde.</em></h2>
-  <p>Depuis un canapé, une salle de classe, une chambre d’hôpital ou un village sans musée&nbsp;: on veut que chacun puisse visiter ce qui est à deux pas ou à mille kilomètres.</p></div>
-</section>
-<section class="wild musee-salle">
-  <div class="scene" id="musee">
-    <h3>Entre au musée, colle ton nez à la toile</h3>
-    <p>Trois œuvres du musée Fabre, à Montpellier.</p>
-    <div class="works" role="tablist"><button type="button" role="tab" aria-selected="true" aria-controls="w-ange"><img src="a/mu-ange.webp" alt="" loading="lazy"><b>L’Ange déchu</b><span>Alexandre Cabanel, 1847</span></button><button type="button" role="tab" aria-selected="false" aria-controls="w-rencontre"><img src="a/mu-rencontre.webp" alt="" loading="lazy"><b>Bonjour Monsieur Courbet</b><span>Gustave Courbet, 1854</span></button><button type="button" role="tab" aria-selected="false" aria-controls="w-village"><img src="a/mu-village-vignette.webp" alt="" loading="lazy" style="object-position:50% 53%"><b>Vue de village</b><span>Frédéric Bazille, 1868</span></button></div>
-    <div class="work" id="w-ange" role="tabpanel"><div class="zoomer"><div class="zoom" style="--r:1.464" data-scale="2.4"><div class="stage"><img src="a/mu-ange.webp" alt="L’Ange déchu, Alexandre Cabanel, 1847" loading="lazy"><button type="button" class="spot" style="left:34%;top:32%" data-t="Une larme coule. La rage et le défi, dans un seul œil."><span>Le regard</span></button><button type="button" class="spot" style="left:10%;top:52%" data-t="Elles s’assombrissent aux extrémités, comme avant de tomber."><span>Les ailes</span></button><button type="button" class="spot" style="left:48%;top:13%" data-t="Là-haut, les autres anges continuent sans lui."><span>Le ciel</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Cabanel a 24 ans quand il peint cet ange. Approche-toi.</p></div></div><div class="work" id="w-rencontre" role="tabpanel" hidden><div class="zoomer"><div class="zoom" style="--r:1.155" data-scale="2.4"><div class="stage"><img src="a/mu-rencontre.webp" alt="Bonjour Monsieur Courbet, Gustave Courbet, 1854" loading="lazy"><button type="button" class="spot" style="left:71%;top:29%" data-t="Courbet se représente en marcheur, son matériel sur le dos."><span>Le peintre</span></button><button type="button" class="spot" style="left:37%;top:27%" data-t="Alfred Bruyas vient à sa rencontre, avec son valet, sur la route de Montpellier."><span>Le mécène</span></button><button type="button" class="spot" style="left:48%;top:62%" data-t="Il est aux premières loges. La toile, elle, fit scandale : on accusa Courbet d’orgueil."><span>Le chien</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Une rencontre au bord de la route. Approche-toi.</p></div></div><div class="work" id="w-village" role="tabpanel" hidden><div class="zoomer"><div class="zoom" style="--r:0.6825" data-scale="2.4"><div class="stage"><img src="a/mu-village.webp" alt="Vue de village, Frédéric Bazille, 1868" loading="lazy"><button type="button" class="spot" style="left:56%;top:52%" data-t="Elle te regarde, assise à l’ombre du pin."><span>La jeune fille</span></button><button type="button" class="spot" style="left:42%;top:29%" data-t="C’est Castelnau-le-Lez, vu depuis le domaine familial du peintre."><span>Le village</span></button><button type="button" class="spot" style="left:61%;top:91%" data-t="F. Bazille, 1868. Il mourra à la guerre deux ans plus tard."><span>La signature</span></button></div><button type="button" class="back" hidden>Vue d’ensemble</button></div><p class="told-zoom" aria-live="polite">Tout près de Montpellier, en été. Approche-toi.</p></div></div>
-  </div>
-</section>
-<script>(()=>{const dots=[...document.querySelectorAll('.vmap button')],chips=[...document.querySelectorAll('.vnav button')],tale=document.querySelector('.tale');const show=i=>{[dots,chips].forEach(l=>l.forEach((o,j)=>o.setAttribute('aria-pressed',String(i===j))));const d=dots[i].dataset;tale.querySelector('h3').textContent=d.n;tale.querySelector('.q').textContent=d.q;tale.querySelector('p:last-child').textContent=d.t};[dots,chips].forEach(l=>l.forEach((o,i)=>o.onclick=()=>show(i)))})()</script>
-
-<section id="participer" class="fin">
+<section class="v3" id="blog"><div class="tete"><h2>Les dernières avancées</h2><a href="blog/">Tous les articles</a></div><div class="posts"><a class="post" href="blog/structure"><time datetime="2026-12-25">25 décembre 2026</time><h3>Une structure pour connecter les cartes</h3><p>Documentation, schéma, outils et exemple complet sont publiés.</p></a><a class="post" href="blog/montpellier"><time datetime="2026-12-25">25 décembre 2026</time><h3>Montpellier, première carte connectée</h3><p>La maquette Pocket 3D est rattachée à la carte de France.</p></a><a class="post" href="blog/relief"><time datetime="2026-12-25">25 décembre 2026</time><h3>Des villes avec relief et rues</h3><p>Relief réel, toits en pente, mer et monuments cliquables.</p></a><a class="post" href="blog/totems"><time datetime="2026-12-24">24 décembre 2026</time><h3>Les premiers totems</h3><p>Douze exemples et un dépôt ouvert aux propositions.</p></a></div></section><section class="v3" id="questions"><h2 class="c">Les questions que tu te poses.</h2><div class="qa"><details name="faq" open><summary>Est-ce gratuit&nbsp;?</summary><p>Oui. Le site se consulte sans compte et participer ne coûte rien. Le code est publié sous licence PolyForm Noncommercial : pour un usage commercial, il faut demander.</p></details><details name="faq"><summary>Faut-il un compte&nbsp;?</summary><p>Pas pour regarder. Les propositions se font sur GitHub, avec un compte gratuit, ou par e-mail à <a href="mailto:contact@openworldfrance.fr">contact@openworldfrance.fr</a>.</p></details><details name="faq"><summary>D’où viennent les bâtiments&nbsp;?</summary><p>De la BD TOPO de l’IGN, sous Licence Ouverte. La maquette couvre un carré de 700 mètres, par défaut autour de la mairie.</p></details><details name="faq"><summary>Ma commune n’a pas de créateur, que faire&nbsp;?</summary><p>Elle s’affiche quand même en 3D. Tu peux la partager, raconter ce qu’on y voit, ou la construire toi-même.</p></details><details name="faq"><summary>Quelqu’un travaille déjà sur ma ville, je peux quand même participer&nbsp;?</summary><p>Oui, plusieurs créateurs peuvent travailler sur la même commune.</p></details><details name="faq"><summary>Le modèle 3D de ma carte s’affiche-t-il sur le site&nbsp;?</summary><p>Pas encore. Aujourd’hui chaque carte est relue puis rattachée à la main à sa commune, avec son nom et son lien. L’affichage des modèles reste à faire.</p></details><details name="faq"><summary>Mon projet est cité et je veux le corriger ou le retirer.</summary><p><a href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=correction.yml" target="_blank" rel="noopener">Fais la demande sur GitHub</a> ou écris à <a href="mailto:contact@openworldfrance.fr">contact@openworldfrance.fr</a>.</p></details></div></section><section id="participer" class="fin">
   <div class="two">
     <div>
       <h2>Il manque</h2>
@@ -157,16 +85,17 @@
     </div>
     <img src="a/kit-fin.webp" width="1500" height="1000" alt="Une main pose la dernière pièce d’une France en miniature" loading="lazy">
   </div>
-  <div class="base"><nav><a href="#explorer">Explorer</a><a href="#musee">Musée</a><a href="https://github.com/Open3DWorld/openworldfrance" target="_blank" rel="noopener">GitHub</a></nav><details class="photos"><summary>Crédits des photos</summary>Chamois, bouquetin, marmotte, aigle&nbsp;: Giles Laurent (CC BY-SA 4.0) · Lagopède&nbsp;: Jan Frode Haugseth (CC BY-SA 3.0) · Chardon bleu&nbsp;: Hectonichus (CC BY-SA 3.0) · Génépi&nbsp;: Ghislain118 (CC BY-SA 3.0) · Wikimedia Commons, images redimensionnées. Blasons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_N%C3%AEmes_(Gard).svg" target="_blank" rel="noopener">Nîmes</a> (Henrysalome, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_Annecy_(Haute-Savoie).svg" target="_blank" rel="noopener">Annecy</a> (Thom.lanaud, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_Bayonne.svg" target="_blank" rel="noopener">Bayonne</a> (Vagabond des collines~commonswiki, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_S%C3%A8te_(H%C3%A9rault).svg" target="_blank" rel="noopener">Sète</a> (Spedona, CC BY-SA 3.0).</details><details class="photos"><summary>Mentions légales</summary>Éditeur&nbsp;: Enzo Valvasori. Contact&nbsp;: <a href="mailto:contact@openworldfrance.fr">contact@openworldfrance.fr</a>. OpenWorldFrance est un projet collaboratif, ouvert aux contributions de tous, qui veut recréer un jumeau numérique fidèle de la France et mettre en valeur son histoire, sa culture et son art à travers ses territoires.</details><p class="c">© 2026 OpenWorldFrance · Données BD TOPO, LiDAR HD et photos aériennes © IGN · Histoire : Wikipédia (CC BY-SA)</p></div>
-</section>
+  </section>
 <script>(()=>{const i=document.querySelector('#commune'),a=document.querySelector('#pose'),base=a.href;const fit=()=>{i.style.fontSize='';let f=parseFloat(getComputedStyle(i).fontSize);while(i.scrollWidth>i.clientWidth&&f>16)i.style.fontSize=(--f)+'px'};i.oninput=()=>{const n=i.value.trim();a.href=n?base+'&title='+encodeURIComponent('Ma ville : '+n):base;fit()};i.onkeydown=e=>{if(e.key==='Enter'&&i.value.trim()){e.preventDefault();a.click()}};addEventListener('resize',fit)})()</script>
 <script src="js/panneau.js" defer></script>
 </main>
+<footer class="ft"><div class="cols5"><div><img src="logo/logo.svg" alt="OpenWorldFrance" width="170" height="58"><p>La France en 3D, commune par commune.</p></div><div><h4>Le projet</h4><a href="./">La carte</a><a href="#villes">Les villes</a><a href="blog/">Le blog</a></div><div><h4>Participer</h4><a href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml" target="_blank" rel="noopener">Connecter ma carte</a><a href="https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml" target="_blank" rel="noopener">Raconter ma commune</a><a href="https://github.com/Open3DWorld/FranceTotem/issues/new?template=mon-totem.yml" target="_blank" rel="noopener">Proposer un totem</a></div><div><h4>Ressources</h4><a href="https://github.com/Open3DWorld/openworldfrance" target="_blank" rel="noopener">GitHub</a><a href="https://github.com/Open3DWorld/FranceTotem" target="_blank" rel="noopener">FranceTotem</a><a href="https://github.com/Open3DWorld/openworldfrance/blob/main/docs/STRUCTURE.md" target="_blank" rel="noopener">La structure</a></div><div><h4>Contact</h4><a href="mailto:contact@openworldfrance.fr">contact@openworldfrance.fr</a><a href="https://x.com/OpenWorldFrance" target="_blank" rel="noopener">X</a></div></div><div class="legal"><details name="legal"><summary>Mentions légales</summary><p>Éditeur&nbsp;: Enzo Valvasori. Contact&nbsp;: contact@openworldfrance.fr. OpenWorldFrance est un projet collaboratif, ouvert aux contributions de tous, qui veut recréer un jumeau numérique fidèle de la France et mettre en valeur son histoire, sa culture et son art à travers ses territoires.</p></details><details name="legal"><summary>Crédits des photos</summary><p>Blasons&nbsp;: <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_N%C3%AEmes_(Gard).svg" target="_blank" rel="noopener">Nîmes</a> (Henrysalome, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_Annecy_(Haute-Savoie).svg" target="_blank" rel="noopener">Annecy</a> (Thom.lanaud, CC BY-SA 4.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_Bayonne.svg" target="_blank" rel="noopener">Bayonne</a> (Vagabond des collines~commonswiki, CC BY-SA 3.0), <a href="https://commons.wikimedia.org/wiki/File:Blason_ville_fr_S%C3%A8te_(H%C3%A9rault).svg" target="_blank" rel="noopener">Sète</a> (Spedona, CC BY-SA 3.0).</p></details><p class="copy">© 2026 OpenWorldFrance · BD TOPO et LiDAR HD © IGN · Relief Terrain Tiles · geo.api.gouv.fr</p></div></footer>
 <script type="module" src="js/main.js"></script>
 <script src="js/story.js" defer></script>
-<script src="js/explore.js" defer></script>
-<script type="module" src="js/mountain.js"></script>
+
+
 <script src="js/accueil.js" defer></script>
-<script src="js/jonction.js" defer></script>
+
+<script src="js/v3.js" defer></script>
 </body>
 </html>

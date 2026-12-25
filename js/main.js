@@ -309,6 +309,7 @@ renderer.setAnimationLoop((now) => {
   if (scrollY > innerHeight) { last = now; return; }
   const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
   const phone = camera.aspect < 0.9, W = stageW(), H = innerHeight;
+  const sous = phone ? $("#hero").offsetTop + $("#hero").offsetHeight : 0, room = Math.max(120, H - 72 - sous);
   if (mode === "town") {
     if (!down && !still) spin += dt * 0.055;
     grow.value = still ? 9 : (now - born) / 1000 * 0.9;
@@ -324,9 +325,9 @@ renderer.setAnimationLoop((now) => {
   } else {
     rise(t);
     totem.scale.setScalar(Math.max(0.001, still ? 1 : ease((t - 1.5) / 0.7)) * TS * (phone ? 1.15 : 1) * (over ? 1.06 : 1));
-    const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(295, 200 / camera.aspect) : 194 * Math.max(1, 0.94 * H / Math.max(320, W - heroRight() - heroLeft() / 2 - 50))) * zoom;
+    const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(295, 200 / camera.aspect) * Math.max(1, 0.31 * H / room) : 194 * Math.max(1, 0.94 * H / Math.max(320, W - heroRight() - heroLeft() / 2 - 50))) * zoom;
     want.set(Math.sin(a) * Math.cos(el_) * dist, Math.sin(el_) * dist, Math.cos(a) * Math.cos(el_) * dist); at.set(phone ? 4 : 2, 0, 3);
-    camera.setViewOffset(W, H, phone ? 0 : -(heroRight() + 50 - heroLeft() / 2) / 2, phone ? -H * 0.19 : 0, W, H);
+    camera.setViewOffset(W, H, phone ? 0 : -(heroRight() + 50 - heroLeft() / 2) / 2, phone ? H / 2 - sous - room / 2 : 0, W, H);
   }
   if (first) { camera.position.copy(want); look.copy(at); first = false; }
   const k = still ? 1 : 1 - Math.exp(-dt * 4);
@@ -349,6 +350,7 @@ renderer.setAnimationLoop((now) => {
     const onScreen = (x, y) => { v3.set(x, y, TZ).project(camera); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H]; };
     const [mid, foot] = onScreen(TX, TY + 0.9), head = onScreen(TX, TY + 0.9 + TH * totem.scale.y)[1], half = onScreen(TX + 3.4 * totem.scale.x, TY + 0.9)[0] - mid;
     taken.push([mid - half, head, mid + half, foot + half * 0.6]);
+    if (phone) taken.push([0, 0, W, sous], [0, H - 84, 214, H]);
     for (const p of pins) {
       if (p.totem) p.pos.y = TY + 1.3 + TH * totem.scale.y;
       v3.copy(p.pos).project(camera);
@@ -357,7 +359,7 @@ renderer.setAnimationLoop((now) => {
       let w = p.el.offsetWidth, h = 30, bx = x - w / 2, by = y - h;
       const free = (l, t_, ww, hh) => !taken.some(([a, b, c, d]) => l < c && l + ww > a && t_ < d && t_ + hh > b);
       const spot = [[-w / 2, -h], [-w / 2, 6], [8, -h / 2], [-w - 8, -h / 2], [-22, -h - 4], [-22, 10]].find(([dx, dy]) => x + dx > 4 && x + dx + w < W - 4 && free(x + dx, y + dy, w, h));
-      if (spot) { bx = x + spot[0]; by = y + spot[1]; } else { p.el.classList.add("dot"); w = h = 18; bx = Math.min(W - 22, Math.max(4, x - 9)); by = y - 9; }
+      if (spot) { bx = x + spot[0]; by = y + spot[1]; } else { p.el.classList.add("dot"); w = h = 18; bx = Math.min(W - 22, Math.max(4, x - 9)); by = Math.max(sous + 2, y - 9); }
       taken.push([bx, by, bx + w, by + h]);
       p.el.style.transform = "translate(" + Math.round(bx) + "px," + Math.round(by) + "px)";
       p.el.style.visibility = t > 1.4 || still ? "visible" : "hidden";
