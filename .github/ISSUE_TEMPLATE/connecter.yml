@@ -4,7 +4,7 @@ title: "[Carte] "
 body:
   - type: markdown
     attributes:
-      value: "Ta carte reste à toi : ton dépôt, ta licence. Cette demande est publique."
+      value: "Ta carte reste à toi : ton dépôt, ta licence. Cette demande est publique. Avant de l’envoyer, suis [la structure](https://github.com/Open3DWorld/openworldfrance/blob/main/docs/STRUCTURE.md) et lance `node outils/verifier.mjs` sur ta carte."
   - type: input
     id: commune
     attributes:

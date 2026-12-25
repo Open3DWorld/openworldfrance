@@ -1,0 +1,204 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/Open3DWorld/openworldfrance/main/format/openworld.schema.json",
+  "title": "openworld.json",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "commune",
+    "carte",
+    "licences",
+    "origine",
+    "emprise",
+    "modele",
+    "sources",
+    "totem",
+    "autorisation_affichage"
+  ],
+  "properties": {
+    "format": {
+      "const": "openworld"
+    },
+    "version": {
+      "const": 1
+    },
+    "commune": {
+      "type": "object",
+      "required": [
+        "nom",
+        "code_insee"
+      ],
+      "properties": {
+        "nom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code_insee": {
+          "type": "string",
+          "pattern": "^([0-9]{5}|2[AB][0-9]{3})$"
+        }
+      }
+    },
+    "carte": {
+      "type": "object",
+      "required": [
+        "titre",
+        "auteur",
+        "code",
+        "techno",
+        "style"
+      ],
+      "properties": {
+        "titre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "auteur": {
+          "type": "string",
+          "minLength": 1
+        },
+        "code": {
+          "type": "string",
+          "pattern": "^https://[^ ]+$"
+        },
+        "demo": {
+          "type": "string",
+          "pattern": "^(https://[^ ]+)?$"
+        },
+        "techno": {
+          "type": "string",
+          "minLength": 1
+        },
+        "style": {
+          "enum": [
+            "realiste",
+            "low-poly",
+            "autre"
+          ]
+        },
+        "apercu": {
+          "type": "string"
+        }
+      }
+    },
+    "licences": {
+      "type": "object",
+      "required": [
+        "code",
+        "modeles"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "minLength": 2
+        },
+        "modeles": {
+          "type": "string",
+          "minLength": 2
+        }
+      }
+    },
+    "origine": {
+      "type": "object",
+      "required": [
+        "lat",
+        "lon",
+        "altitude_m"
+      ],
+      "properties": {
+        "lat": {
+          "type": "number",
+          "minimum": -22,
+          "maximum": 52
+        },
+        "lon": {
+          "type": "number",
+          "minimum": -62,
+          "maximum": 56
+        },
+        "altitude_m": {
+          "type": "number",
+          "minimum": -20,
+          "maximum": 4900
+        }
+      }
+    },
+    "emprise": {
+      "type": "object",
+      "required": [
+        "ouest",
+        "est",
+        "sud",
+        "nord"
+      ],
+      "properties": {
+        "ouest": {
+          "type": "number",
+          "minimum": -2500,
+          "maximum": 0
+        },
+        "est": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2500
+        },
+        "sud": {
+          "type": "number",
+          "minimum": -2500,
+          "maximum": 0
+        },
+        "nord": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2500
+        }
+      }
+    },
+    "modele": {
+      "type": "string",
+      "pattern": "\\.glb$"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "nom",
+          "licence"
+        ],
+        "properties": {
+          "nom": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "totem": {
+      "type": "object",
+      "required": [
+        "nom",
+        "lien"
+      ],
+      "properties": {
+        "nom": {
+          "type": "string",
+          "minLength": 1
+        },
+        "lien": {
+          "type": "string",
+          "pattern": "^https://github\\.com/Open3DWorld/FranceTotem/.+"
+        }
+      }
+    },
+    "autorisation_affichage": {
+      "const": true
+    }
+  }
+}

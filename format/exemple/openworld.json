@@ -1,0 +1,49 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Open3DWorld/openworldfrance/main/format/openworld.schema.json",
+  "format": "openworld",
+  "version": 1,
+  "commune": {
+    "nom": "Montpellier",
+    "code_insee": "34172"
+  },
+  "carte": {
+    "titre": "Exemple : le centre de Montpellier",
+    "auteur": "OpenWorldFrance",
+    "code": "https://github.com/Open3DWorld/openworldfrance",
+    "demo": "",
+    "techno": "outils/demarrer.mjs, données IGN",
+    "style": "low-poly",
+    "apercu": "openworld/apercu.jpg"
+  },
+  "licences": {
+    "code": "PolyForm Noncommercial 1.0.0",
+    "modeles": "Licence Ouverte 2.0"
+  },
+  "origine": {
+    "lat": 43.6087,
+    "lon": 3.8797,
+    "altitude_m": 23.5
+  },
+  "emprise": {
+    "ouest": -350,
+    "est": 350,
+    "sud": -350,
+    "nord": 350
+  },
+  "modele": "openworld/carte.glb",
+  "sources": [
+    {
+      "nom": "IGN BD TOPO",
+      "licence": "Licence Ouverte 2.0"
+    },
+    {
+      "nom": "IGN RGE ALTI",
+      "licence": "Licence Ouverte 2.0"
+    }
+  ],
+  "totem": {
+    "nom": "Les Trois Grâces",
+    "lien": "https://github.com/Open3DWorld/FranceTotem/tree/main/totems/34-montpellier"
+  },
+  "autorisation_affichage": true
+}

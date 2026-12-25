@@ -1,10 +1,14 @@
 <div align="center">
 
+<a href="https://openworldfrance.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="logo/logo-fond-marine.svg"><img src="logo/logo.svg" alt="OpenWorldFrance" width="360"></picture></a>
+
 # Mets ta ville sur la carte.
 
 **Recréer toute la France en 3D, commune par commune, avec celles et ceux qui y vivent.**
 
 ## [openworldfrance.fr](https://openworldfrance.fr)
+
+[Connecter ta carte](#connecter-ta-carte) · [La structure](docs/STRUCTURE.md) · [Les totems](https://github.com/Open3DWorld/FranceTotem)
 
 <a href="https://openworldfrance.fr"><img src="docs/img/accueil.jpg" alt="La France en relief avec les premières villes" width="100%"></a>
 
@@ -33,6 +37,25 @@ OpenWorldFrance les rassemble sur **une seule carte**. Plus il y a de créateurs
 
 <div align="center"><img src="docs/img/carte-sete.jpg" alt="Carte à partager de Sète : pionnier recherché" width="360"></div>
 
+## Connecter ta carte
+
+Tu as déjà ta carte ? Elle se relie aux autres si elle suit [**la structure**](docs/STRUCTURE.md) : une fiche `openworld.json`, un modèle `.glb` en mètres (X vers l’est, Y vers le haut, Z vers le sud), et le totem de ta commune.
+
+```bash
+node outils/demarrer.mjs 34301 ../ma-carte    # prépare la fiche et une maquette IGN
+node outils/verifier.mjs ../ma-carte          # dit ce qu’il reste à corriger
+```
+
+Puis envoie le lien de ton dépôt avec [**Connecter ma carte**](https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml).
+
+## Le totem de ta commune
+
+Un objet, un animal, un plat, une statue : ce qui fait dire « ça, c’est chez nous ». Il se propose sur [**FranceTotem**](https://github.com/Open3DWorld/FranceTotem), avec une image et, pour le poser sur la carte, un [modèle 3D](docs/STRUCTURE.md#le-totem).
+
+## Les technologies
+
+[Three.js](https://github.com/mrdoob/three.js) (WebGL), sans framework · données IGN (BD TOPO, RGE ALTI) lues en direct · [geo.api.gouv.fr](https://geo.api.gouv.fr) · glTF 2.0 (`.glb`) pour les modèles · [détail](docs/STRUCTURE.md#les-technologies-du-site)
+
 ## Les règles du jeu
 
 - **Un lieu réel**, construit à partir de données réelles (IGN, OpenStreetMap…).
@@ -54,7 +77,7 @@ Les vidéos et images des créateurs cités ne sont pas dans le dépôt : elles 
 
 Contact : contact@openworldfrance.fr
 
-Envisagé ensuite : un compte créateur avec GitHub, et ton modèle 3D affiché directement sur la carte.
+Pas encore fait : afficher sur le site le modèle 3D de chaque carte connectée. Pour l’instant, les cartes sont rattachées à la main.
 
 ## Crédits
 
