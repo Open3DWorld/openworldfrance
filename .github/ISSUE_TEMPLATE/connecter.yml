@@ -1,0 +1,33 @@
+name: Connecter ma carte
+description: Ouvre ton code et relie ta carte aux autres
+title: "[Carte] "
+body:
+  - type: markdown
+    attributes:
+      value: "Ta carte reste à toi : ton dépôt, ta licence. Cette demande est publique."
+  - type: input
+    id: commune
+    attributes:
+      label: Commune ou territoire
+    validations:
+      required: true
+  - type: input
+    id: projet
+    attributes:
+      label: Nom de ta carte
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Lien vers le code
+      description: Pas encore public ? Laisse vide et dis-nous où tu en es.
+  - type: input
+    id: licence
+    attributes:
+      label: Licence choisie
+      placeholder: MIT, GPL, CC BY…
+  - type: textarea
+    id: details
+    attributes:
+      label: Données et outils utilisés

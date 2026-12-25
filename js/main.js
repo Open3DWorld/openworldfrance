@@ -130,10 +130,23 @@ const pins = [...places.values()].sort((a, b) => (b.key === "montpellier") - (a.
   return { el: b, pos: new T.Vector3(x, cell.h + 1.6, z) };
 });
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+/* « C'est ta carte ? » : le formulaire et l'e-mail arrivent préremplis avec la ville */
+function relier(p) {
+  const seul = p.list.length === 1 ? p.list[0] : null, q = seul ? seul.titre : "", e = encodeURIComponent;
+  const depot = (c) => /^https:\/\/github\.com\//.test(c.sourceUrl || ""), code = seul && depot(seul) ? seul.sourceUrl : "";
+  const form = "https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml&title=" + e("[Carte] " + (q || p.name)) + "&commune=" + e(p.name + (p.dep ? " (" + p.dep + ")" : "")) + (q ? "&projet=" + e(q) : "") + (code ? "&code=" + e(code) : "");
+  const mail = "mailto:contact@openworldfrance.fr?subject=" + e("Connecter ma carte : " + p.name) + "&body=" + e("Nom de ma carte : " + q + "\nLien vers le code : " + code + "\nLicence : \n");
+  const box = $("#connect"); box.textContent = "";
+  box.append(
+    el("p", {}, el("b", { textContent: p.list.length ? "C’est ta carte ?" : "Tu as déjà ta carte d’ici ?" }), " Connecte-la pour la relier aux autres !"),
+    el("small", { textContent: p.list.length && p.list.every(depot) ? "Ton code est déjà sur GitHub, il ne reste qu’à la relier." : "Passe en open source avant que d’autres le fassent." }),
+    el("div", {}, el("a", { className: "cx-go", href: form, target: "_blank", rel: "noopener", textContent: "Connecter ma carte" }), el("a", { className: "cx-mail", href: mail, textContent: "par e-mail" })));
+  $("#panel").scrollTop = 0;
+}
 function fill(p) {
   $("#name").textContent = p.name;
   $("#where").textContent = p.dep || "";
-  $("#how").hidden = true;
+  $("#how").hidden = true; relier(p);
   const box = $("#creators"); box.textContent = "";
   if (p.key === "montpellier") box.append(el("article", { className: "creator totem-card" },
     el("img", { src: "a/totem-montpellier.webp", alt: "La fontaine des Trois Grâces en miniature" }),

@@ -1,0 +1,26 @@
+#panel{display:flex;flex-direction:column}
+#panel>*{flex-shrink:0}
+#back{align-self:flex-start}
+#where{margin:4px 0 0}#where:empty{display:none}
+#panel .actions,#how{margin-bottom:18px}
+#connect{position:sticky;bottom:-22px;z-index:2;margin:auto -22px -22px;padding:16px 22px 18px;border-radius:22px 22px 0 0;background:var(--ink);color:#fff;box-shadow:0 -10px 24px rgba(13,16,32,.18)}
+#connect p{margin:0;font-size:18px;line-height:1.25;font-weight:600}
+#connect p b{display:block;margin-bottom:2px;font-size:25px;line-height:1.1;font-weight:800;letter-spacing:-.02em}
+#connect small{display:block;margin-top:7px;font-size:14px;color:#c6cbe0}
+#connect div{display:flex;align-items:center;gap:18px;margin-top:13px}
+#connect .cx-go{padding:11px 20px;border-radius:99px;background:var(--hot);color:#fff;font-weight:750;text-decoration:none;transition:transform .2s}
+#connect .cx-go:hover{transform:translateY(-2px)}
+#connect .cx-mail{color:#fff;font-size:14px;text-underline-offset:3px}
+#connect a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#how{scroll-margin-bottom:190px}
+#panel{scroll-padding-bottom:190px}
+@media(max-width:820px){
+#panel .actions,#how{margin-bottom:12px}
+#connect{bottom:-16px;margin:auto -16px -16px;padding:10px 16px 12px;border-radius:18px 18px 0 0}
+#connect p{font-size:13.5px}#connect p b{display:inline;font-size:15px;letter-spacing:0}
+#connect small{margin-top:4px;font-size:12px}
+#connect div{margin-top:8px}
+#connect .cx-go{padding:8px 15px;font-size:14px}
+#how{scroll-margin-bottom:135px}#panel{scroll-padding-bottom:135px}
+}
+@media(prefers-reduced-motion:reduce){#connect .cx-go{transition:none}}
