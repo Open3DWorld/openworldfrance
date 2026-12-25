@@ -395,5 +395,29 @@
     "sourceUrl": "https://x.com/duboisbaptiste_/status/2136046808870621365"
    }
   ]
+ },
+ {
+  "slug": "mont-saint-michel-film",
+  "titre": "Le Mont-Saint-Michel, film interactif",
+  "commune": "Le Mont-Saint-Michel",
+  "codeInsee": "50353",
+  "departement": "50",
+  "lat": 48.636,
+  "lon": -1.511,
+  "auteur": "Romain Huet (@romainhuet)",
+  "auteurUrl": "https://x.com/romainhuet",
+  "sourceUrl": "https://x.com/romainhuet/status/2134115830837526898",
+  "demoUrl": "https://mont-saint-michel.openai.chatgpt.site/",
+  "techno": "Blender, WebGL, GPT-6.3 Astra",
+  "style": "realiste",
+  "description": "Un film dans lequel on peut entrer : la caméra survole le Mont, puis on la prend en main pour le parcourir. Interface en anglais.",
+  "medias": [
+   {
+    "type": "image",
+    "src": "media/mont-saint-michel-film/01.webp",
+    "credit": "Romain Huet (@romainhuet)",
+    "sourceUrl": "https://x.com/romainhuet/status/2134115830837526898"
+   }
+  ]
  }
 ]
