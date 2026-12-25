@@ -1,23 +1,8 @@
-/* une ambiance sobre par bloc : ciel et cretes, eau et sable, pierre et lumiere */
-#story #explorer{background:#a7cefc;padding-top:0;padding-bottom:0}
-#story #explorer .scene.head{max-width:none;margin:0;padding:clamp(40px,5vw,60px) var(--gut,18px) 4px;background:#a7cefc;color:#0d1020}
-#story #explorer .head h2{color:#0d1020}
-#story #explorer .head h2 em{color:#b92f0c}
-#story #explorer .head p{color:#1b2a4a}
-#story #explorer .scene.ecrins,#story #explorer .scene.d-mer,#story #explorer .scene.d-cath{box-sizing:border-box;max-width:none;margin:0}
-#story #explorer .scene.ecrins{color:#0d1020;padding:28px var(--gut,18px) 18vw;background:url(a/d-ec.svg) 50% 100%/100% 16vw no-repeat,linear-gradient(180deg,#a7cefc,#cfdcf9 55%,#f6e6e6)}
-#story #explorer .ecrins>p,#story #explorer .ecrins .ice p,#story #explorer .ecrins>.note{color:#1b2a4a}
-#story #explorer #massif{background:none}
-#story #explorer #massif:not(.ready){background:url(a/ecrins.webp) center/contain no-repeat}
-#story #explorer .scene.d-mer{color:#042838;padding:72px var(--gut,18px) 16vw;background:url(a/d-me-haut.svg) 50% 0/100% 40px no-repeat,url(a/d-me-bas.svg) 50% 100%/100% 11vw no-repeat,linear-gradient(100deg,transparent 22%,rgba(255,255,255,.09) 29%,transparent 36%,transparent 60%,rgba(255,255,255,.07) 66%,transparent 73%),linear-gradient(180deg,#5ad3da,#23b0ca 35%,#0f87ae 75%,#0c7299)}
-#story #explorer .scene.d-mer>h3{color:#042838}
-#story #explorer .scene.d-cath{color:#2e1a0c;padding:56px var(--gut,18px) 56px;background:linear-gradient(115deg,transparent 6%,rgba(214,90,140,.13) 15%,transparent 24%,transparent 32%,rgba(122,92,210,.11) 40%,transparent 48%,transparent 56%,rgba(240,160,50,.13) 66%,transparent 75%,transparent 80%,rgba(60,130,220,.1) 88%,transparent 95%),linear-gradient(180deg,#f9ead6,#f4dfc3)}
-#story #explorer .scene.d-cath>h3{color:#2e1a0c}
-#story #explorer .d-mer .zoom:has(.back:not([hidden])),#story #explorer .d-cath .zoom:has(.back:not([hidden])){background:#02081a;box-shadow:0 20px 50px rgba(2,8,26,.3)}
+/* un bloc par ecran sur ordinateur ; couleurs et fond : ceux d'explore.css (bleu marine) */
 @media(min-width:1000px){
-#story #explorer .scene.ecrins,#story #explorer .scene.d-mer,#story #explorer .scene.d-cath{--u:clamp(.62px,.104svh,1px);--ecran:calc(100svh - 60px);min-height:var(--ecran);scroll-margin-top:60px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#story #explorer .scene.ecrins,#story #explorer .scene.d-mer,#story #explorer .scene.d-cath{--u:clamp(.62px,.104svh,1px);--ecran:calc(100svh - 60px);box-sizing:border-box;max-width:none;margin:0;min-height:var(--ecran);scroll-margin-top:60px;display:flex;flex-direction:column;justify-content:center;align-items:center}
 #story #explorer .scene.ecrins>h3,#story #explorer .scene.d-mer>h3,#story #explorer .scene.d-cath>h3{font-size:clamp(26px,4.4svh,36px)!important;line-height:1.1;margin:0 0 8px;text-align:center}
-#story #explorer .scene.ecrins{padding:10px var(--gut) calc(var(--u) * 80);background-size:100% calc(var(--u) * 170),auto}
+#story #explorer .scene.ecrins{padding:10px var(--gut)}
 #story #explorer .ecrins>p{margin:0 0 10px;font-size:16px;text-align:center}
 #story #explorer .ecrins .alpine{width:100%;max-width:1160px;height:clamp(380px,calc(var(--ecran) - var(--u) * 80 - 128px),540px)}
 #story #explorer .ecrins>.note{margin-top:6px;text-align:center;font-size:12px}
@@ -29,7 +14,6 @@
 #story #explorer .ecrins .ice h4{font-size:19px}
 #story #explorer .ecrins .ice p{font-size:13.5px;margin-bottom:8px}
 #story #explorer .scene.d-mer,#story #explorer .scene.d-cath{--img:clamp(300px,calc(var(--ecran) * .77 - 72px),540px);padding:calc(var(--ecran) * .1) var(--gut)}
-#story #explorer .scene.d-mer{background-size:100% 44px,100% calc(var(--ecran) * .11),auto,auto}
 #story #explorer .d-mer .zoomer{grid-template-columns:272px minmax(0,calc(var(--img) * 1.5));justify-content:center;align-items:center;gap:26px;width:100%}
 #story #explorer .d-cath .zoomer{grid-template-columns:minmax(0,calc(var(--img) * 1.5)) 272px;justify-content:center;align-items:center;gap:26px;width:100%}
 #story #explorer .d-mer .zoomer .zoom,#story #explorer .d-cath .zoomer .zoom{width:100%}
