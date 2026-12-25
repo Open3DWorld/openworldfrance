@@ -1,5 +1,5 @@
 #story #explorer{padding-bottom:0}
-#story #musee{box-sizing:border-box;max-width:none;margin:0;padding:calc(12.6vw + 14px) var(--gut,18px) 21vw;color:#fbf0dc;background-color:#1a5046;background-image:url(a/musee-g-haut.webp),url(a/musee-g-bas.webp),url(a/musee-g-col-g.webp),url(a/musee-g-col-d.webp),linear-gradient(180deg,#275b4e 14vw,#1a5046 calc(100% - 24vw));background-position:50% 0,50% 100%,0 0,100% 0,0 0;background-size:100% auto,100% auto,3.3333% auto,3.3333% auto,auto;background-repeat:no-repeat,no-repeat,repeat-y,repeat-y,no-repeat}
+#story #musee{box-sizing:border-box;max-width:none;margin:0;padding:calc(12.6vw + 52px) var(--gut,18px) 21vw;color:#fbf0dc;background-color:#1a5046;background-image:url(a/musee-g-haut.webp),url(a/musee-g-bas.webp),url(a/musee-g-col-g.webp),url(a/musee-g-col-d.webp),linear-gradient(180deg,#275b4e 14vw,#1a5046 calc(100% - 24vw));background-position:50% 0,50% 100%,0 0,100% 0,0 0;background-size:100% auto,100% auto,3.3333% auto,3.3333% auto,auto;background-repeat:no-repeat,no-repeat,repeat-y,repeat-y,no-repeat}
 #story #musee h3{text-align:center;color:#fff4dd;margin:0 0 10px}
 #story #musee>p{text-align:center;color:#d5e8dd;margin:0 auto 44px}
 #story #musee .works{gap:clamp(8px,2.4vw,34px);margin-bottom:44px;align-items:start}
