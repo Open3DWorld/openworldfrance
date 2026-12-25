@@ -1,5 +1,6 @@
 import * as T from "../vendor/three.module.min.js";
 import { loadCity, R } from "./geo.js";
+import { buildTown } from "./ville.js";
 
 const $ = (s) => document.querySelector(s);
 const root = document.documentElement, canvas = $("#gl");
@@ -19,7 +20,7 @@ scene.add(hemi, sun, sun.target);
 const france = new T.Group(), town = new T.Group();
 scene.add(france, town);
 
-let mode = "france", t0 = performance.now(), born = 0, spin = 0, drag = 0, lift = 0, zoom = 1, current = null;
+let mode = "france", t0 = performance.now(), born = 0, spin = 0, drag = 0, lift = 0, zoom = 1, current = null, life = null, focus = null, swoop = false, spots = [];
 const grow = { value: 0 };
 const hash = (i) => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const ease = (x) => { x = Math.min(1, Math.max(0, x)); const c = 1.9; return 1 + (c + 1) * (x - 1) ** 3 + c * (x - 1) ** 2; };
@@ -115,84 +116,6 @@ const rise = (t) => {
   settled = still || t > 3;
 };
 
-/* ---------- la ville en diorama ---------- */
-const growShader = (mat, walls) => {
-  mat.onBeforeCompile = (s) => {
-    s.uniforms.uGrow = grow;
-    s.vertexShader = "attribute float aDelay; attribute vec3 aWall; uniform float uGrow; varying vec3 vWall;\n" + s.vertexShader.replace("#include <begin_vertex>",
-      "vec3 transformed=vec3(position); float k=clamp((uGrow-aDelay)/0.7,0.0,1.0); float e=1.0+2.9*pow(k-1.0,3.0)+1.9*pow(k-1.0,2.0); transformed.y*=max(e,0.002); vWall=aWall;");
-    if (walls) s.fragmentShader = "varying vec3 vWall;\n" + s.fragmentShader.replace("#include <emissivemap_fragment>",
-      "#include <emissivemap_fragment>\n if(vWall.z>0.5){ vec2 g=vec2(vWall.x/3.2,vWall.y/3.0); vec2 f=fract(g); float w=step(.28,f.x)*step(f.x,.74)*step(.3,f.y)*step(f.y,.8); float r=fract(sin(dot(floor(g),vec2(12.99,78.23)))*43758.5); diffuseColor.rgb*=1.0-w*.24; totalEmissiveRadiance+=diffuseColor.rgb*.14; }");
-  };
-  return mat;
-};
-const shape = (rings) => {
-  const v = rings.map((r) => r.map(([x, y]) => new T.Vector2(x, y)));
-  if (T.ShapeUtils.isClockWise(v[0])) v[0].reverse();
-  for (let i = 1; i < v.length; i++) if (!T.ShapeUtils.isClockWise(v[i])) v[i].reverse();
-  return { v, tri: T.ShapeUtils.triangulateShape(v[0], v.slice(1)), all: v.flat() };
-};
-const flatMesh = (list, y, color) => {
-  const pos = [];
-  for (const rings of list) { const s = shape(rings); for (const f of s.tri) for (const i of f) pos.push(s.all[i].x, y, -s.all[i].y); }
-  const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
-  const m = new T.Mesh(g, new T.MeshLambertMaterial({ color, side: T.DoubleSide })); m.receiveShadow = true; return m;
-};
-function buildTown(data, lat) {
-  town.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); o.material.dispose(); o.customDepthMaterial?.dispose(); } });
-  town.clear();
-  const pos = [], colr = [], del = [], wall = [], c = new T.Color();
-  const roofs = lat < 45.8 ? ["#e8673c", "#f08a4b", "#d9532f", "#f3a15f"] : ["#5872a8", "#6f86b8", "#e06a45", "#8a93ad"];
-  const fronts = ["#fff6e6", "#ffe9c9", "#fdf1f0", "#eef4ff", "#ffffff"];
-  const v = (x, y, z, d, u, isW) => { pos.push(x, y, z); colr.push(c.r, c.g, c.b); del.push(d); wall.push(u, y, isW); };
-  data.b.forEach(([h, ...rings], n) => {
-    const s = shape(rings), d = Math.min(1.5, Math.hypot(rings[0][0][0], rings[0][0][1]) / R) + hash(n) * 0.2;
-    c.set(fronts[n % fronts.length]);
-    for (const ring of s.v) { let u = 0; for (let i = 0; i < ring.length; i++) {
-      const a = ring[i], b = ring[(i + 1) % ring.length], w = a.distanceTo(b);
-      for (const [p, y, uu] of [[a, 0, u], [b, 0, u + w], [b, h, u + w], [a, 0, u], [b, h, u + w], [a, h, u]]) v(p.x, y, -p.y, d, uu, 1);
-      u += w;
-    } }
-    c.set(roofs[Math.floor(hash(n * 13) * roofs.length)]);
-    if (h > 28) c.set("#c9cfdd");
-    for (const f of s.tri) for (const i of f) v(s.all[i].x, h, -s.all[i].y, d, 0, 0);
-  });
-  const g = new T.BufferGeometry();
-  g.setAttribute("position", new T.Float32BufferAttribute(pos, 3));
-  g.setAttribute("color", new T.Float32BufferAttribute(colr, 3));
-  g.setAttribute("aDelay", new T.Float32BufferAttribute(del, 1));
-  g.setAttribute("aWall", new T.Float32BufferAttribute(wall, 3));
-  g.computeVertexNormals();
-  const bm = new T.Mesh(g, growShader(new T.MeshLambertMaterial({ vertexColors: true, side: T.DoubleSide }), true));
-  bm.customDepthMaterial = growShader(new T.MeshDepthMaterial({ depthPacking: T.RGBADepthPacking }), false);
-  bm.castShadow = bm.receiveShadow = true; bm.frustumCulled = false;
-  town.add(bm);
-  const slab = (w, h, y, color) => { const m = new T.Mesh(new T.BoxGeometry(w, h, w), new T.MeshLambertMaterial({ color })); m.position.y = y; m.receiveShadow = true; town.add(m); };
-  slab(R * 2, 14, -7, "#e9e6df");
-  slab(R * 1.97, 30, -29, "#c9a67e");
-  town.add(flatMesh(data.v, 0.4, "#9bd66f"), flatMesh(data.w, 0.9, "#43b7f0"));
-  const spots = [];
-  data.v.forEach((rings, n) => {
-    const s = shape(rings);
-    for (const f of s.tri) {
-      const [a, b, cc] = f.map((i) => s.all[i]);
-      const area = Math.abs((b.x - a.x) * (cc.y - a.y) - (cc.x - a.x) * (b.y - a.y)) / 2;
-      for (let k = 0, m = Math.min(60, Math.floor(area / 90 + hash(n + f[0]))); k < m && spots.length < 2600; k++) {
-        let p = hash(spots.length + 1), q = hash(spots.length + 7777);
-        if (p + q > 1) { p = 1 - p; q = 1 - q; }
-        spots.push([a.x + (b.x - a.x) * p + (cc.x - a.x) * q, a.y + (b.y - a.y) * p + (cc.y - a.y) * q]);
-      }
-    }
-  });
-  const tree = new T.InstancedMesh(new T.IcosahedronGeometry(3.6, 0), new T.MeshLambertMaterial({ flatShading: true }), spots.length);
-  spots.forEach(([x, y], i) => {
-    const s = 0.7 + hash(i) * 0.8;
-    M.makeScale(s, s * 1.25, s).setPosition(x, 3.6 * s, -y); tree.setMatrixAt(i, M);
-    tree.setColorAt(i, col.set(["#3fae5a", "#58c06a", "#2f9457", "#8ccf4d"][i % 4]));
-  });
-  tree.castShadow = true; tree.frustumCulled = false; town.add(tree);
-}
-
 /* ---------- navigation ---------- */
 const pins = [...places.values()].sort((a, b) => (b.key === "montpellier") - (a.key === "montpellier") || b.list.length - a.list.length).map((p) => {
   const b = document.createElement("button");
@@ -235,24 +158,40 @@ async function open(p) {
     const data = baked.has(p.key) ? await fetch("data/cities/" + p.key + ".json").then((r) => r.json()) : await loadCity(p.lat, p.lon);
     if (mine !== ticket) return;
     current = { ...p, data };
-    mode = "town"; buildTown(data, p.lat); fill(p); stage();
-    born = performance.now(); spin = 0.6; drag = 0; lift = 0; zoom = 1;
+    mode = "town"; life = buildTown(town, data, p.lat, { grow, small: innerWidth < 821, still }); fill(p); mark(); stage();
+    born = performance.now(); spin = 0.6; drag = 0; lift = 0; zoom = 1; focus = null; swoop = true;
     $("#status").textContent = data.b.length ? "" : "Aucun bâtiment trouvé à cet endroit.";
   } catch (e) {
     console.error(e);
     if (mine === ticket) $("#status").textContent = "Les données IGN ne répondent pas, réessaie.";
   }
 }
+/* les lieux de la ville : un clic, et la caméra s'approche */
+function mark() {
+  const box = $("#lieux"); box.textContent = "";
+  spots = life.labels.map((l) => { const b = el("button", { type: "button", className: "lieu", textContent: l.name, onclick: () => aim(l.aim, Math.min(0.42, 0.2 + l.h * 0.003), b) }); box.append(b); return { ...l, el: b }; });
+}
+function aim(p, z, b) {
+  focus = p; zoom = z; spots.forEach((s) => s.el.classList.toggle("on", s.el === b));
+}
+const wide = () => aim(null, 1, null);
+$("#plus").onclick = () => { zoom = Math.max(0.14, zoom * 0.68); };
+$("#moins").onclick = () => { zoom /= 0.68; if (zoom >= 0.95) wide(); };
+$("#large").onclick = wide;
 function stage() {
   const inTown = mode === "town";
   town.visible = inTown; france.visible = !inTown;
   $("#hero").classList.toggle("off", inTown); $("#hero").inert = inTown;
-  $("#panel").hidden = !inTown; $("#labels").hidden = inTown;
-  const s = sun.shadow.camera, e = inTown ? R * 1.5 : 75;
+  $("#panel").hidden = !inTown; $("#labels").hidden = inTown; $("#lieux").hidden = $("#vue").hidden = !inTown; root.classList.toggle("en-ville", inTown);
+  renderer.shadowMap.autoUpdate = true;
+  hemi.intensity = inTown ? 2.0 : 1.9; hemi.color.set(inTown ? "#f1f5ff" : "#ffffff"); hemi.groundColor.set(inTown ? "#e8cdb2" : "#e6d5c3");
+  sun.intensity = inTown ? 2.5 : 2.1; sun.color.set(inTown ? "#ffedd0" : "#fff0d8");
+  const sz = inTown && innerWidth > 820 ? 4096 : 2048; if (sun.shadow.mapSize.x !== sz) { sun.shadow.mapSize.set(sz, sz); sun.shadow.map?.dispose(); sun.shadow.map = null; }
+  const s = sun.shadow.camera, e = inTown ? R * 1.46 : 75;
   s.left = s.bottom = -e; s.right = s.top = e; s.near = 1; s.far = e * 8; s.updateProjectionMatrix();
-  sun.position.set(-e * 1.4, e * 2, e * 0.9); sun.shadow.normalBias = inTown ? 1.2 : 0.08;
+  sun.position.set(-e * 1.4, e * (inTown ? 1.55 : 2), e * 0.9); sun.shadow.normalBias = inTown ? 0.5 : 0.08;
 }
-$("#back").onclick = () => { ticket++; mode = "france"; drag = 0; lift = 0; zoom = 1; $("#status").textContent = ""; stage(); };
+$("#back").onclick = () => { ticket++; mode = "france"; first = true; drag = 0; lift = 0; zoom = 1; $("#status").textContent = ""; stage(); };
 $("#claim").onclick = () => { $("#how").hidden = false; $("#how").scrollIntoView({ block: "nearest" }); };
 
 /* recherche de commune */
@@ -296,9 +235,9 @@ $("#card").onclick = () => {
   const c = el("canvas", { width: 1080, height: 1350 }), g = c.getContext("2d");
   g.fillStyle = "#ffffff"; g.fillRect(0, 0, 1080, 1350);
   const w = renderer.domElement.width, h = renderer.domElement.height;
-  const cam = new T.PerspectiveCamera(30, 1, 1, 8000);
+  const cam = new T.PerspectiveCamera(32, 1, 1, 8000);
   cam.position.set(Math.sin(0.5) * 1210, 1520, Math.cos(0.5) * 1210); cam.lookAt(0, -20, 0);
-  renderer.setSize(1080, 1080, false); renderer.render(scene, cam);
+  renderer.shadowMap.needsUpdate = true; renderer.setSize(1080, 1080, false); renderer.render(scene, cam);
   g.drawImage(renderer.domElement, 0, 160);
   renderer.setSize(stageW(), innerHeight, false);
   g.fillStyle = "#0d1020"; g.textBaseline = "top";
@@ -312,8 +251,6 @@ $("#card").onclick = () => {
 };
 
 /* lumière, gestes, rendu */
-hemi.intensity = 1.9; hemi.color.set("#ffffff"); hemi.groundColor.set("#e6d5c3");
-sun.intensity = 2.1; sun.color.set("#fff0d8");
 let down = null, from = null, over = false;
 const ray = new T.Raycaster(), ndc = new T.Vector2(), hit = new T.Box3();
 const onTotem = (e) => {
@@ -332,13 +269,19 @@ canvas.onpointermove = (e) => {
 canvas.onpointerup = (e) => {
   const tap = down && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 6;
   down = null;
+  if (tap && mode === "town" && life) {
+    const r = canvas.getBoundingClientRect();
+    ndc.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2); ray.setFromCamera(ndc, camera);
+    const p = life.pick(ray.ray); if (p) aim(p, Math.min(zoom, 0.32), null);
+  }
   if (tap && onTotem(e)) { over = false; canvas.style.cursor = ""; open(places.get("montpellier")); }
 };
 canvas.onpointercancel = () => { down = null; };
-canvas.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoom = Math.max(0.5, Math.min(1.6, zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
+canvas.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoom = Math.max(mode === "town" ? 0.14 : 0.5, Math.min(1.6, zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
 const resize = () => { $("#stage").style.height = innerHeight + "px"; renderer.setSize(stageW(), innerHeight, false); camera.aspect = stageW() / innerHeight; };
 addEventListener("resize", resize); resize();
 
+const clampEl = (v) => Math.min(1.25, Math.max(0.2, v));
 const look = new T.Vector3(), want = new T.Vector3(), at = new T.Vector3(), v3 = new T.Vector3();
 let first = true, last = performance.now();
 renderer.setAnimationLoop((now) => {
@@ -346,11 +289,17 @@ renderer.setAnimationLoop((now) => {
   const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
   const phone = camera.aspect < 0.9, W = stageW(), H = innerHeight;
   if (mode === "town") {
-    if (!down && !still) spin += dt * 0.09;
+    if (!down && !still) spin += dt * 0.055;
     grow.value = still ? 9 : (now - born) / 1000 * 0.9;
-    const a = spin + drag, el_ = 0.66 + lift, dist = (phone ? 2500 : 1750) * zoom;
-    want.set(Math.sin(a) * Math.cos(el_) * dist, Math.sin(el_) * dist, Math.cos(a) * Math.cos(el_) * dist); at.set(0, -20, 0);
-    camera.setViewOffset(W, H, phone ? 0 : 190, phone ? H * 0.17 : 0, W, H);
+    // une fois la ville sortie de terre, son ombre ne bouge plus
+    if (renderer.shadowMap.autoUpdate && grow.value > 3.6) { renderer.shadowMap.needsUpdate = true; renderer.shadowMap.autoUpdate = false; }
+    life.tick(dt);
+    const pane = $("#panel"), x1 = phone ? W : pane.offsetLeft, y0 = 66, y1 = phone ? pane.offsetTop : H - 24, fw = x1 / H, fh = (y1 - y0) / H, near = 1 - zoom;
+    const a = spin + drag, el_ = clampEl(0.66 - Math.max(0, near) * 0.16 + lift), dist = Math.max(985 / (0.5735 * fw), 860 / (0.5735 * fh)) * zoom;
+    if (focus) at.copy(focus); else at.set(0, life.mid * 0.6 - 26, 0);
+    want.set(at.x + Math.sin(a) * Math.cos(el_) * dist, at.y + Math.sin(el_) * dist, at.z + Math.cos(a) * Math.cos(el_) * dist);
+    if (swoop) { swoop = false; first = false; look.copy(at); camera.position.copy(want).multiplyScalar(still ? 1 : 1.45); }
+    camera.setViewOffset(W, H, W / 2 - x1 / 2, H / 2 - (y0 + y1) / 2, W, H);
   } else {
     rise(t);
     totem.scale.setScalar(Math.max(0.001, still ? 1 : ease((t - 1.5) / 0.7)) * TS * (phone ? 1.15 : 1) * (over ? 1.06 : 1));
@@ -362,6 +311,16 @@ renderer.setAnimationLoop((now) => {
   const k = still ? 1 : 1 - Math.exp(-dt * 4);
   camera.position.lerp(want, k); look.lerp(at, k); camera.lookAt(look);
   renderer.render(scene, camera);
+  if (mode === "town") {
+    const taken = [], pane = $("#panel"), x1 = phone ? W : pane.offsetLeft - 8, y1 = phone ? pane.offsetTop - 6 : H - 30, ready = still || grow.value > 2.2;
+    camera.updateMatrixWorld();
+    for (const s of spots) {
+      v3.copy(s.pos).project(camera);
+      const w = s.el.offsetWidth, x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H, l = x - w / 2, u = y - 46, ok = ready && v3.z < 1 && l > 8 && l + w < x1 && u > 70 && y < y1 && !taken.some(([a, b, c, d]) => l < c && l + w > a && u < d && u + 46 > b);
+      if (ok) { taken.push([l - 4, u - 4, l + w + 4, y + 2]); s.el.style.transform = "translate(" + Math.round(l) + "px," + Math.round(u) + "px)"; }
+      s.el.classList.toggle("vu", ok);
+    }
+  }
   if (mode === "france") {
     const taken = [];
     camera.updateMatrixWorld();
