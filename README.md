@@ -6,7 +6,9 @@
 
 **Recréer toute la France en 3D, commune par commune, avec celles et ceux qui y vivent.**
 
-## [openworldfrance.fr](https://openworldfrance.fr)
+Une initiative visant à valoriser les territoires et à rendre la culture accessible à tous.
+
+## [OpenWorldFrance.fr](https://openworldfrance.fr)
 
 [Connecter ta carte](#connecter-ta-carte) · [La structure](docs/STRUCTURE.md) · [Les totems](https://github.com/Open3DWorld/FranceTotem)
 
@@ -71,7 +73,7 @@ Ton projet apparaît déjà et tu veux le corriger ou le retirer ? [Dis-le ici](
 
 ## Où on en est
 
-Le site est en ligne sur [openworldfrance.fr](https://openworldfrance.fr), et son code est dans ce dépôt. Il montre la France en relief et génère n’importe quelle commune en 3D.
+Le site est en ligne sur [OpenWorldFrance.fr](https://openworldfrance.fr), et son code est dans ce dépôt. Il montre la France en relief et génère n’importe quelle commune en 3D.
 
 Les vidéos et images des créateurs cités ne sont pas dans le dépôt : elles leur appartiennent.
 

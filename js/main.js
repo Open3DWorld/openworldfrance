@@ -267,7 +267,7 @@ $("#card").onclick = () => {
   const lie = current.list.some((c) => c.connectee); g.fillStyle = lie ? "#0f8a4b" : "#ff4d2e"; g.font = "700 40px Brico";
   g.fillText(lie ? "Carte connectée" : current.list.length ? "Déjà sur la carte" : "Pionnier recherché", 62, 200);
   g.fillStyle = "#0d1020"; g.font = "800 56px Brico"; g.fillText("Mets ta ville sur la carte.", 60, 1190);
-  g.font = "500 34px Brico"; g.fillText("openworldfrance.fr  ·  Données © IGN", 62, 1270);
+  g.font = "500 34px Brico"; g.fillText("OpenWorldFrance.fr  ·  Données © IGN", 62, 1270);
   el("a", { href: c.toDataURL("image/png"), download: "openworldfrance-" + slug(current.name) + ".png" }).click();
 };
 
