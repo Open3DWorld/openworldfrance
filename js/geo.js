@@ -41,7 +41,7 @@ const thin = (p, tol) => {
   }
   return p.filter((_, i) => keep[i]);
 };
-function sea(lines, basins, z) {
+function sea(lines, basins, z, homes) {
   const S = 2 * R, g = new Uint8Array(S * S), out = [], at = (x, y) => y * S + x;
   if (!lines.length || !z) return out;
   for (const l of lines) for (let i = 0; i < l.length - 1; i++) {
@@ -53,11 +53,12 @@ function sea(lines, basins, z) {
   for (let s = 0; s < S * S; s++) if (!g[s] && !mark[s]) {
     const id = zones.length + 1, cells = [s]; mark[s] = 1;
     for (let q = 0; q < cells.length; q++) { const i = cells[q], x = i % S; for (const j of [x ? i - 1 : -1, x < S - 1 ? i + 1 : -1, i - S, i + S]) if (j >= 0 && j < S * S && !g[j] && !mark[j]) { mark[j] = 1; cells.push(j); } }
-    if (cells.length > 400) { const h = cells.filter((_, i) => i % 37 === 0).map(high).sort((a, b) => a - b); zones.push({ cells, h: h[h.length >> 1] }); }
+    // un quartier bas entre deux canaux reste un quartier : la mer n'a presque pas de maisons
+    if (cells.length > 400) { const m = new Set(cells), built = homes.filter(([x, y]) => m.has(at(Math.floor(x + R), Math.floor(y + R)))).length; if (built > 2 + cells.length / 25000) { zones.push({ cells: [], h: 99 }); continue; } const h = cells.filter((_, i) => i % 37 === 0).map(high).sort((a, b) => a - b); zones.push({ cells, h: h[h.length >> 1] }); }
   }
   const top = Math.max(...zones.map((q) => q.h));
   for (const q of zones) {
-    if (!(q.h < 0.8 || (q.h < 6 && top - q.h > 8))) continue;
+    if (!q.cells.length || !(q.h < 0.8 || (q.h < 6 && top - q.h > 8))) continue;
     const m = new Uint8Array(S * S); for (const i of q.cells) m[i] = 1;
     for (const i of q.cells) { const x = i % S; for (const j of [x ? i - 1 : -1, x < S - 1 ? i + 1 : -1, i - S, i + S]) if (j >= 0 && j < S * S && g[j]) m[j] = 1; }
     const next = new Map(), add = (a, b) => { const k = a[0] + a[1] * 1000; if (!next.has(k)) next.set(k, []); next.get(k).push(b); };
@@ -70,7 +71,7 @@ function sea(lines, basins, z) {
   }
   return out;
 }
-const KIND = { "Eglise": 1, "Chapelle": 1, "Tour, donjon": 2, "Industriel, agricole ou commercial": 3, "Serre": 3, "Silo": 3, "Château": 4, "Monument": 4, "Arc de triomphe": 4 };
+const KIND = { "Eglise": 1, "Chapelle": 1, "Tour, donjon": 2, "Industriel, agricole ou commercial": 3, "Serre": 3, "Silo": 3, "Château": 4, "Monument": 4, "Arc de triomphe": 4, "Arène ou théâtre antique": 6 };
 const SOFT = ["Escalier", "Sentier", "Chemin", "Route empierrée", "Piste cyclable"];
 const SCORE = { "Culte chrétien": 7, "Château": 9, "Fort, blockhaus, casemate": 8, "Monument": 8, "Phare": 9, "Mairie": 6.5, "Musée": 6, "Ecomusée": 4.5, "Salle de spectacle ou conférence": 5.5, "Marché": 5.5, "Palais de justice": 4.5, "Culte israélite": 5, "Culte musulman": 5, "Vestige archéologique": 6, "Espace public": 4, "Stade": 4.5, "Parc de loisirs": 4 };
 const MORE = { "Cathédrale": 5, "Basilique": 4.5, "Abbaye": 5, "Théâtre": 1, "Opéra": 2, "Parc": 1, "Halle": 0.5 };
@@ -121,7 +122,7 @@ export async function loadCity(lat, lon) {
     return k ? lines(f).map((g) => [k, g]) : [];
   });
   const coast = t.features.filter((f) => /hautes/.test(f.properties.niveau)).flatMap(lines), still = (all) => flat({ features: w.features.filter((f) => all || f.properties.nature !== "Estuaire") });
-  const open = sea(coast, still(false), z), water = still(!open.length);
+  const open = sea(coast, still(false), z, buildings.map((g) => { const o = g[5]; return [o.reduce((m, a) => m + a[0], 0) / o.length, o.reduce((m, a) => m + a[1], 0) / o.length]; })), water = still(!open.length);
   return { b: buildings, w: [...water, ...open], o: open.length, v: flat(v, (t) => /conif/i.test(t.nature) ? 1 : t.nature === "Vigne" || t.nature === "Verger" ? 2 : 0), r: roads, l: places, c: spires, m: walls,
     s: flat(s), p: flat({ features: e.features.filter((f) => f.properties.nature === "Parking") }), z };
 }

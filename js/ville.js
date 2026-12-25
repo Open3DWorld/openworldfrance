@@ -272,7 +272,7 @@ export function buildTown(town, data, lat, { grow, small, still }) {
     if (!mat || mat > 4) { let best = 45, f = usual; for (const [x, y, k] of known) { const d = Math.hypot(x - ctr[0], y - ctr[1]); if (d < best) { best = d; f = k; } } mat = kind === 3 ? 4 : kind === 1 ? (south ? 1 : 2) : f; }
     // forme du toit
     const rect = s0 / Math.max(1, o.s), simple = rings.length === 1 && rect > 0.6; let r = rise == null ? null : rise, box = o, lines = [], f = () => 0, mode = "flat";
-    if (kind !== 5 && s0 > 14 && mat !== 4 && !(r != null && r < 0.7) && !(kind === 3 && (r || 0) < 1.5)) mode = kind === 2 && rings[0].length > 6 && rect < 0.92 && (r || 3) > 1.5 ? "cone" : simple && o.W < 24 ? "gable" : "band";
+    if (kind < 5 && s0 > 14 && mat !== 4 && !(r != null && r < 0.7) && !(kind === 3 && (r || 0) < 1.5)) mode = kind === 2 && rings[0].length > 6 && rect < 0.92 && (r || 3) > 1.5 ? "cone" : simple && o.W < 24 ? "gable" : "band";
     if (mode === "gable") {
       if (o.L / o.W < 1.7 && ways.length) { let best = 1e9, w = null; for (const q of ways) { const d = (q[0] - ctr[0]) ** 2 + (q[1] - ctr[1]) ** 2; if (d < best) { best = d; w = q; } } if (Math.abs(w[2] * o.ux + w[3] * o.uy) < 0.6 && best < 1600) box = turn(o); }
       r = clamp(r == null ? box.W * (south ? 0.42 : 0.75) : r, box.W * 0.2, Math.min(box.W * 1.5, kind === 1 ? 16 : 9)); if (kind === 1) r = Math.max(r, Math.min(9, box.W * 0.8));
@@ -283,7 +283,7 @@ export function buildTown(town, data, lat, { grow, small, still }) {
       if (mat !== 4 && s0 > 45 && kind === 0) for (const e of [0.82, -0.7]) { if (hip || hash(n * 3 + e) < 0.55) continue; const u = box.cu + box.L * e, v = box.cv + 0.5, p = [u * box.ux - v * box.uy, u * box.uy + v * box.ux]; if (inRing(rings[0], ...p)) stacks.push([p[0], p[1], eave + r - 0.7, Math.atan2(box.uy, box.ux), dl]); }
     }
     // façades
-    const pale = kind === 1 || kind === 4 || kind === 2 ? "#eadbbd" : kind === 3 ? "#e3e4e4" : fronts[Math.floor(hash(n * 2.7) * fronts.length)], shadeK = 0.95 + hash(n * 4.1) * 0.08;
+    const pale = kind === 1 || kind === 4 || kind === 2 || kind === 6 ? "#eadbbd" : kind === 3 ? "#e3e4e4" : fronts[Math.floor(hash(n * 2.7) * fronts.length)], shadeK = 0.95 + hash(n * 4.1) * 0.08;
     for (const ring of rings) { let u = 0; for (let i = 0; i < ring.length; i++) {
       const a = ring[i], b = ring[(i + 1) % ring.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), q = mode === "gable" ? cutEdge(a, b, lines) : [a, b]; let uu = 0;
       tone(pale, shadeK);
@@ -292,7 +292,7 @@ export function buildTown(town, data, lat, { grow, small, still }) {
     } }
     // couverture
     const pal = roofs[mat] || roofs[4], tint = pal[Math.floor(hash(n * 13) * pal.length)], k = 0.95 + hash(n * 17) * 0.1, id = mat === 1 || mat === 2 ? -1 : mat === 3 ? -2 : -3; let peak = eave;
-    tone(kind === 5 ? "#e8e6df" : tint, k);
+    tone(kind === 5 ? "#e8e6df" : kind === 6 ? "#e6d6b6" : tint, k);
     if (mode === "gable") { let t = tris(rings); for (const l of lines) t = split(t, l); for (const q of t) for (const p of q) { const u = box.ux * p[0] + box.uy * p[1], v = box.W - Math.abs(-box.uy * p[0] + box.ux * p[1] - box.cv); put(p[0], p[1], eave + f(p) + 0.02, u, v, id, 0); } peak = eave + r; }
     else if (mode === "cone") { const H = clamp(r == null ? 0 : r, o.W * 1.1, o.W * 2.4); rings[0].forEach((a, i) => { const b = rings[0][(i + 1) % rings[0].length]; put(a[0], a[1], eave, 0, 0, id, 0); put(b[0], b[1], eave, 2, 0, id, 0); put(ctr[0], ctr[1], eave + H, 1, H, id, 0); }); peak = eave + H; }
     else {
@@ -302,7 +302,7 @@ export function buildTown(town, data, lat, { grow, small, still }) {
       if (q) rings.forEach((ring, i) => ring.forEach((a, j) => { const l = (j + 1) % ring.length, b = ring[l], e = q[i][l], d = q[i][j], w = Math.hypot(b[0] - a[0], b[1] - a[1]), S = Math.hypot(t, H); for (const [p, y, u, v] of [[a, eave, 0, 0], [b, eave, w, 0], [e, z, w, S], [a, eave, 0, 0], [e, z, w, S], [d, z, 0, S]]) put(p[0], p[1], y, u, v, id, 0); }));
       if (q) tone(mat === 1 ? tint : "#c9ccd0", k * 1.05);
       for (const tr of tris(inner)) for (const p of tr) put(p[0], p[1], z, 0, 0, q && mat === 1 ? -1 : -3, 0);
-      peak = z; if (mode === "flat" && s0 > 220 && kind !== 5) for (let i = 0; i < 2; i++) { const p = [ctr[0] + (hash(n + i) - 0.5) * o.L * 0.9, ctr[1] + (hash(n * 2 + i) - 0.5) * o.W * 0.9]; if (inPoly(rings, ...p)) { band([p[0] - 1.6, p[1]], [p[0] + 1.6, p[1]], 2.4, eave, eave, eave + 1.7, eave + 1.7, "#cfcac0"); } }
+      peak = z; if (mode === "flat" && s0 > 220 && kind < 5) for (let i = 0; i < 2; i++) { const p = [ctr[0] + (hash(n + i) - 0.5) * o.L * 0.9, ctr[1] + (hash(n * 2 + i) - 0.5) * o.W * 0.9]; if (inPoly(rings, ...p)) { band([p[0] - 1.6, p[1]], [p[0] + 1.6, p[1]], 2.4, eave, eave, eave + 1.7, eave + 1.7, "#cfcac0"); } }
     }
     tops.push([rings, peak, bs]);
   });
