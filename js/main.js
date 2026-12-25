@@ -70,6 +70,26 @@ for (let row = 0, z = -48; z < 56; row++, z += S * 1.5) for (let x = -55 + (row 
   for (const p of places.values()) { const [a, b] = P(p.lon, p.lat); near = Math.min(near, Math.hypot(a - x, b - z)); }
   cells.push({ x, z, h: 0.7 + e * e * 11 + e * 1.5, e, near, i: cells.length });
 }
+/* ---------- totem de Montpellier : la fontaine des Trois Grâces ---------- */
+// posé un peu au nord de la ville pour ne pas déborder sur la mer ; les hexagones dessous forment une place plane
+const [tmx, tmz] = P(3.8797, 43.6087), TX = tmx, TZ = tmz - 5.2, TS = 1.9, TH = 8.58;
+const under = cells.filter((c) => Math.hypot(c.x - TX, c.z - TZ) < 3.4 * TS + S);
+const TY = under.map((c) => c.h).sort((a, b) => a - b)[under.length >> 1];
+under.forEach((c) => { c.h = TY; c.near = Math.min(c.near, 2); });
+const totem = new T.Mesh(new T.BufferGeometry(), new T.MeshLambertMaterial({ vertexColors: true, flatShading: true }));
+totem.position.set(TX, TY + 0.9, TZ); totem.visible = false; totem.castShadow = totem.receiveShadow = true;
+france.add(totem);
+fetch("data/totem-montpellier.bin").then((r) => r.ok ? r.arrayBuffer() : Promise.reject(r.status)).then((buf) => {
+  const [nv, ni] = new Uint32Array(buf, 0, 2), xyz = new Int16Array(buf, 8, nv * 3), rgb = new Uint8Array(buf, 8 + nv * 6, nv * 3);
+  const colors = new Float32Array(nv * 3), k = new T.Color();
+  for (let i = 0; i < nv * 3; i += 3) k.setRGB(rgb[i] / 255, rgb[i + 1] / 255, rgb[i + 2] / 255, T.SRGBColorSpace).toArray(colors, i);
+  const g = new T.BufferGeometry();
+  g.setAttribute("position", new T.BufferAttribute(Float32Array.from(xyz, (v) => v / 1000), 3));
+  g.setAttribute("color", new T.BufferAttribute(colors, 3));
+  g.setIndex(new T.BufferAttribute(new Uint16Array(buf, (8 + nv * 9 + 3) & ~3, ni), 1));
+  totem.geometry = g; totem.visible = true;
+}).catch((e) => console.error("totem", e));
+
 const hexGeo = new T.CylinderGeometry(S * 0.93, S * 0.93, 1, 6); hexGeo.translate(0, 0.5, 0);
 const hexes = new T.InstancedMesh(hexGeo, new T.MeshLambertMaterial(), cells.length);
 hexes.castShadow = hexes.receiveShadow = true;
@@ -183,6 +203,7 @@ const pins = [...places.values()].sort((a, b) => (b.key === "montpellier") - (a.
   $("#labels").append(b);
   const [x, z] = P(p.lon, p.lat);
   const cell = cells.reduce((m, c) => Math.hypot(c.x - x, c.z - z) < Math.hypot(m.x - x, m.z - z) ? c : m);
+  if (p.key === "montpellier") return { el: b, pos: new T.Vector3(TX, TY + 0.9 + TH * TS, TZ), totem: true };
   return { el: b, pos: new T.Vector3(x, cell.h + 1.6, z) };
 });
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
@@ -191,6 +212,9 @@ function fill(p) {
   $("#where").textContent = p.dep || "";
   $("#how").hidden = true;
   const box = $("#creators"); box.textContent = "";
+  if (p.key === "montpellier") box.append(el("article", { className: "creator totem-card" },
+    el("img", { src: "a/totem-montpellier.webp", alt: "La fontaine des Trois Grâces en miniature" }),
+    el("div", {}, el("b", { textContent: "Les Trois Grâces" }), el("span", { textContent: "Le totem de Montpellier" }))));
   if (!p.list.length) box.append(el("p", { className: "empty", textContent: "Personne n’a encore pris " + p.name + ". La place de pionnier est libre." }));
   for (const q of p.list) {
     const card = el("article", { className: "creator" });
@@ -290,14 +314,27 @@ $("#card").onclick = () => {
 /* lumière, gestes, rendu */
 hemi.intensity = 1.9; hemi.color.set("#ffffff"); hemi.groundColor.set("#e6d5c3");
 sun.intensity = 2.1; sun.color.set("#fff0d8");
-let down = null;
-canvas.onpointerdown = (e) => { down = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
+let down = null, from = null, over = false;
+const ray = new T.Raycaster(), ndc = new T.Vector2(), hit = new T.Box3();
+const onTotem = (e) => {
+  if (mode !== "france" || !totem.visible) return false;
+  const r = canvas.getBoundingClientRect();
+  ndc.set((e.clientX - r.left) / r.width * 2 - 1, 1 - (e.clientY - r.top) / r.height * 2);
+  ray.setFromCamera(ndc, camera);
+  return ray.ray.intersectsBox(hit.setFromObject(totem));
+};
+canvas.onpointerdown = (e) => { down = from = [e.clientX, e.clientY]; canvas.setPointerCapture(e.pointerId); };
 canvas.onpointermove = (e) => {
-  if (!down) return;
+  if (!down) { over = onTotem(e); canvas.style.cursor = over ? "pointer" : ""; return; }
   drag += (e.clientX - down[0]) * 0.006; lift = Math.max(-0.35, Math.min(0.45, lift + (e.clientY - down[1]) * 0.003));
   down = [e.clientX, e.clientY];
 };
-canvas.onpointerup = canvas.onpointercancel = () => { down = null; };
+canvas.onpointerup = (e) => {
+  const tap = down && Math.hypot(e.clientX - from[0], e.clientY - from[1]) < 6;
+  down = null;
+  if (tap && onTotem(e)) { over = false; canvas.style.cursor = ""; open(places.get("montpellier")); }
+};
+canvas.onpointercancel = () => { down = null; };
 canvas.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoom = Math.max(0.5, Math.min(1.6, zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
 const resize = () => { $("#stage").style.height = innerHeight + "px"; renderer.setSize(stageW(), innerHeight, false); camera.aspect = stageW() / innerHeight; };
 addEventListener("resize", resize); resize();
@@ -316,6 +353,7 @@ renderer.setAnimationLoop((now) => {
     camera.setViewOffset(W, H, phone ? 0 : 190, phone ? H * 0.17 : 0, W, H);
   } else {
     rise(t);
+    totem.scale.setScalar(Math.max(0.001, still ? 1 : ease((t - 1.5) / 0.7)) * TS * (phone ? 1.15 : 1) * (over ? 1.06 : 1));
     const a = drag * 0.35 + (still ? 0 : Math.sin(t * 0.18) * 0.07), el_ = 0.93 + lift * 0.6, dist = (phone ? Math.max(295, 200 / camera.aspect) : 194 * Math.max(1, 0.94 * H / Math.max(320, W - heroRight() - heroLeft() / 2 - 50))) * zoom;
     want.set(Math.sin(a) * Math.cos(el_) * dist, Math.sin(el_) * dist, Math.cos(a) * Math.cos(el_) * dist); at.set(phone ? 4 : 2, 0, 3);
     camera.setViewOffset(W, H, phone ? 0 : -(heroRight() + 50 - heroLeft() / 2) / 2, phone ? -H * 0.19 : 0, W, H);
@@ -327,7 +365,12 @@ renderer.setAnimationLoop((now) => {
   if (mode === "france") {
     const taken = [];
     camera.updateMatrixWorld();
+    // les autres étiquettes évitent le totem
+    const onScreen = (x, y) => { v3.set(x, y, TZ).project(camera); return [(v3.x + 1) / 2 * W, (1 - v3.y) / 2 * H]; };
+    const [mid, foot] = onScreen(TX, TY + 0.9), head = onScreen(TX, TY + 0.9 + TH * totem.scale.y)[1], half = onScreen(TX + 3.4 * totem.scale.x, TY + 0.9)[0] - mid;
+    taken.push([mid - half, head, mid + half, foot + half * 0.6]);
     for (const p of pins) {
+      if (p.totem) p.pos.y = TY + 1.3 + TH * totem.scale.y;
       v3.copy(p.pos).project(camera);
       const x = (v3.x + 1) / 2 * W, y = (1 - v3.y) / 2 * H;
       p.el.classList.remove("dot");
