@@ -26,3 +26,15 @@
 #story .village .vmap{width:min(100%,max(440px,calc((100svh - 190px)*1.523)));margin:0 0 0 auto}
 }
 @media(prefers-reduced-motion:reduce){#story .village .vmap button::after{animation:none;opacity:0}}
+
+#story section.village{position:relative;isolation:isolate;border:0;color:#2b1a0c;background-color:#e6cc98;background-image:url(a/parchemin.svg),url(a/grain.webp),radial-gradient(38% 30% at 14% 78%,rgba(150,96,40,.20),transparent 70%),radial-gradient(30% 26% at 86% 20%,rgba(150,96,40,.16),transparent 70%),radial-gradient(115% 95% at 52% 46%,#f4e4c1 0%,#e6cc98 55%,#c99c60 100%);background-size:cover,512px 512px,100% 100%,100% 100%,100% 100%;background-position:center,0 0,center,center,center;background-repeat:no-repeat,repeat,no-repeat,no-repeat,no-repeat;box-shadow:inset 0 0 90px rgba(112,66,20,.42)}
+#story section.village::after{content:"";position:absolute;inset:14px;border:4px double rgba(110,68,24,.45);border-radius:6px;pointer-events:none;z-index:-1}
+#story section.village h2{color:#2b1a0c}
+#story section.village h2 em{color:#a83c14}
+.village .vmap img{filter:drop-shadow(0 20px 20px rgba(96,58,18,.38))}
+#story section.village .vcard{background:#fffaf0;border-color:#d3b179;box-shadow:0 18px 40px rgba(104,62,18,.28)}
+#story section.village .vnav button{background:#fffaf0;border-color:#dcc398;color:#2b1a0c}
+#story section.village .vnav button[aria-pressed=true]{background:var(--hot);border-color:var(--hot);color:#fff}
+#story section.village .vcard .btn{background:#4a2b12;color:#fff8ea}
+#story section.village .tale p{color:#6a5540}
+#story section.village .tale .q{color:#2b1a0c}
