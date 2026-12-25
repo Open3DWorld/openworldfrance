@@ -77,7 +77,7 @@ Les vidéos et images des créateurs cités ne sont pas dans le dépôt : elles 
 
 Contact : contact@openworldfrance.fr
 
-Pas encore fait : afficher sur le site le modèle 3D de chaque carte connectée. Pour l’instant, les cartes sont rattachées à la main.
+Pas encore fait : afficher sur le site le modèle 3D de chaque carte connectée. Pour l’instant, les cartes sont rattachées à la main. Envisagé ensuite : un compte créateur avec GitHub.
 
 ## Crédits
 
