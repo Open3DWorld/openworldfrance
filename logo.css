@@ -1,0 +1,4 @@
+.brand{display:flex;align-items:center;flex:none}
+.brand img{display:block;height:55px;width:auto;margin:-10px 0 -6px}
+@media(max-width:480px){.brand img{height:50px}}
+@media(max-width:350px){.brand img{height:44px}}
