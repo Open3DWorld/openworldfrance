@@ -31,7 +31,7 @@ const [projects, deps, relief] = await Promise.all([
   fetch("data/departements.min.json").then((r) => r.json()),
   new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = "data/relief.png"; }),
 ]);
-projects.push({ titre: "Montpellier en Pocket 3D", commune: "Montpellier", auteur: "Enzo Valvasori", lat: 43.6087, lon: 3.8797, medias: [] });
+projects.push({ titre: "Montpellier en Pocket 3D", commune: "Montpellier", auteur: "Enzo Valvasori", lat: 43.6087, lon: 3.8797, medias: [], connectee: true });
 const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const places = new Map();
 for (const p of projects) {
@@ -119,9 +119,9 @@ const rise = (t) => {
 /* ---------- navigation ---------- */
 const pins = [...places.values()].sort((a, b) => (b.key === "montpellier") - (a.key === "montpellier") || b.list.length - a.list.length).map((p) => {
   const b = document.createElement("button");
-  b.className = "pin"; b.type = "button";
+  b.className = p.list.some((c) => c.connectee) ? "pin linked" : "pin"; b.type = "button";
   b.append(document.createElement("i"), p.name + (p.list.length > 1 ? " ×" + p.list.length : ""));
-  b.setAttribute("aria-label", p.name);
+  b.setAttribute("aria-label", p.name + (p.list.some((c) => c.connectee) ? ", carte connectée" : ""));
   b.onclick = () => open(p);
   $("#labels").append(b);
   const [x, z] = P(p.lon, p.lat);
@@ -132,15 +132,22 @@ const pins = [...places.values()].sort((a, b) => (b.key === "montpellier") - (a.
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 /* « C'est ta carte ? » : le formulaire et l'e-mail arrivent préremplis avec la ville */
 function relier(p) {
-  const seul = p.list.length === 1 ? p.list[0] : null, q = seul ? seul.titre : "", e = encodeURIComponent;
+  const libres = p.list.filter((c) => !c.connectee), liee = libres.length < p.list.length, fini = liee && !libres.length;
+  $("#linked").hidden = !liee;
+  $("#claim").hidden = fini;
+  const seul = libres.length === 1 ? libres[0] : null, q = seul ? seul.titre : "", e = encodeURIComponent;
   const depot = (c) => /^https:\/\/github\.com\//.test(c.sourceUrl || ""), code = seul && depot(seul) ? seul.sourceUrl : "";
-  const form = "https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml&title=" + e("[Carte] " + (q || p.name)) + "&commune=" + e(p.name + (p.dep ? " (" + p.dep + ")" : "")) + (q ? "&projet=" + e(q) : "") + (code ? "&code=" + e(code) : "");
-  const mail = "mailto:contact@openworldfrance.fr?subject=" + e("Connecter ma carte : " + p.name) + "&body=" + e("Nom de ma carte : " + q + "\nLien vers le code : " + code + "\nLicence : \n");
+  const lieu = fini ? "" : p.name + (p.dep ? " (" + p.dep + ")" : "");
+  const form = "https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml" + (fini ? "" : "&title=" + e("[Carte] " + (q || p.name)) + "&commune=" + e(lieu) + (q ? "&projet=" + e(q) : "") + (code ? "&code=" + e(code) : ""));
+  const mail = "mailto:contact@openworldfrance.fr?subject=" + e("Connecter ma carte" + (fini ? "" : " : " + p.name)) + "&body=" + e("Nom de ma carte : " + q + "\nLien vers le code : " + code + "\nLicence : \n");
+  const premiere = new Set(projects.filter((c) => c.connectee).map((c) => c.commune)).size === 1;
+  const titre = fini ? "Cette carte est connectée\u00a0!" : p.list.length ? "C’est ta carte\u00a0?" : "Tu as déjà ta carte d’ici\u00a0?";
+  const suite = fini ? (premiere ? " C’est la première. À qui le tour\u00a0?" : " Et la tienne\u00a0? Relie-la aux autres\u00a0!") : " Connecte-la pour la relier aux autres\u00a0!";
+  const note = fini ? "" : libres.length && libres.every(depot) ? "Ton code est déjà sur GitHub, il ne reste qu’à la relier." : "Passe en open source avant que d’autres le fassent.";
   const box = $("#connect"); box.textContent = "";
-  box.append(
-    el("p", {}, el("b", { textContent: p.list.length ? "C’est ta carte ?" : "Tu as déjà ta carte d’ici ?" }), " Connecte-la pour la relier aux autres !"),
-    el("small", { textContent: p.list.length && p.list.every(depot) ? "Ton code est déjà sur GitHub, il ne reste qu’à la relier." : "Passe en open source avant que d’autres le fassent." }),
-    el("div", {}, el("a", { className: "cx-go", href: form, target: "_blank", rel: "noopener", textContent: "Connecter ma carte" }), el("a", { className: "cx-mail", href: mail, textContent: "par e-mail" })));
+  box.append(el("p", {}, el("b", { textContent: titre }), suite));
+  if (note) box.append(el("small", { textContent: note }));
+  box.append(el("div", {}, el("a", { className: "cx-go", href: form, target: "_blank", rel: "noopener", textContent: "Connecter ma carte" }), el("a", { className: "cx-mail", href: mail, textContent: "par e-mail" })));
   $("#panel").scrollTop = 0;
 }
 function fill(p) {
@@ -160,6 +167,7 @@ function fill(p) {
     const info = el("div", {}, el("b", { textContent: q.titre }), el("span", { textContent: "par " + q.auteur + " " }));
     const url = q.sourceUrl || q.demoUrl;
     if (url && /^https?:/.test(url)) info.append(el("a", { href: url, target: "_blank", rel: "noopener", textContent: "voir ↗" }));
+    if (q.connectee && p.list.some((c) => !c.connectee)) info.append(el("em", { className: "lk", textContent: "Connectée" }));
     card.append(info); box.append(card);
   }
 }
@@ -256,8 +264,8 @@ $("#card").onclick = () => {
   g.fillStyle = "#0d1020"; g.textBaseline = "top";
   let size = 110; do { g.font = "800 " + size + "px Brico"; size -= 4; } while (g.measureText(current.name).width > 950);
   g.fillText(current.name, 60, 70);
-  g.fillStyle = "#ff4d2e"; g.font = "700 40px Brico";
-  g.fillText(current.list.length ? "Déjà sur la carte" : "Pionnier recherché", 62, 200);
+  const lie = current.list.some((c) => c.connectee); g.fillStyle = lie ? "#0f8a4b" : "#ff4d2e"; g.font = "700 40px Brico";
+  g.fillText(lie ? "Carte connectée" : current.list.length ? "Déjà sur la carte" : "Pionnier recherché", 62, 200);
   g.fillStyle = "#0d1020"; g.font = "800 56px Brico"; g.fillText("Mets ta ville sur la carte.", 60, 1190);
   g.font = "500 34px Brico"; g.fillText("openworldfrance.fr  ·  Données © IGN", 62, 1270);
   el("a", { href: c.toDataURL("image/png"), download: "openworldfrance-" + slug(current.name) + ".png" }).click();

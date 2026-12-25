@@ -2,6 +2,11 @@
 #panel>*{flex-shrink:0}
 #back{align-self:flex-start}
 #where{margin:4px 0 0}#where:empty{display:none}
+#linked{display:inline-flex;align-items:center;align-self:flex-start;gap:7px;margin:10px 0 0;padding:6px 14px 6px 10px;border-radius:99px;background:#def5e8;color:#0b6537;font-size:14px;font-weight:750}
+#linked[hidden],#claim[hidden]{display:none}
+#linked svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.creator em.lk{display:inline-block;margin-left:8px;padding:2px 9px;border-radius:99px;background:#def5e8;color:#0b6537;font-style:normal;font-size:12px;font-weight:750}
+.pin.linked i{background:#12a15a;box-shadow:0 0 0 3px rgba(18,161,90,.28)}
 #panel .actions,#how{margin-bottom:18px}
 #connect{position:sticky;bottom:-22px;z-index:2;margin:auto -22px -22px;padding:16px 22px 18px;border-radius:22px 22px 0 0;background:var(--ink);color:#fff;box-shadow:0 -10px 24px rgba(13,16,32,.18)}
 #connect p{margin:0;font-size:18px;line-height:1.25;font-weight:600}
@@ -15,6 +20,8 @@
 #how{scroll-margin-bottom:190px}
 #panel{scroll-padding-bottom:190px}
 @media(max-width:820px){
+#linked{margin-top:6px;padding:4px 11px 4px 8px;font-size:12.5px}
+#linked svg{width:15px;height:15px}
 #panel .actions,#how{margin-bottom:12px}
 #connect{bottom:-16px;margin:auto -16px -16px;padding:10px 16px 12px;border-radius:18px 18px 0 0}
 #connect p{font-size:13.5px}#connect p b{display:inline;font-size:15px;letter-spacing:0}
