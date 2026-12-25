@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="explore.css">
 <link rel="stylesheet" href="village.css">
 <link rel="stylesheet" href="fin.css">
+<link rel="stylesheet" href="jonction.css">
 <link rel="stylesheet" href="accueil.css">
 </head>
 <body>
@@ -98,10 +99,17 @@
     <ul class="totems"><li><img src="a/totem-tielle.webp" width="440" height="440" alt="Une tielle dans un port" loading="lazy"></li><li><img src="a/totem-cigale.webp" width="440" height="440" alt="Une cigale" loading="lazy"></li><li><img src="a/totem-menhir.webp" width="440" height="440" alt="Un menhir" loading="lazy"></li><li><img src="a/totem-rond-point.webp" width="440" height="440" alt="La statue d’un rond-point" loading="lazy"></li><li><img src="a/totem-melon.webp" width="440" height="440" alt="Un melon" loading="lazy"></li><li><img src="a/totem-huitre.webp" width="440" height="440" alt="Une huître et sa perle" loading="lazy"></li><li><img src="a/totem-cheval.webp" width="440" height="440" alt="Un cheval de Camargue" loading="lazy"></li><li><img src="a/totem-fromage.webp" width="440" height="440" alt="Une meule de fromage et sa vache" loading="lazy"></li><li><img src="a/totem-tarasque.webp" width="440" height="440" alt="La Tarasque" loading="lazy"></li><li><img src="a/totem-moulin.webp" width="440" height="440" alt="Un moulin à vent" loading="lazy"></li><li><img src="a/totem-raisin.webp" width="440" height="440" alt="Une grappe de raisin" loading="lazy"></li><li><img src="a/totem-accordeon.webp" width="440" height="440" alt="Un accordéon de fête" loading="lazy"></li></ul>
     <div><h3>Le totem</h3><p>Chaque commune choisit l’objet qui la représente, planté sur la carte&nbsp;: une tielle à Sète, une cigale, un menhir, ou la fameuse statue du rond-point.</p><a class="btn" href="https://github.com/Open3DWorld/FranceTotem/issues/new?template=mon-totem.yml" target="_blank" rel="noopener">Propose ton totem</a></div>
   </div>
-  <div class="idea flip">
-    <figure class="art"><img src="a/jonction.webp" alt="Deux villages qui se raccordent" loading="lazy"></figure>
-    <div><h3>La jonction</h3><p>Deux communes voisines sont construites&nbsp;? La frontière s’efface et la route s’allume. Ton intérêt&nbsp;: convaincre le village d’à côté.</p></div>
-  </div>
+</section>
+<section class="jonction">
+  <h2>La jonction</h2>
+  <p>Deux communes voisines sont construites&nbsp;? La frontière s’efface et la route s’allume. Ton intérêt&nbsp;: convaincre le village d’à côté.</p>
+  <div class="jx-stage"><div class="jx-map"><div class="jx-isles">
+    <div class="jx-half jx-g"><img src="a/jonction-g.webp" width="768" height="884" alt="Un village au bord de l’eau" loading="lazy"><span class="jx-sign">Ta commune</span></div>
+    <div class="jx-half jx-d"><img src="a/jonction-d.webp" width="768" height="884" alt="Un village sur la colline" loading="lazy"><span class="jx-sign">La voisine</span></div>
+  </div><i class="jx-border"></i>
+  <svg class="jx-road" viewBox="0 0 1536 884" aria-hidden="true"><path class="jx-halo" pathLength="1" d="M400 590C510 612 640 628 768 628S990 640 1100 636S1300 628 1420 600"/><path class="jx-core" pathLength="1" d="M400 590C510 612 640 628 768 628S990 640 1100 636S1300 628 1420 600"/></svg>
+  </div></div>
+  <button type="button">Réunir les deux villages</button>
 </section>
 
 
@@ -142,5 +150,6 @@
 <script src="js/explore.js" defer></script>
 <script type="module" src="js/mountain.js"></script>
 <script src="js/accueil.js" defer></script>
+<script src="js/jonction.js" defer></script>
 </body>
 </html>
