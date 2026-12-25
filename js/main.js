@@ -239,7 +239,11 @@ const toPlace = (c) => {
   const same = known && Math.hypot(known.lat - lat, known.lon - lon) < 0.2;
   return { key: same ? key : c.code, name: c.nom, lat, lon, list: same ? known.list : [], dep: c.departement ? c.departement.nom : "" };
 };
-const lookup = async (q) => (await (await fetch("https://geo.api.gouv.fr/communes?nom=" + encodeURIComponent(q) + "&fields=nom,code,mairie,centre,departement&boost=population&limit=5")).json()).map(toPlace);
+// Nom exact d'abord, avec ou sans article : « Mont-Saint-Michel » doit ouvrir Le Mont-Saint-Michel.
+const bare = (s) => slug(s.trim()).replace(/^-+|-+$/g, "").replace(/^(le|la|les|l)-/, "");
+const rank = (name, q) => slug(name) === slug(q.trim()) ? 0 : bare(name) === bare(q) ? 1 : 2;
+const lookup = async (q) => (await (await fetch("https://geo.api.gouv.fr/communes?nom=" + encodeURIComponent(q) + "&fields=nom,code,mairie,centre,departement&boost=population&limit=15")).json())
+  .sort((a, b) => rank(a.nom, q) - rank(b.nom, q)).slice(0, 5).map(toPlace);
 $("#q").oninput = () => {
   clearTimeout(timer);
   timer = setTimeout(async () => {
