@@ -1,0 +1,9 @@
+.more{display:flex;align-items:center;gap:14px;bottom:26px;padding:7px 7px 7px 24px;border-radius:99px;background:var(--ink);color:#fff;font-size:17px;line-height:1;box-shadow:0 10px 26px rgba(13,16,32,.26);transition:transform .2s,box-shadow .2s}
+.more i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--hot);color:#fff;overflow:hidden}
+.more svg{animation:descend 1.8s ease-in-out infinite}
+@keyframes descend{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+.more:hover{transform:translate(-50%,-3px);box-shadow:0 16px 32px rgba(13,16,32,.32)}
+.more:focus-visible{outline:3px solid var(--hot);outline-offset:4px}
+@media(min-width:821px){.credit{left:auto;right:var(--gut,40px);text-align:right}}
+@media(max-width:820px){.more{display:flex;left:18px;transform:none;bottom:32px;font-size:16px;padding:5px 5px 5px 20px;gap:12px}.more i{width:36px;height:36px}.more:hover{transform:translateY(-3px)}}
+@media(prefers-reduced-motion:reduce){.more,.more svg{animation:none;transition:none}}
