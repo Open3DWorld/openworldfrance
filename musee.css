@@ -1,9 +1,7 @@
 #story #explorer{padding-bottom:0}
-#story #musee{position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;max-width:none;margin:0;padding:clamp(64px,7vw,100px) var(--gut,18px) 156px;color:#fbf0dc;border-top:12px solid #b98f3e;border-image:linear-gradient(180deg,#f6e2a6,#b98f3e 45%,#6f5120 72%,#d8b460) 1;background-color:#5a1622;background-image:radial-gradient(60% 40% at 50% 40%,rgba(255,214,150,.24),rgba(255,214,150,0) 72%),linear-gradient(90deg,rgba(24,0,8,.55),rgba(24,0,8,0) 22%,rgba(24,0,8,0) 78%,rgba(24,0,8,.55)),url(a/musee-damas.svg)}
-#story #musee::after{content:"";position:absolute;z-index:-1;left:-30%;right:-30%;bottom:0;height:260px;transform-origin:50% 100%;transform:perspective(700px) rotateX(58deg);background:url(a/musee-parquet.svg)}
-#story #musee::before{content:"";position:absolute;left:0;right:0;bottom:103px;height:18px;background:linear-gradient(180deg,#e2c275 0 3px,#2b080f 3px);box-shadow:0 16px 28px rgba(0,0,0,.6)}
+#story #musee{box-sizing:border-box;max-width:none;margin:0;padding:calc(12.6vw + 14px) var(--gut,18px) 21vw;color:#fbf0dc;background-color:#1a5046;background-image:url(a/musee-g-haut.webp),url(a/musee-g-bas.webp),url(a/musee-g-col-g.webp),url(a/musee-g-col-d.webp),linear-gradient(180deg,#275b4e 14vw,#1a5046 calc(100% - 24vw));background-position:50% 0,50% 100%,0 0,100% 0,0 0;background-size:100% auto,100% auto,3.3333% auto,3.3333% auto,auto;background-repeat:no-repeat,no-repeat,repeat-y,repeat-y,no-repeat}
 #story #musee h3{text-align:center;color:#fff4dd;margin:0 0 10px}
-#story #musee>p{text-align:center;color:#ecd0c2;margin:0 auto 44px}
+#story #musee>p{text-align:center;color:#d5e8dd;margin:0 auto 44px}
 #story #musee .works{gap:clamp(8px,2.4vw,34px);margin-bottom:44px;align-items:start}
 #story #musee .works button{display:flex;flex-direction:column;align-items:center;gap:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;text-align:center}
 #story #musee .works img{width:calc(100% - 20px);margin:10px 0 24px;border-radius:0;box-shadow:0 0 0 2px #4d360f,0 0 0 7px #c29a4a,0 0 0 8px #f6e0a0,0 0 0 10px #6f5120,0 18px 26px 8px rgba(0,0,0,.45);transition:box-shadow .25s,filter .25s}
@@ -19,9 +17,9 @@
 #story #musee #w-village .zoom{box-shadow:0 30px 70px 12px rgba(0,0,0,.6)}
 #story #musee .fiche{background:#f8f1e2;border:0;border-top:5px solid #c29a4a;border-radius:4px;box-shadow:0 22px 44px rgba(0,0,0,.45)}
 #story #musee .fiche dl div{border-top-color:#e3d4b6}
-#story #musee .note{text-align:center;color:#f0dccd;margin-top:30px}
+#story #musee .note{text-align:center;color:#cfe3d8;margin-top:30px}
 @media(max-width:700px){
-#story #musee{padding-left:16px;padding-right:16px}
+#story #musee{padding:132px 16px calc(62vw + 6px);background-image:url(a/musee-g-haut.webp),url(a/musee-g-bas-m.webp),linear-gradient(180deg,#275b4e 130px,#1a5046 calc(100% - 62vw));background-position:50% 0,50% 100%,0 0;background-size:780px auto,100% auto,auto;background-repeat:no-repeat}
 #story #musee .works img{width:calc(100% - 12px);margin:6px 0 16px;box-shadow:0 0 0 1px #4d360f,0 0 0 4px #c29a4a,0 0 0 6px #6f5120,0 10px 16px 4px rgba(0,0,0,.45)}
 #story #musee .works button[aria-selected=true] img{box-shadow:0 0 0 1px #4d360f,0 0 0 4px #ecc96f,0 0 0 6px #fff1bf,0 0 26px 9px rgba(255,212,135,.55)}
 #story #musee .works b{padding:6px 4px;border-radius:3px;font-size:12px;width:100%}
