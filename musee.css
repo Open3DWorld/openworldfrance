@@ -28,3 +28,32 @@
 #story #musee .zoom{box-shadow:0 0 0 2px #4d360f,0 0 0 7px #c29a4a,0 0 0 9px #6f5120,0 18px 34px 12px rgba(0,0,0,.55)}
 #story #musee #w-village .zoom{box-shadow:0 18px 34px 8px rgba(0,0,0,.6)}
 }
+@media(min-width:1000px){
+#story #musee{--u:clamp(.62px,.104svh,1px);--ph:clamp(250px,calc(100svh - 240px - var(--u) * 250),440px);display:grid;grid-template-columns:150px minmax(0,850px);justify-content:center;align-content:center;column-gap:28px;min-height:calc(100svh - 60px);scroll-margin-top:60px;padding:calc(var(--u) * 108 + 4px) 24px calc(var(--u) * 140);
+background-image:url(a/musee-g-m-cap-g.webp),url(a/musee-g-m-cap-d.webp),url(a/musee-g-m-haut.webp),url(a/musee-g-m-g.webp),url(a/musee-g-m-d.webp),url(a/musee-g-m-sol.webp),url(a/musee-g-col-g.webp),url(a/musee-g-col-d.webp),linear-gradient(180deg,#275b4e 20%,#1a5046 80%);
+background-position:0 0,100% 0,50% 0,0 100%,100% 100%,50% 100%,0 0,100% 0,0 0;
+background-size:calc(var(--u) * 58) auto,calc(var(--u) * 58) auto,auto calc(var(--u) * 108),calc(var(--u) * 440) auto,calc(var(--u) * 410) auto,auto calc(var(--u) * 145),calc(var(--u) * 40) auto,calc(var(--u) * 40) auto,auto;
+background-repeat:no-repeat,no-repeat,repeat-x,no-repeat,no-repeat,repeat-x,repeat-y,repeat-y,no-repeat}
+@media(max-width:1399px){#story #musee{--u:.62px}}
+#story #musee>h3{grid-column:1/-1;grid-row:1;margin:0 0 4px;font-size:clamp(24px,4svh,34px);line-height:1.15}
+#story #musee>p{grid-column:1/-1;grid-row:2;margin:0 auto 10px;font-size:16px}
+#story #musee>.works{grid-column:1;grid-row:3;align-self:center;grid-template-columns:1fr;gap:10px;margin:0}
+#story #musee>.work{grid-column:2;grid-row:3;align-self:center;min-width:0;margin:0}
+#story #musee>.note{grid-column:1/-1;grid-row:4;margin-top:6px;font-size:12px}
+#story #musee .works img{height:clamp(44px,calc((var(--ph) - 130px) / 3),92px);width:calc(100% - 20px);margin:8px 0 14px}
+#story #musee .works button{padding:0}
+#story #musee .works b{font-size:12px;padding:5px 6px;border-radius:3px;width:100%}
+#story #musee .works span{display:none}
+#story #musee .zoomer{grid-template-columns:minmax(0,1fr) 300px;gap:36px;padding:19px;align-items:center}
+#story #musee .zoomer.fiche-gauche{grid-template-columns:300px minmax(0,1fr)}
+#story #musee .zoomer .zoom{width:min(100%,calc(var(--ph) * var(--r)))}
+#story #musee .fiche{box-sizing:border-box;max-height:calc(var(--ph) + 38px);overflow:auto;padding:12px 16px;gap:8px;justify-content:flex-start}
+#story #musee .fiche h4{font-size:21px;margin:0 0 4px}
+#story #musee .fiche p{font-size:13.5px;line-height:1.4;margin:0 0 6px}
+#story #musee .fiche dl{margin:0 0 6px}
+#story #musee .fiche dl div{padding:3px 0}
+#story #musee .fiche dt{font-size:12px}
+#story #musee .fiche dd{font-size:13px}
+#story #musee .fiche a{font-size:12px}
+#story #musee .fiche-nav button{padding:5px 10px;font-size:12.5px}
+}
