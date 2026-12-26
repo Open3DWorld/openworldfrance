@@ -675,5 +675,29 @@
    "url": "https://x.com/lukastencer"
   },
   "avatar": "a/av-tour-de-corse-santantonino.webp"
+ },
+ {
+  "slug": "chatelet-les-halles",
+  "titre": "Châtelet-Les Halles à l’échelle 1:1",
+  "commune": "Paris",
+  "codeInsee": "75056",
+  "departement": "75",
+  "lat": 48.8589,
+  "lon": 2.347,
+  "auteur": "@BenslimaneHazim",
+  "auteurUrl": "https://x.com/BenslimaneHazim",
+  "sourceUrl": "https://x.com/BenslimaneHazim/status/2136560119471280559",
+  "demoUrl": "",
+  "techno": [
+   "Godot 4"
+  ],
+  "style": "",
+  "description": "",
+  "medias": [],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/BenslimaneHazim"
+  },
+  "avatar": "a/av-chatelet-les-halles.webp"
  }
 ]
