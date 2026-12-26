@@ -1,0 +1,11 @@
+{
+  "commune": "Le Mont-Saint-Michel",
+  "code_insee": "50353",
+  "titre": "Le Mont-Saint-Michel, film interactif",
+  "auteur": "Romain Huet (@romainhuet)",
+  "profil": "https://x.com/romainhuet",
+  "source": "https://x.com/romainhuet/status/2134115830837526898",
+  "demo": "https://mont-saint-michel.openai.chatgpt.site/",
+  "techno": "Blender, WebGL, GPT-6.3 Astra",
+  "style": "realiste"
+}

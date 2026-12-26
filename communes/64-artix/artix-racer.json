@@ -1,0 +1,10 @@
+{
+  "commune": "Artix",
+  "code_insee": "64061",
+  "titre": "Artix Racer",
+  "auteur": "krismos64",
+  "profil": "https://github.com/krismos64",
+  "source": "https://github.com/krismos64/artix-racer",
+  "techno": "Three.js (WebGPU) ; OpenStreetMap, IGN BD TOPO, LiDAR HD, Panoramax",
+  "style": "autre"
+}

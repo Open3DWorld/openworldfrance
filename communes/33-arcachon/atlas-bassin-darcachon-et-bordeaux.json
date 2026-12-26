@@ -1,0 +1,10 @@
+{
+  "commune": "Arcachon",
+  "code_insee": "33009",
+  "titre": "Atlas : Bassin d’Arcachon et Bordeaux",
+  "auteur": "phenox330",
+  "profil": "https://github.com/phenox330",
+  "source": "https://github.com/phenox330/atlas-3d",
+  "techno": "IGN LiDAR HD, BD TOPO, OSM, Panoramax, Blender, Unreal Engine 5.8",
+  "style": "realiste"
+}

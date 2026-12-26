@@ -1,0 +1,10 @@
+{
+  "commune": "Ajaccio",
+  "code_insee": "2A004",
+  "titre": "ajacc.io, Ajaccio en 3D",
+  "auteur": "Jean-Dominique Michael Casanova",
+  "source": "https://discourse.threejs.org/t/ajacc-io-a-whole-mediterranean-city-rebuilt-in-three-js-from-open-lidar-and-cadastral-data/98779",
+  "demo": "https://ajacc.io/",
+  "techno": "Three.js, IGN BD TOPO et LiDAR HD",
+  "style": "autre"
+}

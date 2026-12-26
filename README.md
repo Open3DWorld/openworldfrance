@@ -61,7 +61,7 @@ Des pistes d’expériences, ouvertes à qui veut les construire. Elles ne sont 
 
 ## Où on en est
 
-Au 26 décembre 2026, **17 communes** ont un projet sur la carte.
+Au 26 décembre 2026, **17 communes** ont un projet sur la carte : [voir commune par commune](communes/).
 
 | Disponible | À construire |
 |---|---|
@@ -81,7 +81,7 @@ Au 26 décembre 2026, **17 communes** ont un projet sur la carte.
 
 ## Participer
 
-**Tu veux construire ta ville ?** Cherche-la sur la [carte](https://openworldfrance.fr), puis [ouvre une demande « Je prends ma ville »](https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml). Plusieurs créateurs peuvent travailler sur la même commune.
+**Tu veux construire ta ville ?** Cherche-la sur la [carte](https://openworldfrance.fr), puis [ouvre une demande « Je prends ma ville »](https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml). Plusieurs créateurs peuvent travailler sur la même commune. Les projets déjà lancés sont rangés dans [communes/](communes/).
 
 **Tu as déjà ta carte ?** [Connecte-la](#connecter-ta-carte).
 
