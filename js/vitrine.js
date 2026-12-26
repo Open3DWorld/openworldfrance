@@ -14,6 +14,9 @@
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && !still) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: 0.2 });
   const video = (src, poster) => { const v = h("video", { muted: true, loop: true, playsInline: true, preload: "none", controls: still, poster, src }); io.observe(v); return v; };
   let timer = 0;
+  // page d’une ville (openworldfrance.fr/<ville>) : le titre principal et le texte sont ceux de la page
+  const VILLE = sec.dataset.ville, INTRO = sec.dataset.intro;
+  const tete = (titre, accroche, go) => [h("div", { className: "vx-tete" }, h(VILLE ? "h1" : "h2", {}, titre, h("em", { textContent: accroche })), go), VILLE ? h("p", { className: "vx-intro", textContent: INTRO }) : null].filter(Boolean);
 
   function montpellier(box) {
     let i = 0, vue = 1;
@@ -32,7 +35,7 @@
     }
     const stop = () => { clearInterval(timer); timer = 0; };
     box.append(
-      h("div", { className: "vx-tete" }, h("h2", {}, "Montpellier,", h("em", { textContent: "comme si tu y étais." })), link(CARTE, "Entrer dans la carte →", "vx-go")),
+      ...tete(VILLE ? "Montpellier en 3D," : "Montpellier,", "comme si tu y étais.", link(CARTE, "Entrer dans la carte →", "vx-go")),
       h("figure", { className: "vx-ecran" }, screen, h("div", { className: "vx-vues" }, ...views), h("figcaption", {}, name)),
       strip,
       h("div", { className: "vx-faire" }, ...[
@@ -66,8 +69,8 @@
     if (demo) entrer.append(link(demo, p.key === "montpellier" ? "Entrer dans Montpellier →" : "Entrer dans la carte →", "vx-go"));
     entrer.append(h("button", { type: "button", textContent: "Voir la vitrine ↓", onclick: () => sec.scrollIntoView({ behavior: "smooth" }) }));
     if (p.key === "montpellier") montpellier(sec);
-    else sec.append(h("div", { className: "vx-tete" }, h("h2", {}, p.name + ",", h("em", { textContent: list.some((q) => q.medias.length) ? "en images." : "en 3D." }))));
+    else sec.append(...tete(VILLE ? p.name + " en 3D," : p.name + ",", list.some((q) => q.medias.length) ? "en images." : VILLE ? "à découvrir." : "en 3D."));
     if (list.length) projets(sec, list);
   });
-  document.addEventListener("owf:france", () => { clearInterval(timer); io.disconnect(); sec.hidden = true; sec.textContent = ""; entrer.textContent = ""; });
+  document.addEventListener("owf:france", () => { if (VILLE) return; clearInterval(timer); io.disconnect(); sec.hidden = true; sec.textContent = ""; entrer.textContent = ""; });
 })();

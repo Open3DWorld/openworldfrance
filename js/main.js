@@ -33,6 +33,8 @@ const [projects, deps, relief] = await Promise.all([
 ]);
 projects.push({ titre: "Montpellier en Pocket 3D", commune: "Montpellier", auteur: "Enzo Valvasori", lat: 43.6087, lon: 3.8797, medias: [], demoUrl: "https://montpellier.openworldfrance.fr/", connectee: true });
 const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const PAGES = new Set(["ajaccio", "arcachon", "artix", "boulogne-billancourt", "caen", "chalons-en-champagne", "grenoble", "langeais", "le-mont-saint-michel", "lyon", "marseille", "montpellier", "paris", "provins", "rouen", "sant-antonino", "toulouse"]);
+const PAGE = PAGES.has(location.pathname.slice(1)) ? location.pathname.slice(1) : "";
 const places = new Map();
 for (const p of projects) {
   if (p.lat == null || !p.commune) continue;
@@ -181,6 +183,7 @@ function fill(p) {
 }
 let ticket = 0;
 async function open(p) {
+  if (PAGES.has(p.key) && p.key !== PAGE) return location.assign("/" + p.key);
   const mine = ++ticket;
   $("#sug").hidden = true; $("#status").textContent = "On construit " + p.name + "…";
   try {
@@ -221,7 +224,7 @@ function stage() {
   s.left = s.bottom = -e; s.right = s.top = e; s.near = 1; s.far = e * 8; s.updateProjectionMatrix();
   sun.position.set(-e * 1.4, e * (inTown ? 1.55 : 2), e * 0.9); sun.shadow.normalBias = inTown ? 0.5 : 0.08;
 }
-$("#back").onclick = () => { ticket++; mode = "france"; first = true; drag = 0; lift = 0; zoom = 1; $("#status").textContent = ""; stage(); };
+$("#back").onclick = () => { if (PAGE) return location.assign("/"); ticket++; mode = "france"; first = true; drag = 0; lift = 0; zoom = 1; $("#status").textContent = ""; stage(); };
 $("#claim").onclick = () => { $("#how").hidden = false; $("#how").scrollIntoView({ block: "nearest" }); };
 
 /* recherche de commune */
@@ -376,4 +379,5 @@ renderer.setAnimationLoop((now) => {
   }
 });
 stage(); paint(); t0 = performance.now();
-const hashCity = places.get(location.hash.slice(1)); if (hashCity) open(hashCity);
+const ancre = location.hash.slice(1);
+if (PAGE) open(places.get(PAGE)); else if (PAGES.has(ancre)) location.replace("/" + ancre); else if (places.get(ancre)) open(places.get(ancre));

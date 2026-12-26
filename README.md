@@ -29,7 +29,7 @@ Au même moment, un peu partout, des passionnés reconstruisent leur ville en 3D
 
 ## Aperçu
 
-Montpellier, la première commune connectée à la carte. [**Entrer dans Montpellier**](https://montpellier.openworldfrance.fr/) · [voir la vitrine](https://openworldfrance.fr/#montpellier)
+Montpellier, la première commune connectée à la carte. [**Entrer dans Montpellier**](https://montpellier.openworldfrance.fr/) · [voir la vitrine](https://openworldfrance.fr/montpellier)
 
 <table>
 <tr>

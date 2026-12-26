@@ -2,7 +2,7 @@
 #vitrine[hidden]{display:none}
 #vitrine>*{max-width:1280px;margin-inline:auto}
 .vx-tete{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:32px}
-.vx-tete h2{font-size:clamp(40px,6.4vw,88px);line-height:.95;letter-spacing:-.04em;font-weight:800}
+.vx-tete h1,.vx-tete h2{font-size:clamp(40px,6.4vw,88px);line-height:.95;letter-spacing:-.04em;font-weight:800}
 .vx-tete em{display:block;font-style:normal;color:#ff6a4d}
 .vx-go{display:inline-block;background:#ff4d2e;color:#fff;text-decoration:none;font-weight:750;border-radius:99px;padding:15px 26px;white-space:nowrap}
 .vx-go:hover{background:#e63d1f}
@@ -40,3 +40,10 @@
 .vx-liste h3{font-size:24px;letter-spacing:-.02em;line-height:1.1}
 .vx-liste p{color:#b9bdd4;margin-top:4px}
 @media(max-width:700px){.vx-ecran{aspect-ratio:4/5;border-radius:20px}.vx-faire{grid-template-columns:1fr}.vx-carte{aspect-ratio:4/3}.vx-lieu{flex-basis:132px}.vx-tete .vx-go{width:100%;text-align:center}}
+#vitrine .vx-intro{color:#b9bdd4;font-size:18px;line-height:1.55;margin-top:-10px;margin-bottom:30px}
+.vx-statique{padding-left:18px;line-height:2}
+.vx-statique a{color:#fff}
+.vc>a.vc-img{display:block;background:radial-gradient(60% 60% at 50% 50%,#fff,#f4f1eb);border-radius:11px;padding:8px}
+.vc>a.vc-img img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+.vc h3 a{color:inherit;text-decoration:none}
+#vitrine{padding-top:clamp(96px,8vw,112px)}
