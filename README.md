@@ -1,93 +1,119 @@
 <div align="center">
 
-<a href="https://openworldfrance.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="logo/logo-relief-sombre.svg"><img src="logo/logo-relief.svg" alt="OpenWorldFrance" width="560"></picture></a>
+<a href="https://openworldfrance.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="logo/logo-fond-marine.svg"><img src="logo/logo.svg" alt="OpenWorldFrance" width="360"></picture></a>
 
-# La carte de France en 3D, ville par ville.
+# La France en 3D, ville par ville
 
-**Recréer toute la France en 3D, ville par ville, avec celles et ceux qui y vivent.**
+**Une initiative pour valoriser les territoires, les données ouvertes et la culture,<br>avec celles et ceux qui y vivent.**
 
-Une initiative visant à valoriser les territoires et à rendre la culture accessible à tous.
+[**Explorer la carte**](https://openworldfrance.fr) · [L’initiative](#linitiative) · [Ce qu’on peut y faire](#ce-quon-peut-y-faire) · [Participer](#participer) · [Blog](https://openworldfrance.fr/blog/)
 
-## [OpenWorldFrance.fr](https://openworldfrance.fr)
-
-[Connecter ta carte](#connecter-ta-carte) · [La structure](docs/STRUCTURE.md) · [Les totems](https://github.com/Open3DWorld/FranceTotem)
-
-<a href="https://openworldfrance.fr"><img src="docs/img/accueil.jpg" alt="La France en relief avec les premières villes" width="100%"></a>
+<a href="https://openworldfrance.fr"><img src="docs/img/accueil.jpg" alt="La carte de France en relief sur OpenWorldFrance.fr" width="100%"></a>
 
 </div>
 
-## L’idée
+## L’initiative
 
-Un peu partout, quelqu’un reconstruit sa ville en 3D : un quartier, un parc, un port, parfois un jeu entier. Chacun dans son coin.
+La France publie une richesse rare de données ouvertes : relief, bâtiments, cours d’eau, monuments, collections de musées, transports. Elles existent, mais peu de gens les voient.
 
-OpenWorldFrance les rassemble sur **une seule carte**. Plus il y a de créateurs, plus la France prend forme. Et la tienne manque peut-être encore.
+Au même moment, un peu partout, des passionnés reconstruisent leur ville en 3D, chacun de son côté.
 
-## L’objectif
+**OpenWorldFrance veut relier les deux** : transformer les données ouvertes en lieux que l’on peut parcourir, et rassembler ces lieux sur une seule carte.
 
-Reconstruire tout le territoire français avec un réalisme fidèle : de véritables jumeaux numériques, bâtis à plusieurs, avec l’aide de l’intelligence artificielle. Pour la science, la culture, l’école et la vie locale. Les maquettes d’aujourd’hui ne sont qu’un début.
+| Nos engagements | |
+|---|---|
+| **Valoriser** | les territoires, des grandes villes aux villages, et leur patrimoine |
+| **Partager** | la culture et le savoir, depuis un simple navigateur |
+| **Innover** | avec la 3D, le jeu et l’intelligence artificielle, au service de la découverte |
+| **Durer** | avec des formats ouverts, des sources citées et des créateurs qui gardent leur travail |
 
-## Comment ça marche
+## Aperçu
 
-**1. Trouve ta commune.** Ses bâtiments, son eau et ses parcs surgissent en 3D à partir des données de l’IGN.
+Montpellier, la première commune connectée à la carte.
 
-**2. Prends-la.** Personne ne l’a encore construite ? La place de pionnier est libre.
+<table>
+<tr>
+<td width="50%"><img src="docs/img/comedie.jpg" alt="Place de la Comédie et Opéra, à hauteur de piéton" width="100%"><br><b>Culture</b> · la place de la Comédie et son opéra</td>
+<td width="50%"><img src="docs/img/arc.jpg" alt="Arc de triomphe de Montpellier" width="100%"><br><b>Histoire</b> · l’Arc de triomphe et son inscription</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/img/antigone.jpg" alt="Quartier Antigone vu du ciel" width="100%"><br><b>Architecture</b> · le quartier Antigone</td>
+<td width="50%"><img src="docs/img/peyrou.jpg" alt="Château d’eau du Peyrou et aqueduc Saint-Clément" width="100%"><br><b>Patrimoine de l’eau</b> · le Peyrou et son aqueduc</td>
+</tr>
+</table>
 
-**3. Montre-la.** Chaque ville a sa carte à partager.
+<img src="docs/img/nuit.jpg" alt="Le centre de Montpellier à la tombée de la nuit" width="100%">
 
-<div align="center"><img src="docs/img/carte-sete.jpg" alt="Carte à partager de Sète : pionnier recherché" width="360"></div>
+## Ce qu’on peut y faire
+
+Des pistes d’expériences, ouvertes à qui veut les construire. Elles ne sont pas toutes réalisées.
+
+| Domaine | Exemples d’expériences | Données ouvertes utiles |
+|---|---|---|
+| 🎭 **Culture** | Visiter un monument à distance · suivre un parcours entre musées, théâtres et lieux de fête | [Musées de France](https://www.data.gouv.fr/datasets/musees-de-france-base-museofile), OpenStreetMap |
+| 🎨 **Art** | Exposer des œuvres dans la ville · retrouver le lieu qu’un peintre a représenté | [Collections des musées (Joconde)](https://www.data.gouv.fr/datasets/collections-des-musees-de-france-base-joconde), Wikimedia Commons |
+| 🏛️ **Histoire** | Revoir un quartier à une autre époque · raconter une rue bâtiment par bâtiment | [Monuments historiques](https://www.data.gouv.fr/datasets/immeubles-proteges-au-titre-des-monuments-historiques-2), [Remonter le temps](https://remonterletemps.ign.fr) |
+| 🗺️ **Géographie** | Lire un relief, une vallée, un littoral · comprendre pourquoi une ville est née là | [LiDAR HD](https://geoservices.ign.fr/lidarhd), [BD TOPO](https://geoservices.ign.fr/bdtopo) |
+| 🌿 **Environnement** | Voir monter une rivière · comparer l’ombre et la chaleur d’une rue · essayer des arbres sur une place | [Hub’Eau](https://hubeau.eaufrance.fr), [Géorisques](https://www.georisques.gouv.fr) |
+| 🎓 **École** | Apprendre dans les lieux dont on parle · construire sa commune en classe | Toutes les précédentes |
+| 🚋 **Vie locale** | Suivre les transports · préparer un itinéraire accessible · visualiser un projet avant travaux | [transport.data.gouv.fr](https://transport.data.gouv.fr), OpenStreetMap |
+| 🎲 **Jeu et tourisme** | Chasse au trésor, visite guidée, défis entre communes | Données de la ville, idées de ses habitants |
+
+## Où on en est
+
+Au 26 décembre 2026, **17 communes** ont un projet sur la carte.
+
+| Disponible | À construire |
+|---|---|
+| La France en relief sur [OpenWorldFrance.fr](https://openworldfrance.fr) | L’affichage sur le site du modèle 3D de chaque carte connectée |
+| La génération en 3D d’une commune à partir des données de l’IGN | La lecture du standard et des données en direct par le site |
+| Les projets des créateurs, avec leur nom et leur lien | Un compte créateur |
+| Une méthode illustrée et un format de connexion publiés | Les expériences par domaine |
+
+## L’écosystème
+
+| Dépôt | À quoi il sert |
+|---|---|
+| [**openworldfrance**](https://github.com/Open3DWorld/openworldfrance) | Le site et sa carte (ce dépôt) |
+| [**methode**](https://github.com/Open3DWorld/methode) | Reconstruire une ville : rues, bâtiments, arbres, lumière, illustrés |
+| [**openworld-standard**](https://github.com/Open3DWorld/openworld-standard) | Décrire une carte pour qu’elle se relie aux autres |
+| [**FranceTotem**](https://github.com/Open3DWorld/FranceTotem) | Le totem de chaque commune : un objet, un animal, un plat, une statue |
+
+## Participer
+
+**Tu veux construire ta ville ?** Cherche-la sur la [carte](https://openworldfrance.fr), puis [ouvre une demande « Je prends ma ville »](https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml). Plusieurs créateurs peuvent travailler sur la même commune.
+
+**Tu as déjà ta carte ?** [Connecte-la](#connecter-ta-carte).
+
+**Collectivité, musée, école, association ?** Un lieu à faire découvrir, des données à partager, un projet à imaginer : écrivez à **contact@openworldfrance.fr**.
+
+**Une erreur sur un projet ?** [Demander une correction ou un retrait](https://github.com/Open3DWorld/openworldfrance/issues/new?template=correction.yml).
+
+<div align="center"><img src="docs/img/carte-sete.jpg" alt="Carte à partager de Sète : pionnier recherché" width="320"></div>
 
 ## Connecter ta carte
 
-Tu as déjà ta carte ? Elle se relie aux autres si elle suit [**la structure**](docs/STRUCTURE.md) : une fiche `openworld.json`, un modèle `.glb` en mètres (X vers l’est, Y vers le haut, Z vers le sud), et le totem de ta commune.
+Ta carte se relie aux autres si elle suit [**la structure**](docs/STRUCTURE.md) : une fiche `openworld.json`, un modèle `.glb` en mètres (X vers l’est, Y vers le haut, Z vers le sud) et le totem de ta commune.
 
 ```bash
 node outils/demarrer.mjs 34301 ../ma-carte    # prépare la fiche et une maquette IGN
 node outils/verifier.mjs ../ma-carte          # dit ce qu’il reste à corriger
 ```
 
-Puis envoie le lien de ton dépôt avec [**Connecter ma carte**](https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml).
+Puis envoie le lien de ton dépôt avec [**Connecter ma carte**](https://github.com/Open3DWorld/openworldfrance/issues/new?template=connecter.yml). Pour l’instant, les cartes sont rattachées à la main.
 
-## Le totem de ta commune
+## Technologies
 
-Un objet, un animal, un plat, une statue : ce qui fait dire « ça, c’est chez nous ». Il se propose sur [**FranceTotem**](https://github.com/Open3DWorld/FranceTotem), avec une image et, pour le poser sur la carte, un [modèle 3D](docs/STRUCTURE.md#le-totem).
+[Three.js](https://github.com/mrdoob/three.js) (WebGL), sans framework · données IGN (BD TOPO, RGE ALTI) lues en direct · [geo.api.gouv.fr](https://geo.api.gouv.fr) · glTF 2.0 pour les modèles · [détail](docs/STRUCTURE.md#les-technologies-du-site)
 
-## Les technologies
+## Crédits et licence
 
-[Three.js](https://github.com/mrdoob/three.js) (WebGL), sans framework · données IGN (BD TOPO, RGE ALTI) lues en direct · [geo.api.gouv.fr](https://geo.api.gouv.fr) · glTF 2.0 (`.glb`) pour les modèles · [détail](docs/STRUCTURE.md#les-technologies-du-site)
+Données © IGN (Licence Ouverte) · Relief : Terrain Tiles · [Three.js](https://github.com/mrdoob/three.js) (MIT) · Police [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (OFL). Les vidéos et images des créateurs cités leur appartiennent.
 
-## Les règles du jeu
-
-- **Un lieu réel**, construit à partir de données réelles (IGN, OpenStreetMap…).
-- **Ton style** : réaliste ou low-poly.
-- **Plusieurs créateurs par commune** : personne ne bloque personne.
-- **Ton travail reste à toi** : la carte le montre et te crédite.
-
-## Participer
-
-Tu construis ta ville, ou tu veux t’y mettre ? [**Ouvre une demande « Je prends ma ville »**](https://github.com/Open3DWorld/openworldfrance/issues/new?template=ma-ville.yml).
-
-Ton projet apparaît déjà et tu veux le corriger ou le retirer ? [Dis-le ici](https://github.com/Open3DWorld/openworldfrance/issues/new?template=correction.yml).
-
-## Où on en est
-
-Le site est en ligne sur [OpenWorldFrance.fr](https://openworldfrance.fr), et son code est dans ce dépôt. Il montre la France en relief et génère n’importe quelle commune en 3D. Les avancées sont sur le [blog](https://openworldfrance.fr/blog/).
-
-Les vidéos et images des créateurs cités ne sont pas dans le dépôt : elles leur appartiennent.
-
-Contact : contact@openworldfrance.fr
-
-Pas encore fait : afficher sur le site le modèle 3D de chaque carte connectée. Pour l’instant, les cartes sont rattachées à la main. Envisagé ensuite : un compte créateur avec GitHub.
-
-## Crédits
-
-Données © IGN (BD TOPO, Licence Ouverte) · Relief : Terrain Tiles · [Three.js](https://github.com/mrdoob/three.js) (MIT) · Police [Bricolage Grotesque](https://github.com/ateliertriay/bricolage) (OFL).
-
-## Licence
-
-© 2026 Enzo Valvasori. [PolyForm Noncommercial 1.0.0](LICENSE) : tu peux utiliser, modifier et partager le projet pour un usage non commercial, en gardant la licence et la mention de copyright. Pour un usage commercial, demande-moi. Voir aussi [NOTICE](NOTICE) (éléments de tiers) et [CONTRIBUTING](CONTRIBUTING.md).
+© 2026 Enzo Valvasori. [PolyForm Noncommercial 1.0.0](LICENSE) : usage, modification et partage libres à des fins non commerciales, avec la licence et la mention de copyright. Pour un usage commercial, demande-moi. Voir [NOTICE](NOTICE) et [CONTRIBUTING](CONTRIBUTING.md).
 
 <div align="center">
 
-Un projet d’**Enzo Valvasori**
+**[OpenWorldFrance.fr](https://openworldfrance.fr)**<br>Un projet d’**Enzo Valvasori**
 
 </div>
