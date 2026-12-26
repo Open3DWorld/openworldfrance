@@ -2,9 +2,9 @@
 
 <a href="https://openworldfrance.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="logo/logo-fond-marine.svg"><img src="logo/logo.svg" alt="OpenWorldFrance" width="360"></picture></a>
 
-# La carte de France en 3D, commune par commune.
+# La carte de France en 3D, ville par ville.
 
-**Recréer toute la France en 3D, commune par commune, avec celles et ceux qui y vivent.**
+**Recréer toute la France en 3D, ville par ville, avec celles et ceux qui y vivent.**
 
 Une initiative visant à valoriser les territoires et à rendre la culture accessible à tous.
 

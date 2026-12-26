@@ -40,7 +40,7 @@ for (const p of projects) {
   if (!places.has(k)) places.set(k, { key: k, name: p.commune, lat: p.lat, lon: p.lon, list: [] });
   places.get(k).list.push(p);
 }
-const baked = new Set(["montpellier", "marseille", "paris", "ajaccio", "chalons-en-champagne", "provins", "rouen", "arcachon", "artix", "caen", "le-mont-saint-michel"]);
+const baked = new Set(["ajaccio", "arcachon", "artix", "boulogne-billancourt", "caen", "chalons-en-champagne", "grenoble", "langeais", "le-mont-saint-michel", "lyon", "marseille", "montpellier", "paris", "provins", "rouen", "sant-antonino", "toulouse"]);
 
 /* ---------- la France en hexagones ---------- */
 const K = 10, CX = 2.4, CY = 46.6, CO = Math.cos(CY * Math.PI / 180);
