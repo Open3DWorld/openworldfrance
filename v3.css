@@ -110,3 +110,12 @@ body.blog{margin:0;background:var(--warm);color:var(--dark);font:500 17px/1.65 M
   .ft .cols5>div:first-child,.ft .cols5>div:last-child{grid-column:1/-1}
 }
 @media(prefers-reduced-motion:reduce){.vc,.qa details,.qa summary::after,.qa details::details-content{transition:none}}
+
+/* badges des créateurs */
+.vc li .bdg,.creator .bdg{display:inline-flex;align-items:center;gap:7px;max-width:100%;margin-top:7px;padding:3px 10px 3px 3px;border:1px solid var(--edge);border-radius:99px;background:#fff;color:var(--dark);font:600 12.5px/1.2 Manrope,system-ui,sans-serif;text-decoration:none;transition:border-color .2s,box-shadow .2s}
+.vc li a.bdg:hover,.creator a.bdg:hover{border-color:#ffc9bb;box-shadow:0 6px 16px -8px rgba(255,77,46,.55);color:var(--dark)}
+.vc li .bdg img,.creator .bdg img,.bdg i{display:grid;place-items:center;flex:none;width:24px;height:24px;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#ffe9e3;color:var(--coral-ink);font:700 12px Brico,system-ui,sans-serif}
+.bdg cite{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.bdg small{flex:none;color:var(--grey);font-size:11px;font-weight:500}
+.creator .bdg{margin:8px 8px 0 0;vertical-align:middle}
+.creator .bdg+a{display:inline-block;margin-top:8px;vertical-align:middle}

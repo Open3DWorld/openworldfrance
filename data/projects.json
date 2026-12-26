@@ -22,7 +22,11 @@
     "credit": "Nicolas (u/Link182_)",
     "sourceUrl": "https://www.reddit.com/r/threejs/comments/1ysf3d1/"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "Reddit",
+   "url": "https://www.reddit.com/user/Link182_/"
+  }
  },
  {
   "slug": "ajaccio-ajacc-io",
@@ -75,7 +79,12 @@
     "credit": "Jean-Dominique Michael Casanova",
     "sourceUrl": "https://discourse.threejs.org/t/ajacc-io-a-whole-mediterranean-city-rebuilt-in-three-js-from-open-lidar-and-cadastral-data/98779"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "Forum three.js",
+   "url": "https://discourse.threejs.org/u/Jean_Dominique_Michael_Casanova"
+  },
+  "avatar": "a/av-ajaccio-ajacc-io.webp"
  },
  {
   "slug": "gta-marseille",
@@ -107,7 +116,12 @@
     "credit": "Defend Intelligence",
     "sourceUrl": "https://x.com/DFintelligence/status/2132206104545468903"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/DFintelligence"
+  },
+  "avatar": "a/av-gta-marseille.webp"
  },
  {
   "slug": "tarpin-haut-marseille",
@@ -153,7 +167,12 @@
     "credit": "Tarpin Haut FPV (atoll92)",
     "sourceUrl": "https://atoll92.itch.io/tarpin-haut"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "YouTube",
+   "url": "https://www.youtube.com/@TarpinHautFPV"
+  },
+  "avatar": "a/av-tarpin-haut-marseille.webp"
  },
  {
   "slug": "paris-mist9",
@@ -178,7 +197,12 @@
     "credit": "Mist9",
     "sourceUrl": "https://www.youtube.com/watch?v=W0mwvwbs_10"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "YouTube",
+   "url": "https://www.youtube.com/channel/UCdmvQ-ZuFLkiTuKjbPfVhqw"
+  },
+  "avatar": "a/av-paris-mist9.webp"
  },
  {
   "slug": "taxi-eclair-3d",
@@ -228,7 +252,12 @@
     "credit": "krismos64",
     "sourceUrl": "https://github.com/krismos64/artix-racer"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "GitHub",
+   "url": "https://github.com/krismos64"
+  },
+  "avatar": "a/av-artix-racer.webp"
  },
  {
   "slug": "atlas-3d-arcachon",
@@ -245,7 +274,12 @@
   "techno": "IGN LiDAR HD, BD TOPO, OSM, Panoramax, Blender, Unreal Engine 5.8",
   "style": "realiste",
   "description": "Projet de cartes 3D de villes françaises réelles, en commençant par le Bassin d'Arcachon puis Bordeaux.",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "GitHub",
+   "url": "https://github.com/phenox330"
+  },
+  "avatar": "a/av-atlas-3d-arcachon.webp"
  },
  {
   "slug": "survol-des-ecrins",
@@ -294,7 +328,12 @@
   "techno": "Godot",
   "style": "autre",
   "description": "FPS tactique en développement, situé à Rouen, la ville de son auteur.",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "Forum three.js",
+   "url": "https://discourse.threejs.org/u/metin6176"
+  },
+  "avatar": "a/av-belek-rouen.webp"
  },
  {
   "slug": "porte-marne-chalons",
@@ -319,7 +358,12 @@
     "credit": "Châlons en Champagne 3D",
     "sourceUrl": "https://www.youtube.com/watch?v=yTwzuWpzwiE"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "YouTube",
+   "url": "https://www.youtube.com/channel/UCaSpnTuO-xOvEyxYyv4NJYA"
+  },
+  "avatar": "a/av-porte-marne-chalons.webp"
  },
  {
   "slug": "provins-3d",
@@ -344,7 +388,12 @@
     "credit": "bernard van den heuvel",
     "sourceUrl": "https://www.youtube.com/watch?v=zqi6a6MIDK0"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "YouTube",
+   "url": "https://www.youtube.com/channel/UC-jEoHSjSp7S8oN48s1ezLQ"
+  },
+  "avatar": "a/av-provins-3d.webp"
  },
  {
   "slug": "caen-memoire-de-pierre",
@@ -369,7 +418,12 @@
     "credit": "Will Roger (@WillRogS)",
     "sourceUrl": "https://x.com/WillRogS/status/2136070265922830454"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/WillRogS"
+  },
+  "avatar": "a/av-caen-memoire-de-pierre.webp"
  },
  {
   "slug": "mont-saint-michel-drone",
@@ -394,7 +448,12 @@
     "credit": "Baptiste Dubois (@duboisbaptiste_)",
     "sourceUrl": "https://x.com/duboisbaptiste_/status/2136046808870621365"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/duboisbaptiste_"
+  },
+  "avatar": "a/av-mont-saint-michel-drone.webp"
  },
  {
   "slug": "mont-saint-michel-film",
@@ -418,7 +477,12 @@
     "credit": "Romain Huet (@romainhuet)",
     "sourceUrl": "https://x.com/romainhuet/status/2134115830837526898"
    }
-  ]
+  ],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/romainhuet"
+  },
+  "avatar": "a/av-mont-saint-michel-film.webp"
  },
  {
   "slug": "pixel-toulouse",
@@ -435,7 +499,12 @@
   "techno": [],
   "style": "",
   "description": "",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "GitHub",
+   "url": "https://github.com/francois-poidevin"
+  },
+  "avatar": "a/av-pixel-toulouse.webp"
  },
  {
   "slug": "capitole-toulouse",
@@ -452,7 +521,11 @@
   "techno": [],
   "style": "",
   "description": "",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "Reddit",
+   "url": "https://www.reddit.com/user/LiamA31/"
+  }
  },
  {
   "slug": "notre-dame-siecles",
@@ -469,7 +542,12 @@
   "techno": [],
   "style": "",
   "description": "",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/jadis_studio"
+  },
+  "avatar": "a/av-notre-dame-siecles.webp"
  },
  {
   "slug": "montmartre-1900",
@@ -486,7 +564,12 @@
   "techno": [],
   "style": "",
   "description": "",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/Nequals_1_"
+  },
+  "avatar": "a/av-montmartre-1900.webp"
  },
  {
   "slug": "tiny-lyon",
@@ -503,7 +586,12 @@
   "techno": [],
   "style": "",
   "description": "",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/anirlahyane"
+  },
+  "avatar": "a/av-tiny-lyon.webp"
  },
  {
   "slug": "bus-17-grenoble",
@@ -520,7 +608,12 @@
   "techno": [],
   "style": "",
   "description": "",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "GitHub",
+   "url": "https://github.com/skitourer"
+  },
+  "avatar": "a/av-bus-17-grenoble.webp"
  },
  {
   "slug": "midnight-92",
@@ -537,7 +630,12 @@
   "techno": [],
   "style": "",
   "description": "",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/owlbot_ai"
+  },
+  "avatar": "a/av-midnight-92.webp"
  },
  {
   "slug": "rive-37-gt",
@@ -571,6 +669,11 @@
   "techno": [],
   "style": "",
   "description": "",
-  "medias": []
+  "medias": [],
+  "profil": {
+   "reseau": "X",
+   "url": "https://x.com/lukastencer"
+  },
+  "avatar": "a/av-tour-de-corse-santantonino.webp"
  }
 ]

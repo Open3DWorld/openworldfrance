@@ -150,6 +150,13 @@ function relier(p) {
   box.append(el("div", {}, el("a", { className: "cx-go", href: form, target: "_blank", rel: "noopener", textContent: "Connecter ma carte" }), el("a", { className: "cx-mail", href: mail, textContent: "par e-mail" })));
   $("#panel").scrollTop = 0;
 }
+function badge(q) {
+  const nom = q.auteur.replace(/\s*\((?:@|u\/)[^)]*\)$/, "").replace(/^@/, ""), pr = q.profil;
+  const b = el(pr ? "a" : "span", pr ? { className: "bdg", href: pr.url, target: "_blank", rel: "noopener", title: "Profil " + pr.reseau } : { className: "bdg" });
+  b.append(q.avatar ? el("img", { src: q.avatar, alt: "", width: 24, height: 24 }) : el("i", { textContent: nom.slice(0, 1).toUpperCase() }), el("cite", { textContent: nom }));
+  if (pr) b.append(el("small", { textContent: pr.reseau.replace("Forum three.js", "Forum") }));
+  return b;
+}
 function fill(p) {
   $("#name").textContent = p.name;
   $("#where").textContent = p.dep || "";
@@ -164,7 +171,7 @@ function fill(p) {
     const vid = q.medias.find((m) => m.type === "video"), img = q.medias.find((m) => m.type === "image");
     if (vid) card.append(el("video", { src: vid.src, poster: vid.poster || "", muted: true, loop: true, playsInline: true, autoplay: !still, controls: still, preload: "metadata" }));
     else if (img) card.append(el("img", { src: img.src, alt: q.titre }));
-    const info = el("div", {}, el("b", { textContent: q.titre }), el("span", { textContent: "par " + q.auteur + " " }));
+    const info = el("div", {}, el("b", { textContent: q.titre }), badge(q));
     const url = q.sourceUrl || q.demoUrl;
     if (url && /^https?:/.test(url)) info.append(el("a", { href: url, target: "_blank", rel: "noopener", textContent: "voir ↗" }));
     if (q.connectee && p.list.some((c) => !c.connectee)) info.append(el("em", { className: "lk", textContent: "Connectée" }));
