@@ -20,7 +20,7 @@ Au même moment, un peu partout, des passionnés reconstruisent leur ville en 3D
 
 **OpenWorldFrance veut relier les deux** : transformer les données ouvertes en lieux que l’on peut parcourir, et rassembler ces lieux sur une seule carte.
 
-| Nos engagements | |
+| Engagement | Concrètement |
 |---|---|
 | **Valoriser** | les territoires, des grandes villes aux villages, et leur patrimoine |
 | **Partager** | la culture et le savoir, depuis un simple navigateur |
