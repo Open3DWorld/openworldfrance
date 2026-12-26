@@ -55,7 +55,7 @@ Des pistes d’expériences, ouvertes à qui veut les construire. Elles ne sont 
 | 🏛️ **Histoire** | Revoir un quartier à une autre époque · raconter une rue bâtiment par bâtiment | [Monuments historiques](https://www.data.gouv.fr/datasets/immeubles-proteges-au-titre-des-monuments-historiques-2), [Remonter le temps](https://remonterletemps.ign.fr) |
 | 🗺️ **Géographie** | Lire un relief, une vallée, un littoral · comprendre pourquoi une ville est née là | [LiDAR HD](https://geoservices.ign.fr/lidarhd), [BD TOPO](https://geoservices.ign.fr/bdtopo) |
 | 🌿 **Environnement** | Voir monter une rivière · comparer l’ombre et la chaleur d’une rue · essayer des arbres sur une place | [Hub’Eau](https://hubeau.eaufrance.fr), [Géorisques](https://www.georisques.gouv.fr) |
-| 🎓 **École** | Apprendre dans les lieux dont on parle · construire sa commune en classe | Toutes les précédentes |
+| 🎓 **Éducation** | Apprendre dans les lieux dont on parle · construire sa commune en classe | Toutes les précédentes |
 | 🚋 **Vie locale** | Suivre les transports · préparer un itinéraire accessible · visualiser un projet avant travaux | [transport.data.gouv.fr](https://transport.data.gouv.fr), OpenStreetMap |
 | 🎲 **Jeu et tourisme** | Chasse au trésor, visite guidée, défis entre communes | Données de la ville, idées de ses habitants |
 
