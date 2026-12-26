@@ -31,7 +31,7 @@ const [projects, deps, relief] = await Promise.all([
   fetch("data/departements.min.json").then((r) => r.json()),
   new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = "data/relief.png"; }),
 ]);
-projects.push({ titre: "Montpellier en Pocket 3D", commune: "Montpellier", auteur: "Enzo Valvasori", lat: 43.6087, lon: 3.8797, medias: [], connectee: true });
+projects.push({ titre: "Montpellier en Pocket 3D", commune: "Montpellier", auteur: "Enzo Valvasori", lat: 43.6087, lon: 3.8797, medias: [], demoUrl: "https://montpellier.openworldfrance.fr/", connectee: true });
 const slug = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-");
 const places = new Map();
 for (const p of projects) {
@@ -160,6 +160,7 @@ function badge(q) {
 function fill(p) {
   $("#name").textContent = p.name;
   $("#where").textContent = p.dep || "";
+  document.dispatchEvent(new CustomEvent("owf:ville", { detail: p }));
   $("#how").hidden = true; relier(p);
   const box = $("#creators"); box.textContent = "";
   if (p.key === "montpellier") box.append(el("article", { className: "creator totem-card" },
@@ -211,6 +212,7 @@ function stage() {
   town.visible = inTown; france.visible = !inTown;
   $("#hero").classList.toggle("off", inTown); $("#hero").inert = inTown;
   $("#panel").hidden = !inTown; $("#labels").hidden = inTown; $("#lieux").hidden = $("#vue").hidden = !inTown; root.classList.toggle("en-ville", inTown);
+  if (!inTown) document.dispatchEvent(new CustomEvent("owf:france"));
   renderer.shadowMap.autoUpdate = true;
   hemi.intensity = inTown ? 2.0 : 1.9; hemi.color.set(inTown ? "#f1f5ff" : "#ffffff"); hemi.groundColor.set(inTown ? "#e8cdb2" : "#e6d5c3");
   sun.intensity = inTown ? 2.5 : 2.1; sun.color.set(inTown ? "#ffedd0" : "#fff0d8");
