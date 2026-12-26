@@ -16,13 +16,14 @@
   let timer = 0;
   // page d’une ville (openworldfrance.fr/<ville>) : le titre principal et le texte sont ceux de la page
   const VILLE = sec.dataset.ville, INTRO = sec.dataset.intro;
-  const tete = (titre, accroche, go) => [h("div", { className: "vx-tete" }, h(VILLE ? "h1" : "h2", {}, titre, h("em", { textContent: accroche })), go), VILLE ? h("p", { className: "vx-intro", textContent: INTRO }) : null].filter(Boolean);
+  const tete = (titre, accroche, go) => h("div", { className: "vx-tete" }, h(VILLE ? "h1" : "h2", {}, titre.replace(/,$/, ""), h("span", { className: "vx-virgule", textContent: ", " }), h("em", { textContent: accroche })), go);
+  const texteVille = () => (VILLE ? h("p", { className: "vx-intro", textContent: INTRO }) : null);
 
   function montpellier(box) {
     let i = 0, vue = 1;
     const screen = video(M + "c-opera.mp4", M + "c-opera.jpg"), name = h("h3", {});
     const views = ["Du ciel", "À pied"].map((t, k) => h("button", { type: "button", textContent: t, onclick: () => { stop(); show(i, k + 1); } }));
-    const rail = LIEUX.map((l, k) => h("button", { type: "button", className: "vx-lieu", onclick: () => { stop(); show(k, vue); } },
+    const rail = LIEUX.map((l, k) => h("button", { type: "button", className: "vx-lieu", onclick: () => { stop(); show(k, vue); if (screen.getBoundingClientRect().bottom > innerHeight) sec.scrollIntoView({ behavior: "smooth" }); } },
       h("img", { src: M + (l[1] || l[2]) + ".jpg", alt: "", loading: "lazy" }), h("span", { textContent: l[0] })));
     const strip = h("div", { className: "vx-rail" }, ...rail);
     function show(k, v) {
@@ -35,9 +36,10 @@
     }
     const stop = () => { clearInterval(timer); timer = 0; };
     box.append(
-      ...tete(VILLE ? "Montpellier en 3D," : "Montpellier,", "comme si tu y étais.", link(CARTE, "Entrer dans la carte →", "vx-go")),
-      h("figure", { className: "vx-ecran" }, screen, h("div", { className: "vx-vues" }, ...views), h("figcaption", {}, name)),
+      tete(VILLE ? "Montpellier en 3D," : "Montpellier,", "comme si tu y étais.", link(CARTE, "Entrer dans la carte →", "vx-go")),
       strip,
+      h("figure", { className: "vx-ecran" }, screen, h("div", { className: "vx-vues" }, ...views), h("figcaption", {}, name)),
+      ...[texteVille()].filter(Boolean),
       h("div", { className: "vx-faire" }, ...[
         ["m-loge", "Marche dans la rue de la Loge", CARTE + "?rue=loge"],
         ["n-comedie", "Regarde la nuit tomber", CARTE + "?nuit"],
@@ -69,7 +71,7 @@
     if (demo) entrer.append(link(demo, p.key === "montpellier" ? "Entrer dans Montpellier →" : "Entrer dans la carte →", "vx-go"));
     entrer.append(h("button", { type: "button", textContent: "Voir la vitrine ↓", onclick: () => sec.scrollIntoView({ behavior: "smooth" }) }));
     if (p.key === "montpellier") montpellier(sec);
-    else sec.append(...tete(VILLE ? p.name + " en 3D," : p.name + ",", list.some((q) => q.medias.length) ? "en images." : VILLE ? "à découvrir." : "en 3D."));
+    else sec.append(...[tete(VILLE ? p.name + " en 3D," : p.name + ",", list.some((q) => q.medias.length) ? "en images." : VILLE ? "à découvrir." : "en 3D."), texteVille()].filter(Boolean));
     if (list.length) projets(sec, list);
   });
   document.addEventListener("owf:france", () => { if (VILLE) return; clearInterval(timer); io.disconnect(); sec.hidden = true; sec.textContent = ""; entrer.textContent = ""; });

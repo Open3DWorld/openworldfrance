@@ -146,7 +146,8 @@ function relier(p) {
   const titre = fini ? "Cette carte est connectée\u00a0!" : p.list.length ? "C’est ta carte\u00a0?" : "Tu as déjà ta carte d’ici\u00a0?";
   const suite = fini ? (premiere ? " C’est la première. À qui le tour\u00a0?" : " Et la tienne\u00a0? Relie-la aux autres\u00a0!") : " Connecte-la pour la relier aux autres\u00a0!";
   const note = fini ? "" : libres.length && libres.every(depot) ? "Ton code est déjà sur GitHub, il ne reste qu’à la relier." : "Passe en open source avant que d’autres le fassent.";
-  const box = $("#connect"); box.textContent = "";
+  const box = $("#connect"); box.textContent = ""; box.hidden = fini;
+  if (fini) { $("#panel").scrollTop = 0; return; }
   box.append(el("p", {}, el("b", { textContent: titre }), suite));
   if (note) box.append(el("small", { textContent: note }));
   box.append(el("div", {}, el("a", { className: "cx-go", href: form, target: "_blank", rel: "noopener", textContent: "Connecter ma carte" }), el("a", { className: "cx-mail", href: mail, textContent: "par e-mail" })));
@@ -216,6 +217,7 @@ function stage() {
   $("#hero").classList.toggle("off", inTown); $("#hero").inert = inTown;
   $("#panel").hidden = !inTown; $("#labels").hidden = inTown; $("#lieux").hidden = $("#vue").hidden = !inTown; root.classList.toggle("en-ville", inTown);
   if (!inTown) document.dispatchEvent(new CustomEvent("owf:france"));
+  resize();
   renderer.shadowMap.autoUpdate = true;
   hemi.intensity = inTown ? 2.0 : 1.9; hemi.color.set(inTown ? "#f1f5ff" : "#ffffff"); hemi.groundColor.set(inTown ? "#e8cdb2" : "#e6d5c3");
   sun.intensity = inTown ? 2.5 : 2.1; sun.color.set(inTown ? "#ffedd0" : "#fff0d8");
@@ -272,7 +274,7 @@ $("#card").onclick = () => {
   cam.position.set(Math.sin(0.5) * 1210, 1520, Math.cos(0.5) * 1210); cam.lookAt(0, -20, 0);
   renderer.shadowMap.needsUpdate = true; renderer.setSize(1080, 1080, false); renderer.render(scene, cam);
   g.drawImage(renderer.domElement, 0, 160);
-  renderer.setSize(stageW(), innerHeight, false);
+  renderer.setSize(stageW(), stageH(), false);
   g.fillStyle = "#0d1020"; g.textBaseline = "top";
   let size = 110; do { g.font = "800 " + size + "px Brico"; size -= 4; } while (g.measureText(current.name).width > 950);
   g.fillText(current.name, 60, 70);
@@ -311,7 +313,8 @@ canvas.onpointerup = (e) => {
 };
 canvas.onpointercancel = () => { down = null; };
 canvas.addEventListener("wheel", (e) => { if (!e.ctrlKey) return; e.preventDefault(); zoom = Math.max(mode === "town" ? 0.14 : 0.5, Math.min(1.6, zoom * (1 + e.deltaY * 0.001))); }, { passive: false });
-const resize = () => { $("#stage").style.height = innerHeight + "px"; renderer.setSize(stageW(), innerHeight, false); camera.aspect = stageW() / innerHeight; };
+const stageH = () => { const v = $("#vitrine"), ville = PAGE || root.classList.contains("en-ville"); return innerHeight - (ville && v && !v.hidden ? Math.round(Math.min(innerWidth < 821 ? 150 : 178, innerHeight * 0.25)) : 0); };
+const resize = () => { const H = stageH(); $("#stage").style.height = H + "px"; renderer.setSize(stageW(), H, false); camera.aspect = stageW() / H; };
 addEventListener("resize", resize); resize();
 
 const clampEl = (v) => Math.min(1.25, Math.max(0.2, v));
@@ -320,7 +323,7 @@ let first = true, last = performance.now();
 renderer.setAnimationLoop((now) => {
   if (scrollY > innerHeight) { last = now; return; }
   const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
-  const phone = camera.aspect < 0.9, W = stageW(), H = innerHeight;
+  const phone = camera.aspect < 0.9, W = stageW(), H = stageH();
   const sous = phone ? $("#hero").offsetTop + $("#hero").offsetHeight : 0, room = Math.max(120, H - 72 - sous);
   if (mode === "town") {
     if (!down && !still) spin += dt * 0.055;
