@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://openworldfrance.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="logo/logo-fond-marine.svg"><img src="logo/logo.svg" alt="OpenWorldFrance" width="360"></picture></a>
+<a href="https://openworldfrance.fr"><picture><source media="(prefers-color-scheme: dark)" srcset="logo/logo-relief-sombre.svg"><img src="logo/logo-relief.svg" alt="OpenWorldFrance" width="560"></picture></a>
 
 # La carte de France en 3D, ville par ville.
 
