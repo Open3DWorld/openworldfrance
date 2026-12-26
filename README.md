@@ -57,7 +57,7 @@ Des pistes d’expériences, ouvertes à qui veut les construire. Elles ne sont 
 | 🌿 **Environnement** | Voir monter une rivière · comparer l’ombre et la chaleur d’une rue · essayer des arbres sur une place | [Hub’Eau](https://hubeau.eaufrance.fr), [Géorisques](https://www.georisques.gouv.fr) |
 | 🎓 **Éducation** | Apprendre dans les lieux dont on parle · construire sa commune en classe | Toutes les précédentes |
 | 🚋 **Vie locale** | Suivre les transports · préparer un itinéraire accessible · visualiser un projet avant travaux | [transport.data.gouv.fr](https://transport.data.gouv.fr), OpenStreetMap |
-| 🎲 **Jeu et tourisme** | Chasse au trésor, visite guidée, défis entre communes | Données de la ville, idées de ses habitants |
+| 🎲 **Tourisme ludique** | Chasse au trésor, visite guidée, défis entre communes | Données de la ville, idées de ses habitants |
 
 ## Où on en est
 
