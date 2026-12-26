@@ -22,6 +22,10 @@ Un peu partout, quelqu’un reconstruit sa ville en 3D : un quartier, un parc, u
 
 OpenWorldFrance les rassemble sur **une seule carte**. Plus il y a de créateurs, plus la France prend forme. Et la tienne manque peut-être encore.
 
+## L’objectif
+
+Reconstruire tout le territoire français avec un réalisme fidèle : de véritables jumeaux numériques, bâtis à plusieurs, avec l’aide de l’intelligence artificielle. Pour la science, la culture, l’école et la vie locale. Les maquettes d’aujourd’hui ne sont qu’un début.
+
 ## Comment ça marche
 
 **1. Trouve ta commune.** Ses bâtiments, son eau et ses parcs surgissent en 3D à partir des données de l’IGN.

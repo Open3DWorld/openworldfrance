@@ -119,3 +119,21 @@ body.blog{margin:0;background:var(--warm);color:var(--dark);font:500 17px/1.65 M
 .bdg small{flex:none;color:var(--grey);font-size:11px;font-weight:500}
 .creator .bdg{margin:8px 8px 0 0;vertical-align:middle}
 .creator .bdg+a{display:inline-block;margin-top:8px;vertical-align:middle}
+
+/* l'objectif */
+#story section.v3 .chapo{max-width:660px;margin:18px auto 0;text-align:center;color:var(--grey);font-size:18px}
+.usages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:40px}
+.usages article{background:#fff;border:1px solid var(--edge);border-radius:16px;padding:14px 18px 20px}
+.usages img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain}
+#story section.v3 .usages h3{margin-top:12px}
+#story section.v3 .usages p{margin-top:6px;font-size:14.5px;line-height:1.55;color:var(--grey)}
+#story section.v3 .chapo.suite{margin-top:32px}
+#story section.v3 .chapo+.c{margin-top:20px}
+@media(max-width:1000px){.usages{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+  .usages{grid-template-columns:minmax(0,1fr);gap:12px;margin-top:28px}
+  .usages article{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:14px;align-content:start;padding:14px}
+  .usages img{grid-row:span 2;align-self:center}
+  #story section.v3 .usages h3{margin-top:0}
+  #story section.v3 .chapo{font-size:16px}
+}
