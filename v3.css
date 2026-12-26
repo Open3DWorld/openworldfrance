@@ -137,3 +137,20 @@ body.blog{margin:0;background:var(--warm);color:var(--dark);font:500 17px/1.65 M
   #story section.v3 .usages h3{margin-top:0}
   #story section.v3 .chapo{font-size:16px}
 }
+
+/* cartes à objets 3D */
+.usages.u3{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:1040px;margin-inline:auto}
+.usages.u3 article{display:flex;flex-direction:column;padding:0;overflow:hidden}
+.usages.u3 canvas{display:block;width:100%;aspect-ratio:4/3;touch-action:pan-y;cursor:grab;background:radial-gradient(ellipse at 50% 62%,#fdeee8 0,#fff 68%);transition:background-color .4s,opacity .4s;opacity:0}
+.usages.u3 article.pret canvas{opacity:1}
+.usages.u3 canvas:active{cursor:grabbing}
+.usages.u3 article.nuit canvas{background:radial-gradient(ellipse at 50% 70%,#2b3565 0,#0d1230 75%)}
+.usages.u3 .bas{display:flex;flex-direction:column;flex:1;align-items:flex-start;padding:4px 20px 20px}
+#story section.v3 .usages.u3 h3{margin-top:0}
+#story section.v3 .usages.u3 p{margin:6px 0 14px}
+.seg{display:inline-flex;margin-top:auto;padding:3px;gap:2px;border:1px solid var(--edge);border-radius:99px;background:#faf9f6}
+.seg button{border:0;background:none;border-radius:99px;padding:7px 14px;font:600 13px/1.2 Manrope,system-ui,sans-serif;color:var(--grey);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--dark);color:#fff}
+@media(max-width:760px){.usages.u3{grid-template-columns:minmax(0,1fr);gap:14px}}
+.usages.u3 article.vide canvas,.usages.u3 article.vide .seg{display:none}
+.usages.u3 article.vide .bas{padding-top:20px}
